@@ -62,9 +62,9 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 | `project_list`, `project_get`, `project_runtime`, `project_counts`, `project_updates` | Return representative project state, service counts and update information; exercise empty results. |
 | `project_compose` | Return Compose content with its warning and redact every `.env` field value, including on error and diagnostic paths. |
 | `image_list`, `image_get`, `image_update_summary` | Return representative image data and update counts, including empty results. |
-| `volume_list`, `volume_get`, `volume_usage` | Return representative volume information and usage, including unavailable optional usage. |
+| `volume_list`, `volume_get`, `volume_usage` | Return representative volume information and usage, including absent optional volume details. |
 | `network_list`, `network_get` | Return representative network information and an empty result. |
-| `system_docker_info`, `system_disk_usage` | Return representative Docker information and disk usage, including unavailable optional values. |
+| `system_docker_info`, `system_disk_usage` | Return representative Docker information and disk usage; reject malformed responses missing required values. |
 | `activity_list`, `activity_get`, `event_list`, `vulnerability_summary` | Return representative activities, events and vulnerability counts, including empty results. |
 | `project_create` | Assert the multipart `project` and `manifest` parts described in [write-inputs.md](write-inputs.md), optional `.env` handling and the specified read-back. |
 | `project_update` | Read the current compose hash, submit it with the update, and surface a concurrent-update conflict without silently overwriting. |

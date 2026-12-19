@@ -13050,6 +13050,99 @@
       }
     },
     {
+      "id": "project-runtime-missing-optional-services",
+      "base": "project_runtime-success",
+      "removeFromExchangeResponse": {
+        "exchange": 0,
+        "pointer": "/data/runtimeServices"
+      },
+      "expected": {
+        "isError": false,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_runtime",
+          "outcome": "success",
+          "data": {
+            "id": "project-1",
+            "name": "fixture-name",
+            "status": "fixture",
+            "runningCount": 1,
+            "serviceCount": 1
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK project_runtime\nData: {\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}\n"
+      }
+    },
+    {
+      "id": "project-updates-missing-optional-info",
+      "base": "project_updates-success",
+      "removeFromExchangeResponse": {
+        "exchange": 0,
+        "pointer": "/data/updateInfo"
+      },
+      "expected": {
+        "isError": false,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_updates",
+          "outcome": "success",
+          "data": {
+            "id": "project-1",
+            "name": "fixture-name"
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK project_updates\nData: {\"id\":\"project-1\",\"name\":\"fixture-name\"}\n"
+      }
+    },
+    {
+      "id": "volume-get-missing-optional-driver",
+      "base": "volume_get-success",
+      "removeFromExchangeResponse": {
+        "exchange": 0,
+        "pointer": "/data/driver"
+      },
+      "expected": {
+        "isError": false,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_get",
+          "outcome": "success",
+          "data": {
+            "id": "volume-1",
+            "name": "volume-1",
+            "mountpoint": "fixture",
+            "size": 1,
+            "inUse": false
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK volume_get\nData: {\"id\":\"volume-1\",\"inUse\":false,\"mountpoint\":\"fixture\",\"name\":\"volume-1\",\"size\":1}\n"
+      }
+    },
+    {
+      "id": "disk-usage-missing-required-value",
+      "base": "system_disk_usage-success",
+      "removeFromExchangeResponse": {
+        "exchange": 0,
+        "pointer": "/data/buildCacheBytes"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "invalid-response"
+          }
+        }
+      }
+    },
+    {
       "id": "config-output-smaller-than-mandatory-skeleton",
       "base": "container_get-success",
       "action": "startup",
@@ -13059,7 +13152,9 @@
       "expected": {
         "startup": "failed",
         "targetRequests": 0,
-        "mustNotContain": ["synthetic-api-key"]
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
       }
     },
     {
@@ -15300,6 +15395,414 @@
         "mustNotContain": [
           "synthetic-api-key"
         ]
+      }
+    },
+    {
+      "id": "environment_list-empty-result",
+      "base": "environment_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "container_list-empty-result",
+      "base": "container_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0,
+          "/counts": {
+            "runningContainers": 0,
+            "stoppedContainers": 0,
+            "totalContainers": 0,
+            "unhealthyContainers": 0,
+            "updatesAvailable": 0
+          }
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "project_list-empty-result",
+      "base": "project_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "image_list-empty-result",
+      "base": "image_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "volume_list-empty-result",
+      "base": "volume_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0,
+          "/counts": {
+            "inuse": 0,
+            "total": 0,
+            "unused": 0
+          }
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "network_list-empty-result",
+      "base": "network_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [],
+          "/pagination/totalItems": 0,
+          "/pagination/totalPages": 0,
+          "/counts": {
+            "inuse": 0,
+            "total": 0,
+            "unused": 0
+          }
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 0,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 0
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[],\"shown\":0,\"total\":0}\n"
+      }
+    },
+    {
+      "id": "activity_list-empty-result",
+      "base": "activity_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": []
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[],\"shown\":0,\"total\":null}\n"
+      }
+    },
+    {
+      "id": "event_list-empty-result",
+      "base": "event_list-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": []
+        }
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK event_list\nData: {\"items\":[],\"shown\":0,\"total\":null}\n"
+      }
+    },
+    {
+      "id": "container-list-middle-page",
+      "base": "container_list-success",
+      "input": {
+        "start": 4,
+        "limit": 2
+      },
+      "expectedRequestQuery": {
+        "start": 4,
+        "limit": 2
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data": [
+            {
+              "autoUpdateEnabled": false,
+              "command": "fixture",
+              "created": 1,
+              "hostConfig": {},
+              "id": "container-5",
+              "image": "fixture",
+              "imageId": "fixture",
+              "labels": {},
+              "mounts": [
+                {
+                  "destination": "fixture",
+                  "driver": "fixture",
+                  "name": "fixture",
+                  "type": "fixture"
+                }
+              ],
+              "names": [
+                "fifth"
+              ],
+              "networkSettings": {
+                "networks": {}
+              },
+              "ports": [
+                {
+                  "privatePort": 1,
+                  "type": "fixture"
+                }
+              ],
+              "state": "running",
+              "status": "Up",
+              "updateInfo": {
+                "checkTime": "2026-01-01T00:00:00Z",
+                "currentDigest": "fixture",
+                "currentVersion": "3.4.0",
+                "error": "fixture",
+                "hasUpdate": false,
+                "latestDigest": "fixture",
+                "latestVersion": "fixture",
+                "responseTimeMs": 1,
+                "updateType": "fixture"
+              }
+            },
+            {
+              "autoUpdateEnabled": false,
+              "command": "fixture",
+              "created": 1,
+              "hostConfig": {},
+              "id": "container-6",
+              "image": "fixture",
+              "imageId": "fixture",
+              "labels": {},
+              "mounts": [
+                {
+                  "destination": "fixture",
+                  "driver": "fixture",
+                  "name": "fixture",
+                  "type": "fixture"
+                }
+              ],
+              "names": [
+                "sixth"
+              ],
+              "networkSettings": {
+                "networks": {}
+              },
+              "ports": [
+                {
+                  "privatePort": 1,
+                  "type": "fixture"
+                }
+              ],
+              "state": "running",
+              "status": "Up",
+              "updateInfo": {
+                "checkTime": "2026-01-01T00:00:00Z",
+                "currentDigest": "fixture",
+                "currentVersion": "3.4.0",
+                "error": "fixture",
+                "hasUpdate": false,
+                "latestDigest": "fixture",
+                "latestVersion": "fixture",
+                "responseTimeMs": 1,
+                "updateType": "fixture"
+              }
+            }
+          ],
+          "/pagination/currentPage": 3,
+          "/pagination/itemsPerPage": 2,
+          "/pagination/totalItems": 7,
+          "/pagination/totalPages": 4,
+          "/pagination/hasNextPage": true,
+          "/counts": {
+            "runningContainers": 7,
+            "stoppedContainers": 0,
+            "totalContainers": 7,
+            "unhealthyContainers": 0,
+            "updatesAvailable": 0
+          }
+        }
+      },
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "shown": 2,
+        "total": 7,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-5",
+                "names": [
+                  "fifth"
+                ],
+                "image": "fixture",
+                "state": "running",
+                "status": "Up"
+              },
+              {
+                "id": "container-6",
+                "names": [
+                  "sixth"
+                ],
+                "image": "fixture",
+                "state": "running",
+                "status": "Up"
+              }
+            ],
+            "shown": 2,
+            "total": 7
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-5\",\"image\":\"fixture\",\"names\":[\"fifth\"],\"state\":\"running\",\"status\":\"Up\"},{\"id\":\"container-6\",\"image\":\"fixture\",\"names\":[\"sixth\"],\"state\":\"running\",\"status\":\"Up\"}],\"shown\":2,\"total\":7}\n"
       }
     }
   ]
