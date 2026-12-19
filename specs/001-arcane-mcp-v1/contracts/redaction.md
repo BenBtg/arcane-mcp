@@ -1,0 +1,62 @@
+# Redaction contract
+
+Only container-log and Compose text may be returned as unstructured content with best-effort
+redaction and a warning that unknown secrets may remain. Arbitrary upstream error and progress
+text, process command lines, activity message bodies, event titles and descriptions, and project
+update error messages are suppressed rather than shared. Arcane's stored logs are not modified.
+
+## Structured secrets
+
+Never return, log or audit configured Arcane API keys, MCP bearer tokens, registry credentials or
+`.env` field values. Suppress every `.env` value, including empty values and values that do not
+look sensitive; variable names may be shown. `ARCANE_SHOW_ENV_VALUES` does not relax this rule.
+Arguments containing `envContent`, container `env`, authorization headers or credentials must
+not be copied into audit or diagnostic records. Compose arguments are represented there only by
+length and hash.
+
+Recognize nonempty configured credentials and nonempty values from `.env` or container environment
+arguments in the current call as known secrets. Also recognize values successfully parsed from
+`.env` fields returned by Arcane in that call, including quoted and multiline values. Always
+suppress the entire returned `.env` field if parsing fails; other unstructured content remains
+subject to the documented best-effort policy. Exact occurrences of known values are masked wherever
+they occur in a response, diagnostic or audit record; do not retain values beyond the call merely
+for detection. An empty value is not used as a global substring pattern. Short values may cause
+false positives; confidentiality takes precedence over preserving matching text.
+
+## Minimum best-effort recognition
+
+Before truncating allowed unstructured text, replace every recognized sensitive value with
+`[REDACTED]`. Recognition applies case-insensitively to keys and authentication scheme names:
+
+1. Exact nonempty known secrets as defined above, including repeated occurrences.
+2. Credentials following `Authorization:` with a `Bearer` or `Basic` scheme, allowing horizontal
+   whitespace. Mask the credential token through the next whitespace or line ending.
+3. User information before `@` in an absolute `http://` or `https://` URL. Mask the entire
+   user-info component; retain the scheme and host.
+4. Single-line assignments whose key is `password`, `passwd`, `secret`, `token`, `api_key`,
+   `api-key` or `apikey`, optionally surrounded by single or double quotes, followed by `=` or
+   `:` and optional horizontal whitespace. Mask an unquoted value through the next whitespace,
+   comma, semicolon, `}` or `]`; mask a single- or double-quoted value through its matching
+   unescaped quote. If the closing quote is missing before the line ending, mask the remainder of
+   that line.
+
+Recognizers apply to text across input chunk boundaries before line selection and byte truncation.
+Do not emit a partial recognized value merely because the stream was chunked or truncated.
+Exact known-secret matching also applies across line boundaries. Unsupported transformations,
+including base64, URL encoding, arbitrary partial values, multiline YAML blocks that do not match a
+known value, and control-sequence obfuscation, may remain visible; warnings and documentation must
+say unknown or transformed secrets can remain. Do not equate this minimum recognizer set with a
+guarantee that arbitrary secrets are detectable.
+
+## Planned deterministic checks
+
+- Split each supported example at every byte boundary, including UTF-8 boundaries, and verify
+  the same masked text as an unsplit input. Repeat near the last-line and byte-limit boundaries.
+- Test repeated, overlapping, quoted and escaped known secrets, single-character known values,
+  empty values, missing closing quotes and nonsecret lookalikes. Check that masking happens before
+  truncation and the result remains valid UTF-8.
+- Seed distinct benign markers into suppressed channels as well as recognizable synthetic
+  credentials. Assert that no arbitrary suppressed-channel marker is returned or logged, and
+  that API keys, bearer tokens and `.env` values never appear in audit or diagnostics.
+- Test unsupported encodings and multiline transformations separately, record their residual
+  exposure without copying them into test logs, and require the unstructured-output warning.

@@ -76,6 +76,7 @@ specs/001-arcane-mcp-v1/
 │   ├── config.md        # Environment variables, presets, CLI
 │   ├── comparison.md    # Variant isolation, harness and optional benchmark plan
 │   ├── behavior.md      # Shared validation, retries, redaction and truncation
+│   ├── redaction.md     # Guaranteed and best-effort secret handling
 │   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
 └── tasks.md             # Phase 2 (/speckit-tasks)
 ```

@@ -40,7 +40,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
 | Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with `isError: false` and a warning that resulting state is unknown; do not repeat the write. |
 | Audit | Exercise success, failure, unknown outcome and refusal. | Each tool call creates one redacted audit record on the applicable transport channel and optional file. Check the required fields without requiring a second record for retries. |
-| Redaction | Run every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
+| Redaction | Run the recognized-form checks in [redaction.md](redaction.md) and every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
 | Freeform suppression | Seed distinct synthetic markers in error details, progress lines, process command lines, activity messages, event titles and project update error messages. | No raw marker appears in tool responses, diagnostics or audit; safe status, counts and numeric process IDs remain available. |
 | Protocol | Run discovery and calls over stdio and authenticated HTTP; try missing and invalid HTTP credentials. | MCP remains parseable; unauthorized HTTP requests are refused; diagnostics do not corrupt stdio stdout. |
 
@@ -118,15 +118,17 @@ With the operator preset and environment ID `env-1`, call `container_start` with
 {"success": true, "data": {"message": "started", "activityId": "activity-1"}}
 ```
 
-Return HTTP 503 to `GET /agents/env-1/containers/container-1` with:
+Return HTTP 503 to each of the three default GET attempts to
+`/agents/env-1/containers/container-1` with:
 
 ```json
 {"title": "Service unavailable", "status": 503, "detail": "Synthetic read-back failure"}
 ```
 
 The response has `isError: false`, identifies the confirmed start and `activity-1`, and warns
-that resulting state is unknown. The mock sees exactly one start POST. One redacted audit record
-is produced for the tool call; no credential value appears in the response or audit.
+that resulting state is unknown. The mock sees exactly one start POST and three read-back GETs.
+One redacted audit record is produced for the tool call; no credential value appears in the response
+or audit.
 
 ## Unresolved before executable conformance
 

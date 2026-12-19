@@ -65,7 +65,7 @@ Redact before applying byte limits. Treat streamed log chunks as a continuous de
 for supported recognizable patterns, so chunk boundaries alone do not expose them. Replace invalid
 UTF-8 input sequences with the Unicode replacement character before measuring returned UTF-8 bytes.
 Best-effort unstructured redaction and its limitations are documented in
-[acceptance.md](acceptance.md); `.env` field values are always redacted.
+[redaction.md](redaction.md); `.env` field values are always redacted.
 
 Reserve the first-line result and required warnings and truncation notice inside the applicable
 configured byte limit. Retain the newest or oldest remaining text as configured, without splitting
