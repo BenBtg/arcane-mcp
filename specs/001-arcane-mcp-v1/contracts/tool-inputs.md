@@ -1,4 +1,4 @@
-# Canonical tool input schemas (draft)
+# Canonical tool input schemas
 
 [tool-inputs.schema.json](tool-inputs.schema.json) defines a Draft 2020-12 input-schema template
 under `$defs` for each of the 42 unprefixed catalogue names. The wrapper validates a
@@ -26,5 +26,4 @@ and keys at runtime as specified in [behavior.md](behavior.md). Apply environmen
 redaction and error contracts as well. Case-specific path rejection fixtures supplement schema
 validation. Schema validation must never coerce caller values.
 
-The schemas and their correspondence to every normative contract and fixture remain under T067;
-their presence does not indicate that either specification gate is complete.
+The schemas are specification artifacts; their presence does not demonstrate variant conformance.

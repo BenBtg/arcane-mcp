@@ -1,4 +1,4 @@
-# Canonical tool results (draft)
+# Canonical tool results
 
 Each tool call returns human-readable MCP text and a machine-readable MCP `structuredContent`
 object. Both represent the same redacted, bounded logical result. This shared representation is
@@ -163,8 +163,4 @@ corresponding warning and `isError: true`; use `errorKind: transport` for a lost
 `invalid-response` for an unusable acknowledgement.
 Never present that uncertain outcome as a confirmed failure or suggest a retry.
 
-## Open work
-
-The envelope and mapping above must be reconciled with exact per-tool field availability,
-validation schemas, deterministic fixture assertions and bounded-serialization cases before
-T067 or T068 can be closed. This draft does not claim that existing variants implement it.
+These contracts and fixtures do not claim that an existing variant implements or conforms to them.

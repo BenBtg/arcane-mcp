@@ -63,8 +63,8 @@ MCP portal lists the enabled tools; no ports published on the host.
 ## 7. Compare variants
 
 Run the same pinned API, mocked responses, configuration, call sequence and acceptance checks for
-each variant independently, following [contracts/acceptance.md](contracts/acceptance.md) once its
-open gates are resolved. Compare MCP schemas and annotations, outgoing Arcane requests, tool
+each variant independently, following [contracts/acceptance.md](contracts/acceptance.md).
+Compare MCP schemas and annotations, outgoing Arcane requests, tool
 outcomes, redaction warnings, permission behavior and audit records. Normalize only values that
 are inherently nondeterministic (such as timestamps, durations and generated IDs); compare
 human-readable wording by required information unless a contract specifies exact text. Record

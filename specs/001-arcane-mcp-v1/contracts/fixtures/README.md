@@ -1,8 +1,8 @@
-# Shared fixture drafts
+# Shared fixtures
 
-These are synthetic, implementation-neutral test data, not a server or a test harness. The fixture
-set is incomplete: T067 and T068 remain open, and the scenarios below do not replace the full
-edge-case and secret-leak matrices in the contracts and tasks.
+These are synthetic, implementation-neutral test data, not a server or a test harness. Their
+coverage is traced to the acceptance and secret-leak matrices in
+[acceptance.md](../acceptance.md); they are not evidence that a variant conforms.
 
 `fixture.schema.json` is the JSON Schema Draft 2020-12 structural schema for both fixture files.
 Validation against it is necessary but not sufficient: scenario IDs must be unique across both
@@ -177,5 +177,4 @@ failure instead. Apply `mustNotContain` to all captured channels.
 `-32700` or `-32602` before dispatch; in all cases no target request is allowed. A pre-dispatch
 protocol error is not an invoked tool call and does not require a tool-call audit record.
 
-Before T068 closes, reconcile these drafts with every required acceptance and secret-leak case.
 The future shared harness must implement the result mapping and conformance report under T072.

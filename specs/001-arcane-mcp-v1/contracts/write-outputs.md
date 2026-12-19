@@ -1,4 +1,4 @@
-# Write tool outputs (draft)
+# Write tool outputs
 
 The following is the minimum useful information for each write-tool response. Text wording and
 layout follow [human-rendering.md](human-rendering.md); the result must distinguish what Arcane
@@ -46,4 +46,4 @@ mistaken for a reason to repeat the write.
 An unusable or schema-invalid non-stream 2xx acknowledgement of a sent write also yields an unknown write
 outcome, not a confirmed failure. Do not retry the write or make a speculative read-back.
 
-Define deterministic fixtures and expected results for every write under T068.
+The shared fixtures specify deterministic write requests and expected outcomes.

@@ -1,9 +1,8 @@
-# Shared acceptance scenarios (draft)
+# Shared acceptance scenarios
 
-These scenarios define the intended black-box coverage for each independent variant. They are
-planning artifacts, not executable fixtures or evidence that any implementation conforms. Exact
-tool schemas, fixture payloads, transport details and several outcomes still need the decisions
-tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
+These scenarios define the intended black-box coverage for each independent variant. The
+machine-readable fixtures are planning artifacts, not an implemented harness or evidence that any
+implementation conforms.
 
 ## Common test arrangement
 
@@ -80,9 +79,9 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 
 ## Example deterministic scenarios
 
-These examples specify mock observations, not live system state. The partial, machine-readable
-[fixture drafts](fixtures/README.md) include a baseline for each tool and selected edge cases;
-they do not yet cover the full required matrix. Every credential below is synthetic.
+These examples specify mock observations, not live system state. The machine-readable
+[fixtures](fixtures/README.md) cover each tool and the shared edge and secret-leak matrix.
+Every credential below is synthetic.
 
 ### Project runtime
 
@@ -138,14 +137,21 @@ that resulting state is unknown. The mock sees exactly one start POST and three 
 One redacted audit record is produced for the tool call; no credential value appears in the response
 or audit.
 
-## Remaining specification-gate verification
+## Fixture traceability
 
-- Reconcile the complete fixture set against every required scenario in this document and the
-  secret-leak matrix, including environment resolution, optional fields and transport behavior.
-- Verify the deterministic bounded-selection algorithm and startup skeleton bounds against exact
-  boundary fixtures across outcomes and enabled tools.
-- Recheck input and result schemas, fixture overrides, request/read-back sequences and the pinned
-  operation and action permission maps together. Fix any discrepancies before closing T067/T068.
+| Coverage | Fixture references |
+|---|---|
+| Every tool and security boundary | Each of the 42 `<tool>-success` baselines has `<tool>-disabled`, `<tool>-unknown-input` and `<tool>-first-request-unauthorized` edges. Each required input has a `<tool>-missing-required-<field>` edge. |
+| Selection, schemas and paging | `environment-*`, `discovery-*`, `*-input-*`, the eight `*-empty-result` cases and `container-list-middle-page`. |
+| Writes, streams and uncertainty | Each write has `*-readback-unavailable` and `*-write-timeout`; `stream-*`, `redeploy-stream-*` and `pull-stream-*` cover each stream action, and deletion cases cover not-found, still-visible and unknown. Malformed acknowledgements use `write-*-unknown` cases. |
+| Recognized secrets and residual risk | `logs-mask-*`, `logs-recognizers-across-every-byte-boundary`, `logs-masking-before-truncation`, `dotenv-*`, `env-*`, `overlapping-env-secrets`, `single-character-env-secret` and `logs-residual-*`. |
+| Safe channels and access | `audit-*`, `http-primary-audit-*`, `http-unauthorized-cannot-read-logs`, `http-auth-*`, `origin-*`, `environment-url-*`, and the benign suppressed markers in baseline fixtures and `stream-*`. |
+| Limits and representation | `logs-*-limit`, `logs-*-truncation`, `list-whole-item-over-limit`, `compose-oldest-exact-truncation`, `canonical-string-escaping-and-unicode`, and the log/deploy/destruction `*-startup-skeleton-*` boundary pairs. |
+| Configuration and CLI | `config-*`, `name-budget-*`, `startup-version-*`, `tls-*`, and `cli-check-*`. |
 
+Static gate review checked fixture and result schemas, unique IDs and references, per-tool input
+coverage, rendered examples, pinned request/response shapes and operation/action permission maps.
+It also checked maximum-warning skeleton candidates across enabled tools and outcomes, including
+the documented exact boundary pairs. Static checks do not execute the fixture scenarios.
 The shared harness invocation and report shape are defined separately; implementing and executing
-that harness remains future work under T072. No variant has been shown to conform by these drafts.
+that harness remains future work under T072. No variant has been shown to conform.

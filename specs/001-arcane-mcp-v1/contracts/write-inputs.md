@@ -1,10 +1,10 @@
-# Write tool inputs (draft)
+# Write tool inputs
 
 This contract defines the common v1 input surface for project and container writes. Environment
 selection and path safety follow [read-inputs.md](read-inputs.md). All tools below accept the
 common optional `environment` selector. Required IDs and names are nonempty strings; validate and
-encode IDs before using them in Arcane paths. Response shapes and some request details remain
-open under T067.
+encode IDs before using them in Arcane paths. Response shapes and error behavior are specified in
+the other shared contracts.
 
 The table gives MCP input names, not an instruction to expose every Arcane write-body field.
 Omitted optional inputs are omitted from the Arcane request unless an explicit safe default is

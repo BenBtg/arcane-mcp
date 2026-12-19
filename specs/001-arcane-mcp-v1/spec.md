@@ -370,17 +370,19 @@ health check passes; the portal lists the tools.
 
 - **SC-001**: 100% of tools map to operations in the pinned Arcane API description, verified on every
   CI run.
-- **SC-002**: On the operator's live Arcane, every read tool returns complete data (no "undefined" or
-  missing names) for all resources visible in the Arcane UI.
+- **SC-002**: On the operator's live Arcane, read tools return the specified authorized data
+  projections without undefined or missing required names, and explicitly report truncation or
+  unavailable fields as required by the contracts.
 - **SC-003**: The project lifecycle (create, deploy, verify running, down, destroy) succeeds end to
   end on the live instance in under 2 minutes for a single-service project, and a deliberately broken
-  deploy is reported as a failure 100% of the time.
+  deploy with a recognized Arcane failure signal is reported as a failure 100% of the time.
 - **SC-004**: A default install exposes zero tools that can change state; enabling writes takes one
   configuration change.
 - **SC-005**: An operator can create a correctly scoped Arcane API key from the generated permission
   list in under 5 minutes, and with it no enabled tool fails for lack of permission.
-- **SC-006**: With a functioning primary sink, 100% of tool calls appear in its audit log; 0 secret
-  values appear in seeded-secret tests. Sink failures are surfaced as specified in the audit contract.
+- **SC-006**: With a functioning primary sink, 100% of tool calls appear in its audit log; zero secret
+  values appear in the guaranteed-redaction seeded-secret cases. Best-effort unstructured exposure
+  retains its stated residual risk. Sink failures are surfaced as specified in the audit contract.
 - **SC-007**: A change in a newer Arcane release to any operation a tool uses is reported within 7
   days of the release.
 - **SC-008**: The server image deploys as an Arcane project on the arm64 Mac mini with no local

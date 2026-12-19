@@ -1,4 +1,4 @@
-# Deterministic human-readable rendering (draft)
+# Deterministic human-readable rendering
 
 Each tool result contains exactly one MCP `content` item with `type: "text"`, plus the canonical
 `structuredContent` object. Render the text from that same already-redacted, already-bounded
@@ -107,5 +107,4 @@ exercise each exact boundary. These examples include the applicable outcome and 
 combinations rather than assuming a read-tool skeleton covers writes.
 
 Treat invalid UTF-8 or unpaired surrogate data as U+FFFD before redaction and byte measurement.
-The schema and ordering rules must be verified with boundary fixtures before the specification
-gates are closed.
+The shared boundary fixtures exercise the schema and ordering rules.

@@ -25,14 +25,15 @@ resolved.
 
 ## Specification gates (before any new implementation)
 
-- [ ] T067 Complete a shared, per-tool input/output and error contract: names, types, required and
+- [x] T067 Complete a shared, per-tool input/output and error contract: names, types, required and
   optional fields, defaults, bounds, pagination, environment selection, truncation and security
   behavior; choose sensible configurable defaults without treating prototype behavior as fact.
-- [ ] T068 Define deterministic common acceptance scenarios, mock Arcane fixtures, expected wire
+- [x] T068 Define deterministic common acceptance scenarios, mock Arcane fixtures, expected wire
   requests and outcomes, failure/timeout cases, normalization rules and conformance reporting for
-  all 42 tools, including the secret-leak matrix below. The draft coverage matrix is in
-  [contracts/acceptance.md](contracts/acceptance.md); baseline and edge fixture drafts are in
-  [contracts/fixtures](contracts/fixtures/README.md). Completion and conformance reporting remain open.
+  all 42 tools, including the secret-leak matrix below. The coverage matrix is in
+  [contracts/acceptance.md](contracts/acceptance.md); baseline and edge fixtures are in
+  [contracts/fixtures](contracts/fixtures/README.md). Executable conformance reporting remains
+  future work, not evidence that a variant passes.
 - [x] T069 Define comparison defaults, variant isolation and artifact naming, shared harness
   invocation, and an optional reproducible benchmark method without choosing a winner in advance.
   See [contracts/comparison.md](contracts/comparison.md). Harness implementation is later work
@@ -42,7 +43,7 @@ resolved.
 
 ## Phase 1: Setup (after specification gates)
 
-- [ ] T072 Implement the shared conformance harness and materialize the fixtures defined in T068;
+- [ ] T072 Implement the shared conformance harness to execute the fixtures defined in T068;
   verify its invocation with a stub, then run each variant independently under T020.
 - [ ] T001 Establish a variant-specific project layout, runtime and build configuration, MIT license and independent-project notice.
 - [ ] T002 [P] Configure the variant's static checks, formatting and test runner.

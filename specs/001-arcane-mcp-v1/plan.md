@@ -42,8 +42,7 @@ container builds must support the declared target architectures
 
 ## Constitution Check
 
-These are design intentions, not evidence that the incomplete contracts or any variant pass.
-The specification gates in [tasks.md](./tasks.md) must be resolved before implementation.
+These are design intentions, not evidence that any variant passes the shared contracts.
 
 | Principle | How the plan complies | Status |
 |---|---|---|
@@ -54,7 +53,8 @@ The specification gates in [tasks.md](./tasks.md) must be resolved before implem
 | V. Secure by default | Validated and percent-encoded path segments; bearer auth required for HTTP; redaction tests; audit log; dependency and secret scans; ≥1 security test per tool | Planned |
 | VI. Simplicity | 42 tools mapped 1:1 to intents; no plugin system or hot reload in v1 | Planned |
 
-Post-design re-check: pending completion of the shared contracts and acceptance scenarios.
+Post-design re-check: shared contracts and scenarios are specified; implementation and
+conformance verification remain future work.
 
 ## Project Structure
 
@@ -68,16 +68,16 @@ specs/001-arcane-mcp-v1/
 ├── quickstart.md        # Phase 1: validation guide (local + live Arcane)
 ├── contracts/
 │   ├── tools.md         # Tool catalogue: name → operationIds, permissions, class, group
-│   ├── list-inputs.md   # Native list query inputs (draft)
-│   ├── read-inputs.md   # Environment selection and other read inputs (draft)
-│   ├── read-outputs.md  # Minimum read-result information (draft)
-│   ├── write-inputs.md  # Project and container write inputs (draft)
-│   ├── write-outputs.md # Minimum write-result information (draft)
+│   ├── list-inputs.md   # Native list query inputs
+│   ├── read-inputs.md   # Environment selection and other read inputs
+│   ├── read-outputs.md  # Minimum read-result information
+│   ├── write-inputs.md  # Project and container write inputs
+│   ├── write-outputs.md # Minimum write-result information
 │   ├── config.md        # Environment variables, presets, CLI
 │   ├── comparison.md    # Variant isolation, harness and optional benchmark plan
 │   ├── behavior.md      # Shared validation, retries, redaction and truncation
 │   ├── redaction.md     # Guaranteed and best-effort secret handling
-│   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
+│   └── acceptance.md    # Shared black-box acceptance scenarios
 └── tasks.md             # Phase 2 (/speckit-tasks)
 ```
 

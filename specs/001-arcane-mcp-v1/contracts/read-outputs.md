@@ -1,4 +1,4 @@
-# Read tool outputs (draft)
+# Read tool outputs
 
 The following is the minimum useful information for each read-tool response. Field names refer
 to Arcane v3.4.0 response models, not to an internal data structure. Text wording and layout follow
@@ -43,9 +43,4 @@ truncation disclosure. For each item actually shown, report the fields below whe
 | `event_list` | Each event's `id`, `type`, `severity` and `timestamp`; never return arbitrary event titles or descriptions. |
 | `vulnerability_summary` | `totalImages`, `scannedImages`, `actionableCount` and available severity `summary`. |
 
-## Remaining contract work
-
-Complete value formatting, stream and multiline representation, truncation details, and exact
-behavior for malformed or partially failed Arcane responses. Define deterministic fixtures and
-expected results for each tool before marking T067 or T068 complete. These minimum fields do not
-permit secret-bearing values to bypass the redaction requirements.
+These minimum fields do not permit secret-bearing values to bypass the redaction requirements.

@@ -28,9 +28,8 @@ redacted command identity, nonsecret configuration, platform and pass/fail/not-r
 scenario. Report shape and aggregation are defined in
 [conformance-report.md](fixtures/conformance-report.md). Normalize only the
 values identified in [acceptance.md](acceptance.md); do not suppress meaningful differences.
-Complete fixture definitions remain under specification gate T068. Implementing the harness and
-materializing executable fixtures is later work under T072, after the specification gates; this
-invocation is a contract, not a claim that they already exist.
+The fixture definitions are shared specification artifacts. Implementing the executable harness
+is later work under T072; this invocation is a contract, not a claim that the harness already exists.
 
 ## Optional performance comparison
 

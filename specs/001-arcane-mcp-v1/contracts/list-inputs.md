@@ -1,7 +1,7 @@
-# List tool inputs (draft)
+# List tool inputs
 
-This contract specifies the native query parameters exposed by list tools. It does not complete
-the per-tool schemas, output requirements or error contracts in T067. The source for parameter
+This contract specifies the native query parameters exposed by list tools; the other shared
+contracts define schemas, output requirements and errors. The source for parameter
 types, descriptions and defaults is the pinned `spec/arcane-openapi.v3.4.0.json`.
 
 All parameters below are optional MCP inputs with the same spelling and JSON type as the named

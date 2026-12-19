@@ -1,8 +1,8 @@
-# Read tool inputs (draft)
+# Read tool inputs
 
 This contract covers non-list read-tool inputs. List inputs are in
-[list-inputs.md](list-inputs.md). Response shapes, complete validation and error details remain
-open under T067.
+[list-inputs.md](list-inputs.md). Response shapes, validation and errors are specified by the
+other shared contracts.
 
 ## Environment selection
 

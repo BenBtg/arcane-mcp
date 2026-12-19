@@ -1,8 +1,6 @@
 # Contract: Tool Catalogue (v1)
 
-**Draft:** this catalogue does not yet specify complete per-tool input, output and error contracts.
-Specification gate T067 in [tasks.md](../tasks.md) remains open; do not use this catalogue alone
-as an implementation-ready contract. Inputs are specified separately in
+This catalogue must be read with the shared input, output and error contracts. Inputs are specified in
 [list-inputs.md](list-inputs.md), [read-inputs.md](read-inputs.md) and
 [write-inputs.md](write-inputs.md); [tool-inputs.md](tool-inputs.md) defines their shared input
 schema templates. Minimum result information is in
@@ -16,7 +14,7 @@ All environment-scoped tools take `environment` (ID or name; optional when only 
 Each implementation's automated checks fail if any row disagrees with the spec.
 Write-tool operation and permission entries include the read-back and preflight operations described
 in [write-inputs.md](write-inputs.md). Environment selection may require `listEnvironments`;
-verify the full grant list against the pinned source before declaring T067 complete.
+the pinned maps and catalogue together define the full grant list.
 
 Names carry **no `arcane_` prefix**. Behind the Cloudflare portal (server ID `arcane`) they appear as
 `arcane_project_deploy`; in Claude the full name is e.g. `mcp__Arcane_MCP__arcane_project_deploy`
@@ -120,4 +118,5 @@ but may be configured to retain the end. Reserve space for the first-line result
 notices before truncating content. Do not split UTF-8 characters. The underlying log
 download has no tail or offset parameter, so truncation does not imply a way to fetch an earlier
 portion. A separate configurable download cap rejects oversized encoded or decoded log bodies
-instead of returning an incomplete tail. Exact input schema and remaining truncation edge cases remain part of T067.
+instead of returning an incomplete tail. See the input schema and truncation contracts for exact
+behavior.
