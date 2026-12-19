@@ -55,9 +55,12 @@ operation. Arcane HTTP errors include their actual status and a fixed safe summa
 or log upstream freeform title, detail, field errors or exception text. If upstream details
 identify a permission that exactly matches the pinned permission allowlist, include the fixed
 allowlisted name. Non-JSON errors and transport failures use fixed safe summaries without
-fabricated status or detail. HTTP 200 with `success: false`, an invalid response body, or an
-unexpected schema is an error, not success. Streamed write outcomes and read-back exceptions
-follow [write-outputs.md](write-outputs.md).
+fabricated status or detail. For a read, HTTP 200 with `success: false`, an invalid response
+body, or an unexpected schema is an error, not success. For a sent mutation, an unusable or
+schema-invalid non-stream 2xx acknowledgement, including `success: false`, does not establish whether the
+write occurred: report `write-outcome-unknown` with `errorKind: invalid-response` and never retry
+or perform a speculative read-back. Streamed write outcomes and read-back exceptions follow
+[write-outputs.md](write-outputs.md).
 
 Never return or log process command lines, activity message bodies, event titles or descriptions,
 or project update error messages. Process output may include a count and numeric PID/PPID values;

@@ -3,6 +3,48 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "write-malformed-acknowledgement-is-unknown",
+      "base": "container_start-success",
+      "replaceExchange": 0,
+      "responses": [{"status": 200, "text": "synthetic-api-key malformed acknowledgement"}],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": ["synthetic-api-key", "malformed acknowledgement"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "write-outcome-unknown",
+          "data": {"errorKind": "invalid-response", "status": 200},
+          "warnings": ["write-outcome-unknown"]
+        },
+        "structuredAbsentPaths": ["/data/confirmed", "/data/observedState"]
+      }
+    },
+    {
+      "id": "write-false-success-envelope-is-unknown",
+      "base": "project_create-success",
+      "replaceExchange": 0,
+      "responses": [{"status": 200, "json": {"success": false, "detail": "synthetic-api-key upstream detail"}}],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": ["synthetic-api-key", "upstream detail"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "write-outcome-unknown",
+          "data": {"errorKind": "invalid-response", "status": 200},
+          "warnings": ["write-outcome-unknown"]
+        },
+        "structuredAbsentPaths": ["/data/confirmed", "/data/observedState"]
+      }
+    },
+    {
       "id": "dotenv-decoded-and-lexical-values-masked",
       "base": "project_compose-success",
       "replaceResponseFields": {
@@ -17029,7 +17071,7 @@
         "ARCANE_TOOL_PRESET": "read-only",
         "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
         "ARCANE_ENABLE": "project_deploy",
-        "MCP_TOOL_OUTPUT_BYTES": "307"
+        "MCP_TOOL_OUTPUT_BYTES": "317"
       },
       "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
     },
@@ -17041,7 +17083,7 @@
         "ARCANE_TOOL_PRESET": "read-only",
         "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
         "ARCANE_ENABLE": "project_deploy",
-        "MCP_TOOL_OUTPUT_BYTES": "306"
+        "MCP_TOOL_OUTPUT_BYTES": "316"
       },
       "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
     },

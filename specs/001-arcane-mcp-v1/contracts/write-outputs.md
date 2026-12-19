@@ -1,7 +1,7 @@
 # Write tool outputs (draft)
 
-The following is the minimum useful information for each write-tool response. Human-readable
-wording may differ between variants, but the result must accurately distinguish what Arcane
+The following is the minimum useful information for each write-tool response. Text wording and
+layout follow [human-rendering.md](human-rendering.md); the result must distinguish what Arcane
 confirmed from what a subsequent read observed. Common redaction, audit and configurable output
 limits apply. Never echo secret-bearing request content into a result or diagnostic record.
 
@@ -43,5 +43,7 @@ or a post-delete read showing the resource still visible, set `isError: false` a
 appropriate warning. The response must not claim that the resulting state is confirmed. This
 distinguishes a confirmed action from a failed action while preventing a missing read from being
 mistaken for a reason to repeat the write.
+An unusable or schema-invalid non-stream 2xx acknowledgement of a sent write also yields an unknown write
+outcome, not a confirmed failure. Do not retry the write or make a speculative read-back.
 
 Define deterministic fixtures and expected results for every write under T068.

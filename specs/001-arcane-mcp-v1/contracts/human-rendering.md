@@ -102,7 +102,7 @@ For example, with only `container_logs` enabled and the pinned permission maps, 
 longest allowlisted permission, and `audit-failure` plus `truncated`. Thus 218 fails startup and
 219 passes for `MCP_LOG_OUTPUT_BYTES` in that configuration; fixtures cover both.
 With only `project_deploy`, `project_destroy` or `container_delete` enabled, the corresponding
-maximum for `MCP_TOOL_OUTPUT_BYTES` is 307, 364 or 408 bytes respectively; paired fixtures
+maximum for `MCP_TOOL_OUTPUT_BYTES` is 317, 364 or 408 bytes respectively; paired fixtures
 exercise each exact boundary. These examples include the applicable outcome and warning
 combinations rather than assuming a read-tool skeleton covers writes.
 

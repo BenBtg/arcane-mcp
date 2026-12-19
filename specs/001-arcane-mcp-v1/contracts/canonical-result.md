@@ -41,7 +41,7 @@ this contract permits it. Human text uses the exact renderer in
 | `ownership-unknown` | The container preflight did not establish ownership. |
 | `state-unknown` | A confirmed write's read-back failed. |
 | `still-visible` | A confirmed delete's verification still found the resource. |
-| `write-outcome-unknown` | A sent mutation lost its response, or a deploy stream ended, timed out or exceeded the line cap before a terminal result. |
+| `write-outcome-unknown` | A sent mutation lost its response or had an unusable non-stream 2xx acknowledgement, or a deploy stream ended, timed out or exceeded the line cap before a terminal result. |
 | `audit-failure` | An audit sink could not be written; any confirmed write remains confirmed. |
 | `truncated` | Data was shortened or omitted to fit the configured limit. |
 
@@ -157,8 +157,10 @@ received, and add `permission` only when the pinned allowlist identifies it. Do 
 text, input values or exceptions into error data. The human text uses a fixed safe summary.
 Use `environment` when successful discovery cannot produce one unambiguous ID; a failed discovery
 request uses its underlying HTTP, transport or invalid-response error kind.
-An exception is a sent non-GET request whose response was lost or timed out: use outcome
-`write-outcome-unknown`, `errorKind: transport`, the corresponding warning, and `isError: true`.
+Exceptions are a sent non-GET request whose response was lost or timed out, or whose 2xx
+non-stream acknowledgement was unusable or schema-invalid. Use outcome `write-outcome-unknown`, the
+corresponding warning and `isError: true`; use `errorKind: transport` for a lost response and
+`invalid-response` for an unusable acknowledgement.
 Never present that uncertain outcome as a confirmed failure or suggest a retry.
 
 ## Open work
