@@ -97,6 +97,10 @@ whose canonical JSON encoding is longest. Tool and action names are fixed catalo
 Measure using the actual renderer for that tool and outcome and canonical structured JSON; the
 maximum must fit the applicable configured representation limit. An implementation may compute
 the same maximum analytically instead of enumerating these finite possibilities.
+For example, with only `container_logs` enabled and the pinned permission maps, the maximum is
+219 bytes in each representation: an `invalid-response` error with a three-digit status, the
+longest allowlisted permission, and `audit-failure` plus `truncated`. Thus 218 fails startup and
+219 passes for `MCP_LOG_OUTPUT_BYTES` in that configuration; fixtures cover both.
 
 Treat invalid UTF-8 or unpaired surrogate data as U+FFFD before redaction and byte measurement.
 The schema and ordering rules must be verified with boundary fixtures before the specification

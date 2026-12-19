@@ -13073,14 +13073,18 @@
         "targetRequests": 1,
         "auditRecords": 1,
         "auditFailureFlag": true,
-        "mustNotContain": ["fixture-private-audit-error"],
+        "mustNotContain": [
+          "fixture-private-audit-error"
+        ],
         "structuredSubset": {
           "outcome": "error",
           "data": {
             "errorKind": "http",
             "status": 404
           },
-          "warnings": ["audit-failure"]
+          "warnings": [
+            "audit-failure"
+          ]
         }
       }
     },
@@ -13112,7 +13116,9 @@
         "isError": false,
         "confirmedWrite": true,
         "readBackRequests": 1,
-        "mustNotContain": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],
+        "mustNotContain": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        ],
         "structuredSubset": {
           "outcome": "success",
           "data": {
@@ -13141,7 +13147,9 @@
             "progressEvents": 0
           }
         },
-        "structuredAbsentPaths": ["/data/activityId"]
+        "structuredAbsentPaths": [
+          "/data/activityId"
+        ]
       }
     },
     {
@@ -13221,7 +13229,9 @@
       "expected": {
         "isError": true,
         "targetRequests": 1,
-        "mustNotContain": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+        "mustNotContain": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
         "structuredSubset": {
           "outcome": "error",
           "data": {
@@ -16138,6 +16148,40 @@
       },
       "expected": {
         "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "log-startup-skeleton-at-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environment_list,environment_get,version_get,container_list,container_get,container_counts,container_processes,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary",
+        "MCP_LOG_OUTPUT_BYTES": "219"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "log-startup-skeleton-below-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environment_list,environment_get,version_get,container_list,container_get,container_counts,container_processes,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary",
+        "MCP_LOG_OUTPUT_BYTES": "218"
+      },
+      "expected": {
+        "startup": "failed",
         "targetRequests": 0,
         "mustNotContain": [
           "synthetic-api-key"
