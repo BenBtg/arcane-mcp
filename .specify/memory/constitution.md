@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
 - Version change: (template) → 1.0.0 → 1.1.0 → 1.2.0 (VI: unprefixed tool names + length test)
+  → 2.0.0 (aligned with spec 001: language-neutral, generated bindings optional, safe fixed error
+  summaries, best-effort redaction of unstructured text with a warning)
   1.1.0: (testing: every feature needs ≥1 test;
   security: non-negotiable, ≥1 security test per feature)
 - Principles defined: I. The Arcane API Spec Is the Source of Truth; II. Least Privilege, Read-Only
@@ -9,13 +11,13 @@ Sync Impact Report
 - Added sections: Technology & Distribution Constraints; Development Workflow & Quality Gates
 - Removed sections: none
 - Templates: plan/spec/tasks templates read the constitution at runtime; no edits needed
-- Deferred TODOs: repository visibility (repo: BenBtg/arcane-mcp, not yet created)
+- Deferred TODOs: none
 -->
 
 # Arcane MCP Server Constitution
 
 An independent Model Context Protocol (MCP) server for the Arcane Docker management platform.
-Repository: `BenBtg/arcane-mcp` (visibility to be confirmed).
+Repository: `BenBtg/arcane-mcp`.
 
 ## Core Principles
 
@@ -23,8 +25,9 @@ Repository: `BenBtg/arcane-mcp` (visibility to be confirmed).
 
 - The server targets exactly one pinned Arcane release (initially **v3.4.0**). Its official
   OpenAPI document, as produced by Arcane itself at that release, is vendored in the repository.
-- All request and response types MUST be generated from the vendored spec. Hand-written request
-  or response shapes are forbidden; a gap in the spec is handled by a documented, tested
+- Requests and responses MUST be checked against the vendored spec by automated tests. Bindings
+  generated from the spec are recommended but optional; hand-written shapes are allowed only when
+  those tests validate them against the spec. A gap in the spec is handled by a documented, tested
   exception list, never by silent guesswork.
 - Every tool MUST map to one or more `operationId`s that exist in the pinned spec. A build-time
   check fails if a tool references an unknown `operationId`, path, method or parameter.
@@ -70,8 +73,10 @@ Rationale: an AI client should never hold more power than the operator deliberat
 
 ### IV. Honest Results
 
-- Tools MUST surface Arcane errors faithfully, using the RFC 9457 problem fields (`title`,
-  `detail`, `status`, `errors[]`) and including the missing permission when Arcane names one.
+- Tools MUST report Arcane failures honestly: the actual HTTP status and a safe fixed summary.
+  Upstream RFC 9457 `title`, `detail` and `errors[]` text MUST NOT be echoed or logged. A missing
+  permission is named only when it exactly matches a pinned, allowlisted permission. Client-side
+  and transport errors MUST NOT invent an Arcane status.
 - Streamed operations (project deploy, pull, build) MUST be read to completion; a stream that ends
   with an `error` line is a failure even when the HTTP status was 200. Tools MUST NOT report
   success for an operation that did not succeed.
@@ -83,8 +88,10 @@ Rationale: an AI client should never hold more power than the operator deliberat
   considerations (permissions needed, secrets handled, destructive potential) and each feature
   MUST include at least one security test (refusal when disabled, permission error surfaced,
   input rejected, or secret redacted).
-- No secret (API key, JWT, registry password, `.env` contents marked secret) appears in logs, tool
-  output or error messages.
+- No known secret (API key, client credentials, registry password, `.env` values) appears in
+  server logs, audit records, structured metadata or error messages; `.env` values are always
+  redacted. Container-log and Compose text is shared with best-effort redaction and an explicit
+  warning that unknown secrets may remain.
 - Every ID or name interpolated into a URL path MUST be validated and encoded; path traversal or
   injection into another endpoint MUST be impossible.
 - HTTP transport MUST require client authentication (bearer token at minimum) unless the operator
@@ -100,14 +107,16 @@ Rationale: an AI client should never hold more power than the operator deliberat
   server-side prefix would double up. Names are at most 30 characters, and a test MUST prove the
   longest fully prefixed name stays within the 64-character limit of Claude's API. No tool exists "because the
   endpoint exists".
-- TypeScript on Node.js LTS with the official MCP TypeScript SDK; minimal runtime dependencies.
+- Implementations may use any language (initially Rust and TypeScript; Python allowed), with an
+  official MCP SDK where one exists and minimal runtime dependencies. Every implementation MUST
+  pass the shared conformance fixtures in `specs/`.
 - YAGNI: features beyond the agreed scope need a spec change first.
 
 ## Technology & Distribution Constraints
 
 - Primary distribution is a multi-arch (amd64, arm64) container image published to GHCR, designed
-  to run as an Arcane project. The TypeScript compile stage MUST run natively on the build host
-  (no QEMU emulation for `npm ci`/`tsc`); only the final runtime layer is per-architecture.
+  to run as an Arcane project. The dependency install and compile stages MUST run natively on the
+  build host (no QEMU emulation); only the final runtime layer is per-architecture.
 - stdio transport for local clients; Streamable HTTP transport for remote clients behind a
   reverse proxy or tunnel. No ports are published by default in the example compose file.
 - Configuration precedence: environment variables > config file > defaults. Defaults are the safe
@@ -116,11 +125,11 @@ Rationale: an AI client should never hold more power than the operator deliberat
 ## Development Workflow & Quality Gates
 
 - Spec Kit flow for every feature: specify → plan → tasks → implement; specs live in `specs/`.
-- Every pull request MUST add or update tests for the behaviour it changes, and MUST pass: type check, lint, unit tests, contract tests, spec/operation
-  coverage check, container build for both architectures.
+- Every pull request MUST add or update tests for the behaviour it changes, and MUST pass: static checks, lint, unit tests, contract tests, the shared
+  conformance fixtures, spec/operation coverage check, container build for both architectures.
 - Changes to permissions, presets or write tools MUST update the generated permissions table and
   the README in the same pull request.
-- Dependency audit (`npm audit --omit=dev` high/critical) and secret scanning run on every pull
+- Production dependency audit (high/critical, using the implementation's audit tool) and secret scanning run on every pull
   request; a high or critical finding blocks merge.
 - Live verification against a real Arcane instance of the pinned version is required before a
   write tool is marked stable; results are recorded in the pull request.
@@ -134,4 +143,4 @@ Rationale: an AI client should never hold more power than the operator deliberat
 - Every pull request review checks compliance with these principles; any deviation MUST be listed
   in the plan's Complexity Tracking table with a justification.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
+**Version**: 2.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
