@@ -13050,6 +13050,54 @@
       }
     },
     {
+      "id": "http-auth-disabled-rejects-non-loopback",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_DISABLED": "true",
+        "MCP_HTTP_HOST": "0.0.0.0",
+        "MCP_AUTH_TOKEN": null
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "http-auth-disabled-loopback-call",
+      "base": "container_get-success",
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_DISABLED": "true",
+        "MCP_HTTP_HOST": "127.0.0.1",
+        "MCP_AUTH_TOKEN": null
+      },
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1",
+            "name": "fixture-name",
+            "image": "fixture",
+            "state": {
+              "running": false,
+              "status": "fixture"
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_get\nData: {\"id\":\"container-1\",\"image\":\"fixture\",\"name\":\"fixture-name\",\"state\":{\"running\":false,\"status\":\"fixture\"}}\n"
+      }
+    },
+    {
       "id": "config-leading-zero-integer-accepted",
       "base": "container_get-success",
       "action": "startup",

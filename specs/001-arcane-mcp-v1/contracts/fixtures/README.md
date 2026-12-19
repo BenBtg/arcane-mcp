@@ -123,6 +123,7 @@ explicit annotation booleans against the catalogue's class rules for every liste
 `inputSchemasMatch` is true, compare each input schema structurally with its materialized template,
 ignoring object-key and set-like `required` array order. Ignore fixed `title` and `description`
 annotations when comparing, but require a nonempty description for every top-level input property.
+When a fixture explicitly disables HTTP authentication, send no Authorization header.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 `inputUnicodeRejected` accepts either a canonical tool validation error or a JSON-RPC error code

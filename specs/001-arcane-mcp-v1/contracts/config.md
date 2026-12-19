@@ -36,7 +36,7 @@ read, malformed JSON, a non-object root, non-string values, unknown file keys an
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
 | `MCP_HTTP_HOST` | `0.0.0.0` | HTTP bind address; must be `127.0.0.1` when authentication is disabled |
 | `MCP_HTTP_PORT` | `8080` | HTTP listen port (container-internal) |
-| `MCP_AUTH_TOKEN` | (required for http) | Bearer token clients must send |
+| `MCP_AUTH_TOKEN` | (required for authenticated http) | Bearer token clients must send |
 | `MCP_AUTH_DISABLED` | `false` | Only honoured when bound to 127.0.0.1; logs a warning |
 | `MCP_ALLOWED_ORIGINS` | (empty) | Origin allow-list for browser clients |
 | `MCP_OUTPUT_MAX_BYTES` | `1048576` | Configurable upper bound on per-response representation limits |
