@@ -63,17 +63,17 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 | `project_update` | Read the current compose hash, submit it with the update, and surface a concurrent-update conflict without silently overwriting. |
 | `project_deploy`, `project_redeploy`, `project_pull` | Assert each fixed action; test stream success, stream error, malformed line, premature EOF and timeout. An incomplete stream without a terminal result is unknown, not success. |
 | `project_down`, `project_restart` | Assert the correct action; exercise restart with and without selected services and the specified read-back. |
-| `project_destroy` | Assert both removal flags are explicitly sent and default to false. Exercise opt-in access and the result of a successful removal. |
+| `project_destroy` | Assert both removal flags are explicitly sent and default to false. Exercise opt-in access and the post-delete 404, still-visible and unknown-state outcomes. |
 | `container_start`, `container_stop`, `container_restart` | Assert each fixed action and the specified state read-back. |
 | `container_redeploy`, `container_create` | Assert the operation and valid request body; exercise the specified state read-back and invalid input. |
-| `container_delete` | Assert destructive opt-in and false defaults for force and volume removal; warn when project-managed and exercise successful removal. |
+| `container_delete` | Assert destructive opt-in and false defaults for force and volume removal; test ownership preflight, project-managed warning and post-delete 404, still-visible and unknown-state outcomes. |
 
 ## Unresolved before executable conformance
 
 - Complete per-tool input names, schemas, defaults, bounds, filter support, response content,
   failure formats and exact request/read-back sequences. The catalogue does not yet provide these.
-- Define how deletion is verified. Include permissions required for every secondary read in the
-  catalogue and permission command.
+- Verify every operation and action-specific permission, including secondary reads, against the
+  pinned source and the permission command.
 - Complete list numeric bounds, query serialization and response details in addition to the
   parameters and upstream defaults in [list-inputs.md](list-inputs.md).
 - Complete exact non-log truncation and continuation rules, log truncation edge cases and
