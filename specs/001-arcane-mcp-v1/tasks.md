@@ -64,7 +64,9 @@ resolved.
 - [ ] T013 Check operation IDs, parameters, enum values, permissions, names and uniqueness against the pinned spec.
 - [ ] T014 Test the composed connector, portal and optional prefix name budgets against FR-035.
 - [ ] T015 Test and implement presets and allow/deny lists, with deny winning and destructive access opt-in.
-- [ ] T016 Test and implement configuration precedence, validation, unknown-key handling and secret-safe representation.
+- [ ] T016 Test and implement configuration precedence, validation, unknown-key handling and
+  secret-safe representation, including strict boolean/enum spelling, allow/deny list trimming,
+  duplicates, malformed entries and unknown names.
 - [ ] T071 Test configured output limits and their defaults and upper bounds for every tool result,
   including required notices, UTF-8 boundaries and startup rejection of invalid configurations.
 - [ ] T017 Test and implement one redacted JSON audit record per call, including compose length and hash.

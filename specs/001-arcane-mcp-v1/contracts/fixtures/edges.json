@@ -12958,6 +12958,79 @@
       }
     },
     {
+      "id": "config-boolean-rejects-uppercase",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TLS_INSECURE": "TRUE"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-enum-rejects-uppercase",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "READ-ONLY"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-list-rejects-empty-entry",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ENABLE": "container_get, ,projects-write"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-list-rejects-unknown-entry-safely",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DISABLE": "synthetic-api-key"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-list-trims-and-deduplicates",
+      "base": "container_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_ENABLE": " container_get,\tcontainer_get ",
+        "ARCANE_DISABLE": " container_get "
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
+    },
+    {
       "id": "logs-exact-byte-limit",
       "base": "container_logs-success",
       "config": {
