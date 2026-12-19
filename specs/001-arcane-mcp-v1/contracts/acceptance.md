@@ -1,0 +1,78 @@
+# Shared acceptance scenarios (draft)
+
+These scenarios define the intended black-box coverage for each independent variant. They are
+planning artifacts, not executable fixtures or evidence that any implementation conforms. Exact
+tool schemas, fixture payloads, transport details and several outcomes still need the decisions
+tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
+
+## Common test arrangement
+
+- Run each variant at a recorded revision, with the same configuration, pinned Arcane v3.4.0
+  contract, permissions, synthetic credentials, mock responses and call sequence.
+- Capture MCP discovery, tool calls and responses, Arcane HTTP requests, and server diagnostics
+  and audit records separately. Stdio stdout is a protocol stream, not a diagnostic channel.
+- For each catalogue entry, verify its published input schema, annotations, enabled/disabled
+  behavior, request method, path, query and body against its completed tool contract and the
+  pinned API. Check authentication without exposing synthetic credential values in test reports.
+- Compare all specified outcome fields and required information. Normalize only explicitly
+  identified nondeterministic timestamps, durations and generated identifiers; preserve their
+  relationships across related requests and records. Exact strings and formats required by a
+  contract are compared exactly.
+- Record pass, fail or not run for every scenario, with the variant revision, configuration,
+  fixture version, transport and reason for any omission. A missing scenario is not a pass.
+  Live tests are separate, opt-in and limited to disposable resources.
+
+## Cross-cutting scenarios
+
+| Case | Setup and stimulus | Expected observation |
+|---|---|---|
+| Discovery | Start each preset and apply allow/deny overrides. | Read-only exposes the 28 read tools; operator excludes destructive tools; full exposes all 42; deny wins. Verify names, groups and annotations against the catalogue. |
+| Refusal | Call a disabled tool directly. | Call is refused and audited; no Arcane request is sent. |
+| Environment | Use a single environment, an explicit ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows the agreed contract; ambiguity is reported instead of selecting arbitrarily. |
+| Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid inputs are rejected before an Arcane request; valid path segments are encoded. |
+| Pagination | Exercise list results with zero, one and multiple pages, nonzero offset and absent optional fields. | Return the requested data and applicable shown/total information; missing fields do not render as language-specific placeholders. Defaults and supported filters remain open. |
+| Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | The failure is surfaced with status and available, secret-redacted details; no success is reported. |
+| Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
+| Audit | Exercise success, failure, unknown outcome and refusal. | Each tool call creates one redacted audit record on the applicable transport channel and optional file. Check the required fields without requiring a second record for retries. |
+| Redaction | Run every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
+| Protocol | Run discovery and calls over stdio and authenticated HTTP; try missing and invalid HTTP credentials. | MCP remains parseable; unauthorized HTTP requests are refused; diagnostics do not corrupt stdio stdout. |
+
+## Tool-specific coverage
+
+Each row covers every named tool separately, with at least one valid response and the applicable
+cross-cutting cases. Operation identifiers, fixed actions and permissions come from
+[tools.md](tools.md); assert the actual HTTP request against the pinned OpenAPI and source findings.
+
+| Tools | Additional required scenarios |
+|---|---|
+| `environment_list`, `environment_get`, `version_get` | List and resolve environments; report the connected version and warn on a mismatch with the pin. |
+| `container_list`, `container_get`, `container_counts`, `container_processes` | Return representative state, counts and process data, including empty and missing optional fields. |
+| `container_logs` | Retain the requested recent lines, exercise chunk and line boundaries, disclose truncation and the best-effort warning. The maximum byte count and exact truncation rules are unresolved. |
+| `project_list`, `project_get`, `project_runtime`, `project_counts`, `project_updates` | Return representative project state, service counts and update information; exercise empty results. |
+| `project_compose` | Return Compose content with its warning and redact every `.env` field value, including on error and diagnostic paths. |
+| `image_list`, `image_get`, `image_update_summary` | Return representative image data and update counts, including empty results. |
+| `volume_list`, `volume_get`, `volume_usage` | Return representative volume information and usage, including unavailable optional usage. |
+| `network_list`, `network_get` | Return representative network information and an empty result. |
+| `system_docker_info`, `system_disk_usage` | Return representative Docker information and disk usage, including unavailable optional values. |
+| `activity_list`, `activity_get`, `event_list`, `vulnerability_summary` | Return representative activities, events and vulnerability counts, including empty results. |
+| `project_create` | Assert the multipart `project` and `manifest` parts described in research R3, optional `.env` handling and the specified read-back. |
+| `project_update` | Read the current compose hash, submit it with the update, and surface a concurrent-update conflict without silently overwriting. |
+| `project_deploy`, `project_redeploy`, `project_pull` | Assert each fixed action; test stream success, stream error, malformed line, premature EOF and timeout. An incomplete stream without a terminal result is unknown, not success. |
+| `project_down`, `project_restart` | Assert the correct action; exercise restart with and without selected services and the specified read-back. |
+| `project_destroy` | Assert both removal flags are explicitly sent and default to false. Exercise opt-in access and the result of a successful removal. |
+| `container_start`, `container_stop`, `container_restart` | Assert each fixed action and the specified state read-back. |
+| `container_redeploy`, `container_create` | Assert the operation and valid request body; exercise the specified state read-back and invalid input. |
+| `container_delete` | Assert destructive opt-in and false defaults for force and volume removal; warn when project-managed and exercise successful removal. |
+
+## Unresolved before executable conformance
+
+- Complete per-tool input names, schemas, defaults, bounds, filter support, response content,
+  failure formats and exact request/read-back sequences. The catalogue does not yet provide these.
+- Define how a successful write is reported when read-back fails, and how deletion is verified.
+  Include permissions required for every secondary read in the catalogue and permission command.
+- Resolve whether every list supports search, sort, offset and page size when the pinned Arcane
+  operation lacks some of those parameters, and define any client-side behavior.
+- Decide output size limits and truncation/continuation rules, including a log byte cap. A 256 KiB
+  log cap is a recommendation, not an approved requirement.
+- Supply actual deterministic mock payloads and expected outputs and choose how the shared suite
+  is distributed and invoked. Until then, these scenarios cannot establish parity.
