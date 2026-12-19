@@ -71,8 +71,16 @@ CLI:
 - `arcane-mcp tools` — list enabled tools with class and group
 - `arcane-mcp permissions [--environment <id>]` — print Arcane permission grants needed for the
   enabled tools, one per line, ready to tick in Arcane's API key dialog
-- `arcane-mcp check` — connect, report Arcane version vs pin, verify key can call each enabled
-  read tool's operation (dry run, read-only)
+- `arcane-mcp check` — connect, report Arcane version vs pin, and call enabled read tools whose
+  input schemas have no required properties, using empty input. Never call write or destructive
+  tools. Report each other enabled read tool as `not-checked` because it requires caller-supplied
+  input; do not infer that its permissions work. A version mismatch is a warning. Exit 1 for a
+  failed attempted check, 2 when none failed but any enabled read was not checked, and 0 only
+  when all enabled read tools were checked successfully. Apply ordinary redaction and audit rules
+  to calls; do not print raw upstream responses. Obtain version diagnostics using the `getVersion`
+  and `getEnvironmentVersion` reads even if `version_get` is disabled, following normal environment
+  resolution. If `version_get` is enabled, reuse that diagnostic result for its check instead of
+  repeating those requests. A failed version diagnostic is a failed attempted check.
 
 HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required), `GET /healthz` (no auth, no detail).
 

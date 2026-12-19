@@ -12,8 +12,9 @@ Use the selected variant's documented commands to install dependencies and run i
 unit, contract and security tests; check catalogue and generated permission documentation against
 the pinned spec. Run the same shared black-box scenarios and fixtures against every variant.
 
-Expected: all green; contract tests cover 42 tools; rendered sample output contains no missing-value
-placeholders such as `undefined`, `null` or `[object Object]`. Report absent or unrun tests.
+Expected: all green; contract tests cover 42 tools; rendered sample output contains no accidental
+placeholders such as `undefined` or `[object Object]`. A canonical null denotes an unknown list
+total where specified. Report absent or unrun tests.
 
 ## 2. Read-only against a live Arcane
 
@@ -23,8 +24,9 @@ ARCANE_URL=... ARCANE_API_KEY=... arcane-mcp tools     # 28 read tools, 0 write
 ```
 
 Run the selected variant's documented opt-in read-only live tests against the same test instance.
-Expected: version matches pin; every read tool returns data matching the Arcane UI (spot-check
-containers, projects, images); any write tool call is refused as "not enabled".
+Expected: `check` reports the version and each attempted or skipped read; exit 2 means at least
+one read needed input and was not checked. Spot-check those tools explicitly against the Arcane UI;
+any write tool call is refused as "not enabled".
 
 ## 3. Project lifecycle (test environment only)
 

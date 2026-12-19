@@ -156,7 +156,8 @@ The read-only stage is incomplete; review any existing partial implementation be
 - [ ] T057 [P] [US7] Build amd64 and arm64 container images with a non-root user and healthcheck.
 - [ ] T058 [P] [US7] Configure multi-architecture image publication, timeouts and provenance using the agreed variant-specific image names.
 - [ ] T059 [US7] `deploy/compose.yaml` (server + cloudflared, no published ports) and `deploy/.env.example`; CI validates compose with `docker compose config`
-- [ ] T060 [US7] `arcane-mcp check` command (version vs pin, dry-run read of each enabled read tool's operation) with tests
+- [ ] T060 [US7] Test and implement `arcane-mcp check`: version vs pin, zero-input enabled reads,
+  explicit not-checked results for reads needing inputs, safe output and documented exit codes.
 
 ---
 
