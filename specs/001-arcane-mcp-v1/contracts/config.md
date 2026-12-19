@@ -30,6 +30,7 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `MCP_LOG_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in a container-log result, including notices |
 | `MCP_TOOL_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in any other tool result, including notices |
 | `MCP_LOG_TRUNCATION` | `newest` | Log text retained when the byte limit truncates it: `newest` \| `oldest` |
+| `MCP_TOOL_TRUNCATION` | `oldest` | Other result text retained when the byte limit truncates it: `oldest` \| `newest` |
 | `AUDIT_LOG_FILE` | (none) | Also write audit JSON lines to this file |
 | `LOG_LEVEL` | `info` | `debug` never prints secrets either |
 

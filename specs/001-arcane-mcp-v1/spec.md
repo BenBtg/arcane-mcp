@@ -314,6 +314,8 @@ health check passes; the portal lists the tools.
   newest or oldest selected text, MUST be configurable. Defaults are 200 lines, a maximum of
   2,000 lines and the newest text. Limits are finite and positive; invalid configuration fails
   startup. Redaction and its warnings cannot be disabled by these settings.
+- **FR-056**: The truncation direction for other tool results MUST be configurable, defaulting to
+  retaining the beginning of the result. Mandatory notices and the first-line result remain visible.
 
 **Quality & distribution**
 

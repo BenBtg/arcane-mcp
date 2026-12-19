@@ -105,6 +105,8 @@ are excluded from this measurement. The configurable upper bound for both limits
 
 A truncated response states that it was truncated. Log responses warn that unknown secrets may
 remain; the default is to retain the newest selected log text when the byte limit is exceeded, but
-the operator may instead select the oldest. Do not split UTF-8 characters. The underlying log
+the operator may instead select the oldest. Other results default to retaining the beginning,
+but may be configured to retain the end. Reserve space for the first-line result and mandatory
+notices before truncating content. Do not split UTF-8 characters. The underlying log
 download has no tail or offset parameter, so truncation does not imply a way to fetch an earlier
 portion. Exact input schema and remaining truncation edge cases remain part of T067.
