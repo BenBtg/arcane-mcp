@@ -55,8 +55,9 @@ startup diagnostic `TLS certificate verification is disabled for Arcane.` regard
 | `AUDIT_LOG_FILE` | (none) | Also write audit JSON lines to this file |
 | `LOG_LEVEL` | `info` | `debug` never prints secrets either |
 
-The 262144-byte per-representation defaults are provisional recommendations, not a user-selected
-limit. Use them consistently in the shared fixtures unless the specification is revised.
+The user selected 256 KiB as the default for log and other MCP text responses, and specified that
+these limits must be configurable rather than hard-coded. The same per-representation defaults
+apply to canonical structured results under the shared result contract.
 
 Byte and line limits must be positive finite integers; the two per-response limits cannot exceed
 `MCP_OUTPUT_MAX_BYTES`, and `ARCANE_LOG_DEFAULT_LINES` cannot exceed `ARCANE_LOG_MAX_LINES`.
