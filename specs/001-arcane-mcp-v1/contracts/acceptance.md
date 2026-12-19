@@ -57,7 +57,7 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 | `network_list`, `network_get` | Return representative network information and an empty result. |
 | `system_docker_info`, `system_disk_usage` | Return representative Docker information and disk usage, including unavailable optional values. |
 | `activity_list`, `activity_get`, `event_list`, `vulnerability_summary` | Return representative activities, events and vulnerability counts, including empty results. |
-| `project_create` | Assert the multipart `project` and `manifest` parts described in research R3, optional `.env` handling and the specified read-back. |
+| `project_create` | Assert the multipart `project` and `manifest` parts described in [write-inputs.md](write-inputs.md), optional `.env` handling and the specified read-back. |
 | `project_update` | Read the current compose hash, submit it with the update, and surface a concurrent-update conflict without silently overwriting. |
 | `project_deploy`, `project_redeploy`, `project_pull` | Assert each fixed action; test stream success, stream error, malformed line, premature EOF and timeout. An incomplete stream without a terminal result is unknown, not success. |
 | `project_down`, `project_restart` | Assert the correct action; exercise restart with and without selected services and the specified read-back. |

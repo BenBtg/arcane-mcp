@@ -2,8 +2,9 @@
 
 **Draft:** this catalogue does not yet specify complete per-tool input, output and error contracts.
 Specification gate T067 in [tasks.md](../tasks.md) remains open; do not use this catalogue alone
-as an implementation-ready contract. Read inputs are specified separately in
-[list-inputs.md](list-inputs.md) and [read-inputs.md](read-inputs.md).
+as an implementation-ready contract. Inputs are specified separately in
+[list-inputs.md](list-inputs.md), [read-inputs.md](read-inputs.md) and
+[write-inputs.md](write-inputs.md).
 
 The shared catalogue for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
 permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
