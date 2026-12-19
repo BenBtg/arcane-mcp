@@ -66,5 +66,6 @@ human-readable wording by required information unless a contract specifies exact
 variant revision, environment, commands, results and any skipped scenario.
 
 For live write tests, give each variant its own disposable project and isolated resources with
-equivalent permissions; clean up only those explicitly created by the test. Do not compare
-performance until hardware, workloads, sampling and metrics have been agreed.
+equivalent permissions; clean up only those explicitly created by the test. For optional
+performance comparison, record the hardware, workload and sampling parameters described in
+[contracts/comparison.md](contracts/comparison.md).

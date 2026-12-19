@@ -16,9 +16,10 @@ an Arcane project behind a Cloudflare tunnel and MCP portal.
 
 ## Technical Context
 
-**Languages**: Rust and a TypeScript or Python comparison are under consideration. Runtime versions,
-SDKs, schema-validation libraries and package managers are implementation choices, not requirements.
-Existing TypeScript code is a prototype, not a normative reference implementation.
+**Languages**: Rust and TypeScript are the initial comparison default; Python may be added or
+substituted. Runtime versions, SDKs, schema-validation libraries and package managers are
+implementation choices, not requirements. Existing TypeScript code is a prototype, not a
+normative reference implementation.
 
 **Storage**: none (stateless). Audit records are JSON lines; see the transport-specific channels in
 the configuration contract.
@@ -73,6 +74,7 @@ specs/001-arcane-mcp-v1/
 │   ├── write-inputs.md  # Project and container write inputs (draft)
 │   ├── write-outputs.md # Minimum write-result information (draft)
 │   ├── config.md        # Environment variables, presets, CLI
+│   ├── comparison.md    # Variant isolation, harness and optional benchmark plan
 │   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
 └── tasks.md             # Phase 2 (/speckit-tasks)
 ```
@@ -92,10 +94,9 @@ generated identifiers and other fixture-declared nondeterministic values; compar
 except where the contracts require a specific string or format. Run destructive live tests only
 against separately provisioned disposable environments.
 
-**Open decisions before implementation**: choose TypeScript or Python as the comparison to Rust
-(or explicitly choose both); decide variant isolation and artifact/image naming; choose how the
-common conformance harness is distributed and invoked; agree benchmark hardware, workload, metrics
-and success thresholds. These decisions are not implied by the existing TypeScript prototype.
+The default comparison, isolation, common harness invocation and optional benchmark method are in
+[contracts/comparison.md](contracts/comparison.md). These are configurable choices, not proof that
+either variant conforms or that a performance winner has been selected.
 
 ## Phases
 
