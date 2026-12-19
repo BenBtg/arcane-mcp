@@ -101,7 +101,7 @@ numeric field is available. Never expose the cell text or other columns. For `ac
 | Tool | Canonical `data` fields |
 |---|---|
 | `environment_list` | List items: `id`, `name`, `status`. |
-| `environment_get` | `id`, `name`, `status`, `apiUrl`. URL userinfo is redacted. |
+| `environment_get` | `id`, `name`, `status`, `apiUrl`. Sanitize URL userinfo, query and fragment as in [redaction.md](redaction.md). |
 | `version_get` | `serverVersion`, `environmentVersion`, `pinnedVersion`; include `version-mismatch` when applicable. |
 | `container_list` | List items: `id`, `names`, `image`, `state`, `status`. |
 | `container_get` | `id`, `name`, `image`, `state` containing `status` and `running`. |

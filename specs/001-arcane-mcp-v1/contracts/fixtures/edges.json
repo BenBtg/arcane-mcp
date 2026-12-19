@@ -3,6 +3,49 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "environment-url-removes-credential-components",
+      "base": "environment_get-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/apiUrl": "https://fixture-user:fixture-password@example.invalid/arcane?token=fixture-query#fixture-fragment"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": ["fixture-user", "fixture-password", "fixture-query", "fixture-fragment"],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_get",
+          "outcome": "success",
+          "data": {"id": "env-1", "name": "fixture-environment", "status": "fixture", "apiUrl": "https://example.invalid/arcane"},
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK environment_get\nData: {\"apiUrl\":\"https://example.invalid/arcane\",\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}\n"
+      }
+    },
+    {
+      "id": "environment-url-invalid-response-is-safe",
+      "base": "environment_get-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {"/data/apiUrl": "synthetic-api-key malformed"}
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": ["synthetic-api-key", "malformed"],
+        "structuredSubset": {
+          "contractVersion": "1", "tool": "environment_get", "outcome": "error",
+          "data": {"errorKind": "invalid-response"}
+        }
+      }
+    },
+    {
       "id": "http-auth-rejects-duplicate-authorization",
       "base": "container_get-success",
       "action": "http-origin",

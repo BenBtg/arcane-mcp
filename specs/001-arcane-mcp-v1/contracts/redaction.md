@@ -26,6 +26,12 @@ and schema keys, fixed allowlisted codes and numeric or boolean values are not s
 a credential can coincidentally equal a required constant or a public count, and changing those
 constants would make the protocol unparsable. Never insert an actual credential into a fixed label.
 
+For a present `environment_get.apiUrl`, accept an absolute HTTP(S) URL with a host; otherwise
+return a safe `invalid-response`. Before applying known-secret masking, remove any userinfo and its `@`, and
+remove the entire query and fragment, including their delimiters. Preserve the remaining scheme,
+host, port and path verbatim without URL normalization or percent-decoding. This prevents
+credentials in URL components from becoming structured output.
+
 ## Conservative `.env` parsing
 
 The shared parser recognizes blank lines and lines whose first non-whitespace character is `#`.
