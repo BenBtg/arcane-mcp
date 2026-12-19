@@ -3,6 +3,163 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "origin-empty-list-denies-browser-request",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": "https://client.example", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-allowed-exact-post",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": " https://client.example,\thttps://other.example "},
+      "httpProbe": {"method": "POST", "origin": "https://client.example", "authorization": "valid"},
+      "expected": {"httpStatus": 200, "httpAllowOrigin": "https://client.example", "httpMcpDispatched": true, "targetRequests": 0}
+    },
+    {
+      "id": "origin-allowed-still-requires-authentication",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "https://client.example", "authorization": "missing"},
+      "expected": {"httpStatus": 401, "httpAllowOrigin": "https://client.example", "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-absent-still-requires-authentication",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": null, "authorization": "missing"},
+      "expected": {"httpStatus": 401, "httpAllowOrigin": null, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-absent-authenticated-request",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": null, "authorization": "valid"},
+      "expected": {"httpStatus": 200, "httpAllowOrigin": null, "httpMcpDispatched": true, "targetRequests": 0}
+    },
+    {
+      "id": "origin-match-does-not-normalize-port",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "https://client.example:443", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-null-denied",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "null", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-empty-header-denied",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-combined-values-denied",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "https://client.example, https://other.example", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-secret-not-reflected",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "POST", "origin": "https://synthetic-http-token.example", "authorization": "valid"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0, "mustNotContain": ["synthetic-http-token"]}
+    },
+    {
+      "id": "origin-preflight-permits-supported-headers-without-auth",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://client.example", "authorization": "missing", "requestMethod": "POST", "requestHeaders": "Authorization, Content-Type, MCP-Protocol-Version"},
+      "expected": {"httpStatus": 204, "httpAllowOrigin": "https://client.example", "httpPreflightAllowed": true, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-disallowed-origin",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://other.example", "authorization": "missing", "requestMethod": "POST"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-missing-origin",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": null, "authorization": "missing", "requestMethod": "POST"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-unsupported-method",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://client.example", "authorization": "missing", "requestMethod": "DELETE"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-missing-method",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://client.example", "authorization": "missing"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-unsupported-header",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://client.example", "authorization": "missing", "requestMethod": "POST", "requestHeaders": "authorization, x-unapproved"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-preflight-rejects-empty-header-entry",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {"method": "OPTIONS", "origin": "https://client.example", "authorization": "missing", "requestMethod": "POST", "requestHeaders": "authorization,,content-type"},
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpPreflightAllowed": false, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "origin-config-rejects-wildcard",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "*"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key", "synthetic-http-token"]}
+    },
+    {
+      "id": "origin-config-rejects-empty-entry",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example, ,https://other.example"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key", "synthetic-http-token"]}
+    },
+    {
+      "id": "origin-config-rejects-path-without-echo",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example/synthetic-http-token"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key", "synthetic-http-token"]}
+    },
+    {
       "id": "disabled-destructive-tool",
       "base": "container_delete-success",
       "config": {

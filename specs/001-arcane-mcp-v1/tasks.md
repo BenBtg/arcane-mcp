@@ -153,8 +153,11 @@ The read-only stage is incomplete; review any existing partial implementation be
 
 ## Phase 9: US7 Run as an Arcane project (P2)
 
-- [ ] T055 [US7] Test 401 without bearer, constant-time comparison, loopback-only auth disablement, minimal `/healthz`, and a Streamable HTTP POST round-trip.
-- [ ] T056 [US7] Implement stateless Streamable HTTP, authentication and Origin allow-list.
+- [ ] T055 [US7] Test 401 without bearer, constant-time comparison, loopback-only auth disablement,
+  minimal `/healthz`, Streamable HTTP POST, exact Origin matching and unauthenticated validated
+  preflights, including rejected origins, methods and headers and secret-safe responses.
+- [ ] T056 [US7] Implement stateless Streamable HTTP, authentication and Origin/CORS handling
+  according to [config.md](contracts/config.md).
 - [ ] T057 [P] [US7] Build amd64 and arm64 container images with a non-root user and healthcheck.
 - [ ] T058 [P] [US7] Configure multi-architecture image publication, timeouts and provenance using the agreed variant-specific image names.
 - [ ] T059 [US7] `deploy/compose.yaml` (server + cloudflared, no published ports) and `deploy/.env.example`; CI validates compose with `docker compose config`

@@ -38,7 +38,7 @@ read, malformed JSON, a non-object root, non-string values, unknown file keys an
 | `MCP_HTTP_PORT` | `8080` | HTTP listen port (container-internal) |
 | `MCP_AUTH_TOKEN` | (required for authenticated http) | Bearer token clients must send |
 | `MCP_AUTH_DISABLED` | `false` | Only honoured when bound to 127.0.0.1; logs a warning |
-| `MCP_ALLOWED_ORIGINS` | (empty) | Origin allow-list for browser clients |
+| `MCP_ALLOWED_ORIGINS` | (empty) | Comma-separated exact HTTP(S) origins permitted for browser clients; empty permits no Origin |
 | `MCP_OUTPUT_MAX_BYTES` | `1048576` | Configurable upper bound on per-response representation limits |
 | `MCP_LOG_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes for each text and canonical structured representation of a container-log result |
 | `MCP_TOOL_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes for each text and canonical structured representation of another tool result |
@@ -86,7 +86,44 @@ CLI:
   resolution. If `version_get` is enabled, reuse that diagnostic result for its check instead of
   repeating those requests. A failed version diagnostic is a failed attempted check.
 
-HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required), `GET /healthz` (no auth, no detail).
+HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required unless the loopback-only opt-out is
+enabled), `GET /healthz` (no auth, no detail), and CORS preflight `OPTIONS /mcp`.
+
+### HTTP Origin and CORS
+
+Origin is not authentication: an accepted Origin never bypasses bearer authentication or the
+loopback-only authentication opt-out. `/healthz` remains unauthenticated. Apply the following
+Origin gate to all HTTP requests, including `/healthz` and preflight, before invoking MCP:
+
+- Parse `MCP_ALLOWED_ORIGINS` as a comma-separated list, trimming ASCII spaces and tabs around
+  entries and removing duplicates. The empty string permits no Origin-bearing request. Reject empty
+  entries in a nonempty list, wildcards, `null`, and entries other than one ASCII serialized
+  `http` or `https` origin with host and optional port, without userinfo, path, query or fragment.
+  Invalid settings fail startup with a fixed safe error, without echoing their contents.
+- A request with no Origin passes this gate and still follows the endpoint's usual authentication
+  rules. A request with one Origin passes only when it is a single valid origin exactly equal,
+  byte for byte and case-sensitively, to a configured entry after HTTP header optional whitespace
+  is removed. Do not normalize schemes, host spelling, default ports or trailing slashes.
+  Reject `null`, malformed, multiple or comma-combined Origin values. Deny a failed gate with
+  HTTP 403 and an empty body, without an MCP invocation, Arcane request, tool-call audit record,
+  reflected Origin, credential or arbitrary request text.
+- Include `Origin` in the `Vary` response field. For a non-preflight request with an accepted
+  Origin, include `Access-Control-Allow-Origin` with exactly that origin, including on an
+  authentication failure; never return `*` or reflect a rejected value.
+- A preflight is an `OPTIONS /mcp` request with one accepted Origin and
+  `Access-Control-Request-Method: POST`. Its optional comma-separated
+  `Access-Control-Request-Headers` names are HTTP tokens, compared case-insensitively after
+  trimming ASCII spaces and tabs; all must be from `accept`, `authorization`, `content-type`,
+  `mcp-protocol-version` and `mcp-session-id`. Reject malformed or empty list entries, multiple
+  request-method values, unsupported methods and unsupported headers with HTTP 403 and an empty
+  body. A preflight without Origin is also rejected. Invalid preflights do not receive
+  `Access-Control-Allow-Origin`. All preflight responses also include
+  `Access-Control-Request-Method` and `Access-Control-Request-Headers` in `Vary`.
+- A valid preflight returns HTTP 204 with an empty body, `Access-Control-Allow-Origin` set to the
+  matched Origin, `Access-Control-Allow-Methods: POST`, and `Access-Control-Allow-Headers` set to
+  `accept, authorization, content-type, mcp-protocol-version, mcp-session-id`. It requires no bearer
+  token and invokes neither MCP nor Arcane and exposes no protected data. Ordinary requests,
+  including the subsequent POST, still require their normal authorization.
 
 Audit records and diagnostics go to stderr in stdio mode so stdout remains a valid MCP protocol
 stream. In HTTP mode, audit records go to stdout; the optional audit file receives records in either

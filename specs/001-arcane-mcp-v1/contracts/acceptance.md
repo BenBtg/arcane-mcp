@@ -47,6 +47,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Redaction | Run the recognized-form checks in [redaction.md](redaction.md) and every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
 | Freeform suppression | Seed distinct synthetic markers in error details, progress lines, process command lines, activity messages, event titles and project update error messages. | No raw marker appears in tool responses, diagnostics or audit; safe status, counts and numeric process IDs remain available. |
 | Protocol | Run discovery and calls over stdio and authenticated HTTP; try missing and invalid HTTP credentials. | MCP remains parseable; unauthorized HTTP requests are refused; diagnostics do not corrupt stdio stdout. |
+| Origin and preflight | Exercise an empty and populated allow-list, exact and differing origins, null and combined values, absent Origin, valid and missing bearer credentials, and valid and invalid preflights. | Apply [config.md](config.md) before MCP dispatch. A valid preflight is unauthenticated and carries no protected data; a matching Origin does not authenticate a POST. Verify CORS headers and `Vary`, no reflection on rejection, and no target call or tool audit for preflight/rejection. |
 
 ## Tool-specific coverage
 

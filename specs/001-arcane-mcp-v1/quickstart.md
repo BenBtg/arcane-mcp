@@ -47,7 +47,10 @@ after each step.
 
 ## 5. Security checks
 
-- HTTP mode without `Authorization: Bearer` → 401, audit record `refused`.
+- An MCP HTTP POST without `Authorization: Bearer` → 401 and a safe diagnostic, without a
+  tool-call audit record. An Origin-bearing request with the default empty allow-list → 403.
+  Configure `MCP_ALLOWED_ORIGINS` with exact browser origins when needed; matching an Origin
+  does not replace bearer authentication. See [config.md](contracts/config.md) for preflight.
 - Tool arg `containerId="../../settings"` → rejected before any request.
 - Project create with `.env` `SECRET=hunter2` → `hunter2` absent from logs and audit file.
 

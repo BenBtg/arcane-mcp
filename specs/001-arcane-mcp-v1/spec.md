@@ -198,8 +198,9 @@ health check passes; the portal lists the tools.
 
 1. **Given** the example compose file and `.env`, **When** the operator deploys it in Arcane,
    **Then** the server starts, connects to Arcane, and reports healthy.
-2. **Given** HTTP mode, **When** a request arrives without the configured client credential,
-   **Then** it is rejected and logged.
+2. **Given** authenticated HTTP mode, **When** an MCP POST arrives without the configured client
+   credential, **Then** it is rejected with a safe diagnostic. `/healthz` and validated CORS
+   preflights are unauthenticated exceptions and do not invoke a tool.
 
 ### Edge Cases
 
@@ -303,6 +304,9 @@ health check passes; the portal lists the tools.
 - **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
 - **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
   explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.
+  `/healthz` and validated CORS preflights are unauthenticated exceptions. An Origin-bearing request
+  MUST be rejected unless its Origin exactly matches the configured allow-list; Origin is not
+  authentication. Follow [config.md](contracts/config.md) for matching and preflight behavior.
 - **FR-053**: Every tool call MUST attempt one structured audit record (time, client, tool,
   redacted arguments, outcome, duration, Arcane activity ID when present) on the primary sink:
   stderr in stdio mode or stdout in HTTP mode, and optionally a file. Sink failures MUST be

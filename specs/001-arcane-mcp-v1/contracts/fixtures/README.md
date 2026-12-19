@@ -124,6 +124,19 @@ explicit annotation booleans against the catalogue's class rules for every liste
 ignoring object-key and set-like `required` array order. Ignore fixed `title` and `description`
 annotations when comparing, but require a nonempty description for every top-level input property.
 When a fixture explicitly disables HTTP authentication, send no Authorization header.
+For `action: http-origin`, do not initialize MCP beforehand: send one request to `/mcp`, with the
+specified `Origin` omitted when null, the indicated valid, invalid or missing bearer credential,
+and optional preflight headers exactly as supplied. For POST, send an MCP JSON-RPC `initialize`
+request with ID 1, protocol version `2025-03-26`, empty capabilities and client name/version
+`fixture`/`1`; accept a valid negotiated initialize result for HTTP 200. For POST, send
+`Accept: application/json, text/event-stream` and `Content-Type: application/json`. For OPTIONS,
+send no body and add the specified request-method and request-headers fields. Count MCP
+dispatch separately from target Arcane requests. For rejected requests and all preflights, assert
+no tool call or tool-call audit; for successful initialization, assert no tool call. Check
+`httpStatus`, exact `Access-Control-Allow-Origin` or its absence, empty body where specified, and
+the contract's `Vary` requirements. If `httpPreflightAllowed` is true, require the exact permitted
+method/header fields in [config.md](../config.md); otherwise require that neither CORS allow field
+is present. Apply `mustNotContain` to response headers and body as well as diagnostics and audit.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 `inputUnicodeRejected` accepts either a canonical tool validation error or a JSON-RPC error code

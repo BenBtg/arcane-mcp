@@ -116,6 +116,11 @@
         "auditChannel": {"enum": ["stdout", "stderr"]},
         "unauthenticatedRejected": {"type": "boolean"},
         "invalidTokenRejected": {"type": "boolean"},
+        "httpStatus": {"type": "integer", "minimum": 100, "maximum": 599},
+        "httpAllowOrigin": {"type": ["string", "null"]},
+        "httpPreflightAllowed": {"type": "boolean"},
+        "httpEmptyBody": {"type": "boolean"},
+        "httpMcpDispatched": {"type": "boolean"},
         "auditFileRecords": {"$ref": "#/$defs/count"},
         "auditFailureFlag": {"type": "boolean"},
         "processStopped": {"type": "boolean"},
@@ -241,7 +246,19 @@
         "input": {"type": "object"},
         "replaceInput": {"type": "object"},
         "rawToolArgumentsJson": {"type": "string"},
-        "action": {"enum": ["startup", "discover", "discover-and-call", "http-authentication"]},
+        "action": {"enum": ["startup", "discover", "discover-and-call", "http-authentication", "http-origin"]},
+        "httpProbe": {
+          "type": "object",
+          "required": ["method", "origin", "authorization"],
+          "properties": {
+            "method": {"enum": ["POST", "OPTIONS"]},
+            "origin": {"type": ["string", "null"]},
+            "authorization": {"enum": ["valid", "missing", "invalid"]},
+            "requestMethod": {"type": "string"},
+            "requestHeaders": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
         "replaceExchange": {"$ref": "#/$defs/index"},
         "responses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edgeResponse"}},
         "expectedRequestPath": {"type": "string", "pattern": "^/"},
@@ -296,7 +313,17 @@
         {"not": {"required": ["input", "replaceInput"]}},
         {"not": {"required": ["input", "rawToolArgumentsJson"]}},
         {"not": {"required": ["replaceInput", "rawToolArgumentsJson"]}},
-        {"not": {"required": ["configFile", "configFileRaw"]}}
+        {"not": {"required": ["configFile", "configFileRaw"]}},
+        {
+          "if": {"properties": {"action": {"const": "http-origin"}}, "required": ["action"]},
+          "then": {
+            "required": ["httpProbe"],
+            "properties": {
+              "expected": {"required": ["httpStatus", "httpAllowOrigin", "httpMcpDispatched", "targetRequests"]}
+            }
+          },
+          "else": {"not": {"required": ["httpProbe"]}}
+        }
       ]
     },
     "edges": {
