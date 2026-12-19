@@ -211,7 +211,8 @@ health check passes; the portal lists the tools.
   when available, not success.
 - Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
   message is returned after secret redaction.
-- IDs or names containing `/`, `..`, `?` or encoded separators: rejected before any request.
+- IDs or names used as path segments containing `/`, `..`, `?` or encoded separators: rejected
+  before the target operation request.
 - Very large outputs (long container lists, big compose files, logs): truncated with a note. A way
   to fetch more is provided only where the underlying operation supports it.
 - Arcane returns a field the spec marks optional as absent: rendered as "unknown", never "undefined".
