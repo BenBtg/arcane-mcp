@@ -38,7 +38,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Output limits | Use default and non-default byte limits and upper bounds; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and discloses truncation; invalid configurations fail startup. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | The failure is surfaced with status and available, secret-redacted details; no success is reported. |
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
-| Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with a warning that resulting state is unknown; do not repeat the write. |
+| Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with `isError: false` and a warning that resulting state is unknown; do not repeat the write. |
 | Audit | Exercise success, failure, unknown outcome and refusal. | Each tool call creates one redacted audit record on the applicable transport channel and optional file. Check the required fields without requiring a second record for retries. |
 | Redaction | Run every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
 | Protocol | Run discovery and calls over stdio and authenticated HTTP; try missing and invalid HTTP credentials. | MCP remains parseable; unauthorized HTTP requests are refused; diagnostics do not corrupt stdio stdout. |
@@ -63,12 +63,69 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 | `activity_list`, `activity_get`, `event_list`, `vulnerability_summary` | Return representative activities, events and vulnerability counts, including empty results. |
 | `project_create` | Assert the multipart `project` and `manifest` parts described in [write-inputs.md](write-inputs.md), optional `.env` handling and the specified read-back. |
 | `project_update` | Read the current compose hash, submit it with the update, and surface a concurrent-update conflict without silently overwriting. |
-| `project_deploy`, `project_redeploy`, `project_pull` | Assert each fixed action; test stream success, stream error, malformed line, premature EOF and timeout. An incomplete stream without a terminal result is unknown, not success. |
+| `project_deploy`, `project_redeploy`, `project_pull` | Assert each fixed action; test stream success, stream error, malformed line, premature EOF and timeout. An incomplete stream without a terminal result is unknown with `isError: true`, not success. |
 | `project_down`, `project_restart` | Assert the correct action; exercise restart with and without selected services and the specified read-back. |
 | `project_destroy` | Assert both removal flags are explicitly sent and default to false. Exercise opt-in access and the post-delete 404, still-visible and unknown-state outcomes. |
 | `container_start`, `container_stop`, `container_restart` | Assert each fixed action and the specified state read-back. |
 | `container_redeploy`, `container_create` | Assert the operation and valid request body; exercise the specified state read-back and invalid input. |
 | `container_delete` | Assert destructive opt-in and false defaults for force and volume removal; test ownership preflight, project-managed warning and post-delete 404, still-visible and unknown-state outcomes. |
+
+## Example deterministic scenarios
+
+These examples specify mock observations, not live system state. They do not replace the missing
+per-tool fixture set. Every credential below is synthetic.
+
+### Project runtime
+
+With the selected environment resolved to ID `env-1`, call `project_runtime` with
+`projectId=project-1`. The target request is
+`GET /agents/env-1/projects/project-1/runtime`. Return HTTP 200 with:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "project-1",
+    "name": "demo",
+    "path": "/fixture/demo",
+    "status": "running",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "tags": [],
+    "composeHistoryLimit": 0,
+    "runningCount": 1,
+    "serviceCount": 1,
+    "isArchived": false,
+    "runtimeServices": [
+      {"name": "web", "image": "nginx:alpine", "status": "running"}
+    ]
+  }
+}
+```
+
+The MCP response is not an error and identifies `project-1`, `demo`, `running`, one running
+service of one, and service `web` with its image and status. Exact wording is not prescribed.
+Any environment-discovery requests are accounted for separately from the target request.
+
+### Confirmed container start with failed read-back
+
+With the operator preset and environment ID `env-1`, call `container_start` with
+`containerId=container-1`. Return HTTP 200 to
+`POST /agents/env-1/containers/container-1?action=start` with:
+
+```json
+{"success": true, "data": {"message": "started", "activityId": "activity-1"}}
+```
+
+Return HTTP 503 to `GET /agents/env-1/containers/container-1` with:
+
+```json
+{"title": "Service unavailable", "status": 503, "detail": "Synthetic read-back failure"}
+```
+
+The response has `isError: false`, identifies the confirmed start and `activity-1`, and warns
+that resulting state is unknown. The mock sees exactly one start POST. One redacted audit record
+is produced for the tool call; no credential value appears in the response or audit.
 
 ## Unresolved before executable conformance
 

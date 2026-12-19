@@ -27,8 +27,14 @@ Write outputs reflect observed state rather than assuming a requested state was 
 Progress and Arcane error details are redacted before being returned or logged. A truncated result
 must preserve mandatory warnings and disclose truncation within the configured byte limit.
 
+For an unknown stream outcome, set MCP `isError: true` and state that the write outcome is unknown;
+do not suggest that the write is safe to repeat. For a confirmed write followed by a failed read-back
+or a post-delete read showing the resource still visible, set `isError: false` and include the
+appropriate warning. The response must not claim that the resulting state is confirmed. This
+distinguishes a confirmed action from a failed action while preventing a missing read from being
+mistaken for a reason to repeat the write.
+
 ## Remaining contract work
 
-Specify the exact MCP error/result shape for unknown outcomes and confirmed writes whose read-back
-is unavailable or still visible; define deterministic fixtures and expected results for every
-write. Confirm progress summarization and stream parsing edge cases against the pinned source.
+Define deterministic fixtures and expected results for every write. Confirm progress summarization
+and stream parsing edge cases against the pinned source.
