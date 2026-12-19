@@ -290,14 +290,49 @@ describe('ArcaneClient requests', () => {
         expect((error as ArcaneError).message).not.toContain('read failed');
     });
 
-    it('reports a 200 with invalid JSON as invalid-response', async () => {
+    it('reports a 200 with invalid JSON as invalid-response, keeping the received status', async () => {
         const { fetcher } = scriptedFetcher([
             new Response('<html>not json</html>', { status: 200 }),
         ]);
         const client = new ArcaneClient('http://host:3552', KEY, { fetcher });
-        await expect(client.request('GET', '/agents')).rejects.toMatchObject({
-            kind: 'invalid-response',
+        const error = await client.request('GET', '/agents').catch((cause: unknown) => cause);
+        expect(error).toBeInstanceOf(ArcaneError);
+        expect((error as ArcaneError).kind).toBe('invalid-response');
+        expect((error as ArcaneError).status).toBe(200);
+    });
+
+    it('keeps the received status on an exhausted body-read failure', async () => {
+        const brokenBody = {
+            ok: true,
+            status: 200,
+            headers: new Headers(),
+            text: async () => {
+                throw new Error('read failed');
+            },
+        } as unknown as Response;
+        const { fetcher } = scriptedFetcher([brokenBody]);
+        const client = new ArcaneClient('http://host:3552', KEY, {
+            fetcher,
+            getRetries: 0,
+            sleep: async () => undefined,
         });
+        const error = await client.request('GET', '/agents').catch((cause: unknown) => cause);
+        expect(error).toBeInstanceOf(ArcaneError);
+        expect((error as ArcaneError).kind).toBe('transport');
+        expect((error as ArcaneError).status).toBe(200);
+    });
+
+    it('leaves pre-response transport failures without a status', async () => {
+        const { fetcher } = scriptedFetcher([networkError()]);
+        const client = new ArcaneClient('http://host:3552', KEY, {
+            fetcher,
+            getRetries: 0,
+            sleep: async () => undefined,
+        });
+        const error = await client.request('GET', '/agents').catch((cause: unknown) => cause);
+        expect(error).toBeInstanceOf(ArcaneError);
+        expect((error as ArcaneError).kind).toBe('transport');
+        expect((error as ArcaneError).status).toBeUndefined();
     });
 
     it('identifies an allowlisted permission from a 403 without echoing text', async () => {
@@ -327,6 +362,21 @@ describe('retryAfterMs', () => {
         expect(retryAfterMs('Wed, 19 Dec 2026 12:00:05 GMT', now, 10_000)).toBe(5_000);
         expect(retryAfterMs('Wed, 19 Dec 2026 11:00:00 GMT', now, 10_000)).toBe(0);
         expect(retryAfterMs('Wed, 19 Dec 2026 13:00:00 GMT', now, 1_000)).toBe(1_000);
+    });
+
+    it('interprets timezone-less asctime dates as UTC regardless of host timezone', () => {
+        const originalTz = process.env.TZ;
+        process.env.TZ = 'Etc/GMT+5';
+        try {
+            // asctime form: "Sat Dec 19 12:00:05 2026" is 5 seconds after the
+            // wall clock below when read as UTC. A local-time interpretation
+            // under Etc/GMT+5 would shift the delay by hours.
+            const wallClock = Date.parse('Sat Dec 19 12:00:00 UTC 2026');
+            expect(retryAfterMs('Sat Dec 19 12:00:05 2026', wallClock, 10_000)).toBe(5_000);
+        } finally {
+            if (originalTz === undefined) delete process.env.TZ;
+            else process.env.TZ = originalTz;
+        }
     });
 
     it('ignores invalid values', () => {

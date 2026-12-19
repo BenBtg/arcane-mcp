@@ -6,6 +6,8 @@ on:
 
 permissions:
     contents: read
+    # gitleaks-action v2 calls the pull-request commits API during scans.
+    pull-requests: read
 
 jobs:
     checks:

@@ -80,4 +80,23 @@ describe('percent handling (fixture path-valid-literal-percent)', () => {
         expect(() => validatePathSegment('%FF')).toThrow('not valid UTF-8');
         expect(() => validatePathSegment('x%80y')).toThrow('not valid UTF-8');
     });
+
+    it('rejects double-encoded separators (fixture path-double-encoded-separator)', () => {
+        // one%252Ftwo decodes to one%2Ftwo and then to one/two; the repeated
+        // decoding must reject it before any request, while the original
+        // input would otherwise be forwarded encoded once.
+        expect(() => validatePathSegment('one%252Ftwo')).toThrow('forbidden character');
+        expect(() => validatePathSegment('one%252ftwo')).toThrow('forbidden character');
+        expect(() => validatePathSegment('%252e%252e')).toThrow('traversal');
+    });
+
+    it('accepts repeated encodings of ordinary names', () => {
+        // Dots inside a name are not traversal; only exact "." and ".." are.
+        expect(validatePathSegment('a%252e%252eb')).toBe('a%252e%252eb');
+    });
+
+    it('accepts repeated encodings that decode to safe values', () => {
+        expect(validatePathSegment('one%2541two')).toBe('one%2541two');
+        expect(encodePathSegment('one%2541two')).toBe('one%252541two');
+    });
 });

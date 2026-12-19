@@ -42,7 +42,7 @@ function hasUnpairedSurrogate(value: string): boolean {
  * Malformed escapes (for example `%2g` or a trailing `%`) are literal text.
  * Returns undefined when the decoded bytes are not valid UTF-8.
  */
-function decodePercentEscapes(value: string): string | undefined {
+function decodePercentEscapesOnce(value: string): string | undefined {
     const bytes: number[] = [];
     const encoder = new TextEncoder();
     let index = 0;
@@ -96,15 +96,23 @@ export function validatePathSegment(value: unknown): string {
     if (hasUnpairedSurrogate(value)) {
         throw new Error('Invalid path segment: contains an unpaired surrogate.');
     }
-    const decoded = decodePercentEscapes(value);
-    if (decoded === undefined) {
-        throw new Error('Invalid path segment: escape sequences are not valid UTF-8.');
-    }
-    if (decoded === '.' || decoded === '..') {
-        throw new Error('Invalid path segment: traversal is not allowed.');
-    }
-    if (FORBIDDEN_CHARACTERS.test(decoded) || CONTROL_CHARACTERS.test(decoded)) {
-        throw new Error('Invalid path segment: decoded value contains a forbidden character.');
+    // The shared read-inputs contract requires repeated decoding: a value is
+    // rejected when any decoded form (for example `%252F` -> `%2F` -> `/`)
+    // contains a forbidden shape, even though the original stays unchanged.
+    let decoded = value;
+    for (let pass = 0; pass < 32; pass += 1) {
+        const next = decodePercentEscapesOnce(decoded);
+        if (next === undefined) {
+            throw new Error('Invalid path segment: escape sequences are not valid UTF-8.');
+        }
+        if (next === '.' || next === '..') {
+            throw new Error('Invalid path segment: traversal is not allowed.');
+        }
+        if (FORBIDDEN_CHARACTERS.test(next) || CONTROL_CHARACTERS.test(next)) {
+            throw new Error('Invalid path segment: decoded value contains a forbidden character.');
+        }
+        if (next === decoded) break;
+        decoded = next;
     }
     return value;
 }

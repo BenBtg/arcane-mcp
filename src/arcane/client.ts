@@ -101,7 +101,10 @@ export function retryAfterMs(
         return seconds * 1000;
     }
     if (!HTTP_DATE_PATTERNS.some((pattern) => pattern.test(trimmed))) return undefined;
-    const dateMs = Date.parse(trimmed);
+    // The asctime form carries no timezone; Date.parse would interpret it in
+    // the process's local timezone. HTTP-dates are always UTC.
+    const normalized = /GMT$/i.test(trimmed) ? trimmed : `${trimmed} GMT`;
+    const dateMs = Date.parse(normalized);
     if (Number.isNaN(dateMs)) return undefined;
     const delta = dateMs - wallClockMs;
     if (delta <= 0) return 0;
@@ -282,12 +285,20 @@ export class ArcaneClient {
                     await this.#sleep(this.retryDelayMs(attempt));
                     continue;
                 }
-                throw new ArcaneError('transport', { operationId: options.operationId });
+                // Headers arrived, so the received status is reported; only
+                // pre-response transport failures stay without a status.
+                throw new ArcaneError('transport', {
+                    operationId: options.operationId,
+                    status: response.status,
+                });
             }
             try {
                 return JSON.parse(text);
             } catch {
-                throw new ArcaneError('invalid-response', { operationId: options.operationId });
+                throw new ArcaneError('invalid-response', {
+                    operationId: options.operationId,
+                    status: response.status,
+                });
             }
         }
         // Unreachable: the loop either returns or throws. `lastError` keeps the
