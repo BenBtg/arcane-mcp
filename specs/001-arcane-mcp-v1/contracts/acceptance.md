@@ -135,12 +135,14 @@ that resulting state is unknown. The mock sees exactly one start POST and three 
 One redacted audit record is produced for the tool call; no credential value appears in the response
 or audit.
 
-## Unresolved before executable conformance
+## Remaining specification-gate verification
 
-- Complete any remaining per-tool schema and response details, and verify request/read-back
-  sequences against the pinned source.
-- Verify every operation and action-specific permission, including secondary reads, against the
-  pinned source and the permission command.
-- Complete any remaining response details and configuration-error details.
-- Complete the deterministic mock payloads and expected outputs and choose how the shared suite
-  is distributed and invoked. Until then, these scenarios cannot establish parity.
+- Reconcile the complete fixture set against every required scenario in this document and the
+  secret-leak matrix, including environment resolution, optional fields and transport behavior.
+- Verify the deterministic bounded-selection algorithm and startup skeleton bounds against exact
+  boundary fixtures across outcomes and enabled tools.
+- Recheck input and result schemas, fixture overrides, request/read-back sequences and the pinned
+  operation and action permission maps together. Fix any discrepancies before closing T067/T068.
+
+The shared harness invocation and report shape are defined separately; implementing and executing
+that harness remains future work under T072. No variant has been shown to conform by these drafts.

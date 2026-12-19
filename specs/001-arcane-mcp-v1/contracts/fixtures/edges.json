@@ -13050,6 +13050,19 @@
       }
     },
     {
+      "id": "config-output-smaller-than-mandatory-skeleton",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
       "id": "process-columns-ambiguous-and-unparseable",
       "base": "container_processes-success",
       "replaceResponseFields": {

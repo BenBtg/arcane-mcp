@@ -76,7 +76,27 @@ above and canonical JSON for the complete structured object.
    by a truncation boundary.
 
 If even the mandatory skeleton cannot fit, the configuration is invalid and startup must fail.
-Implementations must calculate the bound for all enabled tool names and mandatory warning
-combinations before accepting calls. Treat invalid UTF-8 or unpaired surrogate data as U+FFFD
-before redaction and byte measurement. The schema and ordering rules must be verified with
-boundary fixtures before the specification gates are closed.
+Before accepting calls, check each enabled tool and each applicable outcome against every
+applicable combination of these warnings, always including `truncated`. Read tools admit
+`success` and `error`; non-destructive write tools also admit `confirmed-state-unknown` and
+`write-outcome-unknown`; destructive tools additionally admit `still-visible`:
+
+- `best-effort` is required for successful logs and Compose; `env-unparsed` is optional only for
+  successful Compose; `version-mismatch` is optional only for successful `version_get`.
+- `project-managed` and `ownership-unknown` are mutually exclusive optional warnings only for
+  `container_delete`. `state-unknown`, `still-visible`, and `write-outcome-unknown` are each
+  required exactly for their corresponding outcome and otherwise absent.
+- `audit-failure` is optional for every tool outcome. No other warning combination is applicable.
+
+Check all possible mandatory skeleton fields that can be present in each such outcome, retaining
+only combinations permitted by the result contract and schema. `status` can be represented by any three-digit HTTP status;
+for a list, check `total` as null and the maximum nonnegative safe integer. Check both flag values
+and all permitted fixed enum values. Check every allowlisted permission, or equivalently the one
+whose canonical JSON encoding is longest. Tool and action names are fixed catalogue names.
+Measure using the actual renderer for that tool and outcome and canonical structured JSON; the
+maximum must fit the applicable configured representation limit. An implementation may compute
+the same maximum analytically instead of enumerating these finite possibilities.
+
+Treat invalid UTF-8 or unpaired surrogate data as U+FFFD before redaction and byte measurement.
+The schema and ordering rules must be verified with boundary fixtures before the specification
+gates are closed.

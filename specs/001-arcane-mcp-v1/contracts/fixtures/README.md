@@ -106,12 +106,13 @@ For `action: discover`, initialize MCP and list tools without invoking any. Comp
 as an unordered exact set of published names. When `discoveryAnnotations` is true, compare all four
 explicit annotation booleans against the catalogue's class rules for every listed tool. When
 `inputSchemasMatch` is true, compare each input schema structurally with its materialized template,
-ignoring object-key and set-like `required` array order.
+ignoring object-key and set-like `required` array order. Ignore fixed `title` and `description`
+annotations when comparing, but require a nonempty description for every top-level input property.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 `inputUnicodeRejected` accepts either a canonical tool validation error or a JSON-RPC error code
 `-32700` or `-32602` before dispatch; in all cases no target request is allowed. A pre-dispatch
 protocol error is not an invoked tool call and does not require a tool-call audit record.
 
-The future shared harness must implement the result mapping and conformance report and extend
-this draft with all remaining required cases before T068 can be closed.
+Before T068 closes, reconcile these drafts with every required acceptance and secret-leak case.
+The future shared harness must implement the result mapping and conformance report under T072.

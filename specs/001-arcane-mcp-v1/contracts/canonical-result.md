@@ -131,8 +131,10 @@ numeric field is available. Never expose the cell text or other columns. For `ac
 
 ## Write and error data
 
-For each confirmed write, `data` contains `resourceId`, `action` (the unprefixed tool name),
-`confirmed: true`, and `activityId` when supplied. Creation also contains `name`; deletion contains `effectiveFlags` with both
+For each confirmed write, the full redacted `data` contains `resourceId`, `action` (the unprefixed
+tool name), `confirmed: true`, and `activityId` when supplied. Creation also contains `name`;
+resource ID, name and activity ID may be shortened or omitted only with truncation disclosure.
+Deletion contains `effectiveFlags` with both
 documented booleans and `deletionReadBack` (`not-found`, `still-visible` or `unknown`). Available
 post-write state is `observedState`: container state contains `status` and `running`; project
 state contains `status`, `runningCount`, and `serviceCount` when available. A confirmed write with
