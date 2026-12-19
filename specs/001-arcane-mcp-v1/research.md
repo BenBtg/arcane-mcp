@@ -6,10 +6,13 @@ the operator's running build).
 
 ## R1. Pinned spec and how to obtain it
 
-- **Decision**: vendor the spec produced by Arcane's own CLI (`arcane openapi`, `backend/cli/openapi.go`)
-  built from tag v3.4.0. CI regenerates it in a job and fails if it differs from the vendored copy.
-- **Facts**: 378 paths, 522 operations (241 GET). Auth schemes: `ApiKeyAuth` (`X-API-Key` header)
-  and `BearerAuth` (JWT). The document's `info.version` reads `dev`, so the pin lives in `spec/PIN`.
+- **Decision**: vendor the spec produced by the official v3.4.0 release binary's `arcane openapi`
+  command (`backend/cli/openapi.go`). The release binary was checked against the published release
+  checksum. CI must regenerate the same document and fail if it differs from the vendored copy.
+- **Facts**: the release document contains 378 paths and 524 operations (241 GET), and its
+  `info.version` is `3.4.0`. Auth schemes: `ApiKeyAuth` (`X-API-Key` header) and `BearerAuth`
+  (JWT). The source commit and release remain pinned in `spec/PIN`; a locally built binary may
+  report a different version unless built with the release's version metadata.
 - **Alternatives**: fetching `/api/openapi.json` from the live instance (works, but ties CI to the
   operator's server); hand-maintained types (rejected by principle I).
 
