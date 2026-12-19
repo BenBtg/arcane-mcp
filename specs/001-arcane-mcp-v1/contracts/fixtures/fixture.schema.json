@@ -236,7 +236,8 @@
         "id": {"type": "string", "minLength": 1},
         "base": {"type": "string", "minLength": 1},
         "config": {"$ref": "#/$defs/settings"},
-        "configFile": {"type": "object", "additionalProperties": {"type": "string"}},
+        "configFile": {"type": "object"},
+        "configFileRaw": {"type": "string"},
         "input": {"type": "object"},
         "replaceInput": {"type": "object"},
         "rawToolArgumentsJson": {"type": "string"},
@@ -294,7 +295,8 @@
       "allOf": [
         {"not": {"required": ["input", "replaceInput"]}},
         {"not": {"required": ["input", "rawToolArgumentsJson"]}},
-        {"not": {"required": ["replaceInput", "rawToolArgumentsJson"]}}
+        {"not": {"required": ["replaceInput", "rawToolArgumentsJson"]}},
+        {"not": {"required": ["configFile", "configFileRaw"]}}
       ]
     },
     "edges": {

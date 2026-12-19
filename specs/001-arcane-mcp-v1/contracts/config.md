@@ -2,7 +2,9 @@
 
 Precedence: environment variables > config file (`ARCANE_CONFIG`, default `/config/arcane-mcp.json`)
 > defaults. The JSON config file uses the same keys and string values as the environment variables
-below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fail startup.
+below. A missing default file is treated as empty; an explicitly configured file that cannot be
+read, malformed JSON, a non-object root, non-string values, unknown file keys and unknown
+`ARCANE_` or `MCP_` environment settings fail startup with a safe error.
 
 | Variable | Default | Meaning |
 |---|---|---|

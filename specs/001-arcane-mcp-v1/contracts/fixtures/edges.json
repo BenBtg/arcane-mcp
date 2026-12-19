@@ -13050,6 +13050,54 @@
       }
     },
     {
+      "id": "config-file-non-object-root-rejected",
+      "base": "container_get-success",
+      "action": "startup",
+      "configFileRaw": "[]",
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-file-non-string-value-rejected",
+      "base": "container_get-success",
+      "action": "startup",
+      "configFile": {
+        "ARCANE_GET_RETRIES": 3
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "config-file-malformed-json-rejected",
+      "base": "container_get-success",
+      "action": "startup",
+      "configFileRaw": "{\"ARCANE_API_KEY\":\"synthetic-api-key\"",
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "explicit-config-file-missing",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_CONFIG": "@fixture/nonexistent-config"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
       "id": "config-file-applies-when-environment-omits-key",
       "base": "container_logs-success",
       "configFile": {
