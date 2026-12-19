@@ -41,7 +41,8 @@ mutating-request expectations to every scenario; never include synthetic secrets
 `edges.json` identifies a baseline by `base`. Each scenario runs independently with a fresh mock
 and server. Merge `config` and `input` into the baseline settings and input respectively; values
 replace existing properties. A null configuration override unsets that key; a null input remains
-an explicit JSON null. Unless explicitly replaced, the
+an explicit JSON null. `replaceInput`, when present instead of `input`, replaces the entire
+argument object. Unless explicitly replaced, the
 baseline exchange's request and response apply. `replaceExchange` is the zero-based target
 exchange to modify; `responses` provides successive attempt responses for that request in order,
 with `fromBaselineExchange` referencing an original response by index.
@@ -52,14 +53,17 @@ empty query means no query parameters. `responseFromBaseline` keeps the original
 `removeFromExchangeResponse` deletes the JSON Pointer from that exchange's mock JSON.
 `replaceResponseFields` overwrites the specified JSON Pointers in that exchange's mock JSON.
 `repeatResponseText` replaces one JSON Pointer with `text` repeated `count` times.
-`auxiliaryEnvironmentList` replaces the discovery response's data array and its pagination
-counts consistently. `text`, `textSegments`, `rawBytesHex`, and `streamLines` replace the selected response
+`auxiliaryEnvironmentList` replaces the discovery response's data array. Set its `totalItems` to
+the array length, `itemsPerPage` to 20, `currentPage` to 1, `totalPages` to the ceiling of length
+divided by 20, and `hasNextPage` to false. `text`, `textSegments`, `rawBytesHex`, and `streamLines` replace the selected response
 body; text segments are concatenated, hexadecimal represents raw bytes, and each stream line ends
 with a newline. A `repeatText`
 segment repeats its text exactly `count` times. `keepStreamOpen` withholds EOF until the
 configured stream timeout; a response with `timeout: true` sends no response until the configured
 request timeout. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
 encoded body into two chunks, including inside UTF-8 characters.
+The report counts the unsplit case and all interior splits separately as described in
+[conformance-report.md](conformance-report.md).
 
 The harness maps `@fixture/audit.jsonl` to a new writable file path in a private temporary
 directory, and `@fixture/existing-directory` to an existing directory path, not a file.
@@ -90,5 +94,5 @@ with `synthetic-invalid-token`; both target the MCP endpoint without invoking a 
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 
-The future shared harness must define a machine-readable result mapping and conformance report,
-and must extend this draft with all remaining required cases before T068 can be closed.
+The future shared harness must implement the result mapping and conformance report and extend
+this draft with all remaining required cases before T068 can be closed.

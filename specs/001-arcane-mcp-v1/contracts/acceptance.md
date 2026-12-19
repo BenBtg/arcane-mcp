@@ -20,10 +20,11 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
   distinguishing confirmed writes from state read-back.
 - Assert the canonical machine-readable result in [canonical-result.md](canonical-result.md),
   including agreement with the human text, redaction and configured limits.
-- Compare all specified outcome fields and required information. Normalize only explicitly
-  identified nondeterministic timestamps, durations and generated identifiers; preserve their
-  relationships across related requests and records. Exact strings and formats required by a
-  contract are compared exactly.
+- Compare all specified outcome fields and required information. Normalize only nondeterministic
+  run-generated timestamps, durations and identifiers in audit or harness metadata; preserve their
+  relationships across related requests and records. Fixture-supplied values, including timestamps
+  and IDs, are compared exactly. Exact strings and formats required by a contract are compared
+  exactly.
 - Record pass, fail or not run for every scenario, with the variant revision, configuration,
   fixture version, transport and reason for any omission. A missing scenario is not a pass.
   Live tests are separate, opt-in and limited to disposable resources.

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane-mcp.invalid/spec/conformance-report.schema.json",
+  "title": "Arcane MCP conformance report",
+  "type": "object",
+  "required": ["format", "variant", "fixtureRevision", "transport", "platform", "results", "summary"],
+  "properties": {
+    "format": {"const": "arcane-mcp-conformance-v1"},
+    "variant": {
+      "type": "object",
+      "required": ["id", "revision", "dirty", "executableLabel"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "revision": {"$ref": "#/$defs/revision"},
+        "dirty": {"type": "boolean"},
+        "executableLabel": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "fixtureRevision": {"$ref": "#/$defs/revision"},
+    "transport": {"enum": ["stdio", "http"]},
+    "platform": {
+      "type": "object",
+      "required": ["os", "architecture"],
+      "properties": {
+        "os": {"type": "string", "minLength": 1},
+        "architecture": {"type": "string", "minLength": 1},
+        "runtime": {"type": "string"},
+        "compiler": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "ARCANE_TOOL_PRESET", "ARCANE_GET_RETRIES", "ARCANE_REQUEST_TIMEOUT_S",
+          "ARCANE_DEPLOY_TIMEOUT_S", "ARCANE_RETRY_BASE_MS", "ARCANE_RETRY_MAX_MS",
+          "ARCANE_LIST_MAX_LIMIT", "ARCANE_LIST_MAX_START", "ARCANE_ACTIVITY_MAX_MESSAGES",
+          "ARCANE_LOG_DEFAULT_LINES", "ARCANE_LOG_MAX_LINES", "ARCANE_STREAM_LINE_MAX_BYTES",
+          "ARCANE_DEPLOY_PROGRESS_ENABLED", "MCP_OUTPUT_MAX_BYTES", "MCP_LOG_OUTPUT_BYTES",
+          "MCP_TOOL_OUTPUT_BYTES", "MCP_LOG_TRUNCATION", "MCP_TOOL_TRUNCATION"
+        ]
+      },
+      "additionalProperties": {"type": ["boolean", "integer", "string"]}
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario", "status", "reasonCodes", "subcases", "failedSubcases", "notRunSubcases"],
+        "properties": {
+          "scenario": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pass", "fail", "not-run"]},
+          "reasonCodes": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/reason"}},
+          "subcases": {"$ref": "#/$defs/count"},
+          "failedSubcases": {"$ref": "#/$defs/count"},
+          "notRunSubcases": {"$ref": "#/$defs/count"},
+          "residualExposure": {"enum": ["not-applicable", "masked", "visible", "partial", "not-observed"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["pass", "fail", "notRun"],
+      "properties": {
+        "pass": {"$ref": "#/$defs/count"},
+        "fail": {"$ref": "#/$defs/count"},
+        "notRun": {"$ref": "#/$defs/count"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "revision": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+    "count": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "reason": {
+      "enum": [
+        "request-mismatch",
+        "protocol-error",
+        "result-mismatch",
+        "text-structured-disagreement",
+        "security-invariant",
+        "audit-invariant",
+        "configuration-error",
+        "timeout",
+        "harness-error",
+        "unsupported",
+        "not-selected"
+      ]
+    }
+  }
+}

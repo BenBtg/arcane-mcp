@@ -1586,6 +1586,103 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "confirmed-state-unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "warnings": {
+            "contains": {
+              "const": "state-unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "still-visible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "warnings": {
+            "contains": {
+              "const": "still-visible"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "write-outcome-unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "warnings": {
+            "contains": {
+              "const": "write-outcome-unknown"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "still-visible"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tool": {
+            "enum": [
+              "project_destroy",
+              "container_delete"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tool": {
+            "enum": [
+              "container_logs",
+              "project_compose"
+            ]
+          },
+          "outcome": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "warnings": {
+            "contains": {
+              "const": "best-effort"
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -3117,7 +3214,8 @@
             "invalid-response",
             "http",
             "stream",
-            "audit"
+            "audit",
+            "environment"
           ]
         },
         "status": {

@@ -206,7 +206,212 @@
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "container_get",
-          "outcome": "error"
+          "outcome": "error",
+          "data": {
+            "errorKind": "environment"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-explicit-id-precedes-default",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": "env-2"
+      },
+      "input": {
+        "environment": "env-1"
+      },
+      "auxiliaryEnvironmentList": [
+        {
+          "apiUrl": "https://one.invalid/",
+          "id": "env-1",
+          "name": "first",
+          "status": "online"
+        },
+        {
+          "apiUrl": "https://two.invalid/",
+          "id": "env-2",
+          "name": "second",
+          "status": "online"
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-name-resolves",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": "env-2"
+      },
+      "input": {
+        "environment": "fixture-environment"
+      },
+      "auxiliaryEnvironmentList": [
+        {
+          "apiUrl": "https://one.invalid/",
+          "id": "env-1",
+          "name": "fixture-environment",
+          "status": "online"
+        },
+        {
+          "apiUrl": "https://two.invalid/",
+          "id": "env-2",
+          "name": "second",
+          "status": "online"
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-id-precedes-colliding-name",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": "env-2"
+      },
+      "input": {
+        "environment": "env-1"
+      },
+      "auxiliaryEnvironmentList": [
+        {
+          "apiUrl": "https://one.invalid/",
+          "id": "env-1",
+          "name": "first",
+          "status": "online"
+        },
+        {
+          "apiUrl": "https://two.invalid/",
+          "id": "env-2",
+          "name": "env-1",
+          "status": "online"
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-single-fallback",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": null
+      },
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-multiple-unselected",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": null
+      },
+      "auxiliaryEnvironmentList": [
+        {
+          "apiUrl": "https://one.invalid/",
+          "id": "env-1",
+          "name": "first",
+          "status": "online"
+        },
+        {
+          "apiUrl": "https://two.invalid/",
+          "id": "env-2",
+          "name": "second",
+          "status": "online"
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "environment"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-none-available",
+      "base": "container_get-success",
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": null
+      },
+      "auxiliaryEnvironmentList": [],
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "environment"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment-name-case-sensitive",
+      "base": "container_get-success",
+      "input": {
+        "environment": "Fixture-Environment"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "environment"
+          }
         }
       }
     },
@@ -6498,6 +6703,5763 @@
           "/data/confirmed",
           "/data/observedState"
         ]
+      }
+    },
+    {
+      "id": "environment_list-input-search",
+      "base": "environment_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "environment_list-input-sort",
+      "base": "environment_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "environment_list-input-order",
+      "base": "environment_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "environment_list-input-start",
+      "base": "environment_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "environment_list-input-limit",
+      "base": "environment_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "environment_list-input-type",
+      "base": "environment_list-success",
+      "input": {
+        "type": "fixture"
+      },
+      "expectedRequestQuery": {
+        "type": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-search",
+      "base": "container_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-sort",
+      "base": "container_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-order",
+      "base": "container_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-start",
+      "base": "container_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-limit",
+      "base": "container_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "container_list-input-groupBy",
+      "base": "container_list-success",
+      "input": {
+        "groupBy": "fixture"
+      },
+      "expectedRequestQuery": {
+        "groupBy": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-updates",
+      "base": "container_list-success",
+      "input": {
+        "updates": "fixture"
+      },
+      "expectedRequestQuery": {
+        "updates": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-standalone",
+      "base": "container_list-success",
+      "input": {
+        "standalone": "fixture"
+      },
+      "expectedRequestQuery": {
+        "standalone": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-label",
+      "base": "container_list-success",
+      "input": {
+        "label": "fixture"
+      },
+      "expectedRequestQuery": {
+        "label": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-status",
+      "base": "container_list-success",
+      "input": {
+        "status": "fixture"
+      },
+      "expectedRequestQuery": {
+        "status": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-includeInternal",
+      "base": "container_list-success",
+      "input": {
+        "includeInternal": true
+      },
+      "expectedRequestQuery": {
+        "includeInternal": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-includeHidden",
+      "base": "container_list-success",
+      "input": {
+        "includeHidden": true
+      },
+      "expectedRequestQuery": {
+        "includeHidden": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-search",
+      "base": "project_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-sort",
+      "base": "project_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-order",
+      "base": "project_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-start",
+      "base": "project_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-limit",
+      "base": "project_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "project_list-input-status",
+      "base": "project_list-success",
+      "input": {
+        "status": "fixture"
+      },
+      "expectedRequestQuery": {
+        "status": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-updates",
+      "base": "project_list-success",
+      "input": {
+        "updates": "fixture"
+      },
+      "expectedRequestQuery": {
+        "updates": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-archived",
+      "base": "project_list-success",
+      "input": {
+        "archived": "fixture"
+      },
+      "expectedRequestQuery": {
+        "archived": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-tags",
+      "base": "project_list-success",
+      "input": {
+        "tags": "fixture"
+      },
+      "expectedRequestQuery": {
+        "tags": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-label",
+      "base": "project_list-success",
+      "input": {
+        "label": "fixture"
+      },
+      "expectedRequestQuery": {
+        "label": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_list-input-name",
+      "base": "project_list-success",
+      "input": {
+        "name": "fixture"
+      },
+      "expectedRequestQuery": {
+        "name": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-search",
+      "base": "image_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-sort",
+      "base": "image_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-order",
+      "base": "image_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-start",
+      "base": "image_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-limit",
+      "base": "image_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "image_list-input-inUse",
+      "base": "image_list-success",
+      "input": {
+        "inUse": "fixture"
+      },
+      "expectedRequestQuery": {
+        "inUse": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-updates",
+      "base": "image_list-success",
+      "input": {
+        "updates": "fixture"
+      },
+      "expectedRequestQuery": {
+        "updates": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-hardened",
+      "base": "image_list-success",
+      "input": {
+        "hardened": "fixture"
+      },
+      "expectedRequestQuery": {
+        "hardened": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "image_list-input-label",
+      "base": "image_list-success",
+      "input": {
+        "label": "fixture"
+      },
+      "expectedRequestQuery": {
+        "label": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-search",
+      "base": "volume_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-sort",
+      "base": "volume_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-order",
+      "base": "volume_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-start",
+      "base": "volume_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-limit",
+      "base": "volume_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-inUse",
+      "base": "volume_list-success",
+      "input": {
+        "inUse": "fixture"
+      },
+      "expectedRequestQuery": {
+        "inUse": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-label",
+      "base": "volume_list-success",
+      "input": {
+        "label": "fixture"
+      },
+      "expectedRequestQuery": {
+        "label": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-includeInternal",
+      "base": "volume_list-success",
+      "input": {
+        "includeInternal": true
+      },
+      "expectedRequestQuery": {
+        "includeInternal": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-search",
+      "base": "network_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-sort",
+      "base": "network_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-order",
+      "base": "network_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-start",
+      "base": "network_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-limit",
+      "base": "network_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "network_list-input-inUse",
+      "base": "network_list-success",
+      "input": {
+        "inUse": "fixture"
+      },
+      "expectedRequestQuery": {
+        "inUse": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_list-input-label",
+      "base": "network_list-success",
+      "input": {
+        "label": "fixture"
+      },
+      "expectedRequestQuery": {
+        "label": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-search",
+      "base": "activity_list-success",
+      "input": {
+        "search": "fixture"
+      },
+      "expectedRequestQuery": {
+        "search": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-sort",
+      "base": "activity_list-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-order",
+      "base": "activity_list-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-start",
+      "base": "activity_list-success",
+      "input": {
+        "start": 0
+      },
+      "expectedRequestQuery": {
+        "start": 0
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-limit",
+      "base": "activity_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-status",
+      "base": "activity_list-success",
+      "input": {
+        "status": "fixture"
+      },
+      "expectedRequestQuery": {
+        "status": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-type",
+      "base": "activity_list-success",
+      "input": {
+        "type": "fixture"
+      },
+      "expectedRequestQuery": {
+        "type": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-resourceType",
+      "base": "activity_list-success",
+      "input": {
+        "resourceType": "fixture"
+      },
+      "expectedRequestQuery": {
+        "resourceType": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-includeTotal",
+      "base": "activity_list-success",
+      "input": {
+        "includeTotal": true
+      },
+      "expectedRequestQuery": {
+        "includeTotal": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/totalItems": 1,
+          "/pagination/totalPages": 1
+        }
+      }
+    },
+    {
+      "id": "event_list-input-type",
+      "base": "event_list-success",
+      "input": {
+        "type": [
+          "container",
+          "project"
+        ]
+      },
+      "expectedRequestQuery": {
+        "type": [
+          "container",
+          "project"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each event's `id`, `type`, `severity` and `timestamp`; never return arbitrary event titles or descriptions.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.severity",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.timestamp",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "mustNotContain": [
+          "fixture-private-event"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "type": "fixture",
+                "severity": "fixture",
+                "timestamp": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "event_list-input-limit",
+      "base": "event_list-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each event's `id`, `type`, `severity` and `timestamp`; never return arbitrary event titles or descriptions.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.severity",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.timestamp",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "mustNotContain": [
+          "fixture-private-event"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "type": "fixture",
+                "severity": "fixture",
+                "timestamp": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_counts-input-includeInternal",
+      "base": "container_counts-success",
+      "input": {
+        "includeInternal": true
+      },
+      "expectedRequestQuery": {
+        "includeInternal": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.unhealthyContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "success",
+          "data": {
+            "totalContainers": 1,
+            "runningContainers": 1,
+            "stoppedContainers": 1,
+            "unhealthyContainers": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_counts-input-includeHidden",
+      "base": "container_counts-success",
+      "input": {
+        "includeHidden": true
+      },
+      "expectedRequestQuery": {
+        "includeHidden": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.unhealthyContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "success",
+          "data": {
+            "totalContainers": 1,
+            "runningContainers": 1,
+            "stoppedContainers": 1,
+            "unhealthyContainers": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_get-input-limit",
+      "base": "activity_get-success",
+      "input": {
+        "limit": 5
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Activity `id`, `type`, `status`, `startedAt` and message count; never return arbitrary message text.",
+        "semanticValues": [
+          {
+            "source": "0:data.activity.id",
+            "value": "activity-1"
+          },
+          {
+            "source": "0:data.activity.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.activity.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.activity.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "messageCount": 1,
+        "mustNotContain": [
+          "fixture-private-activity"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "success",
+          "data": {
+            "id": "activity-1",
+            "type": "fixture",
+            "status": "fixture",
+            "startedAt": "2026-01-01T00:00:00Z",
+            "messageCount": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_get-input-sort",
+      "base": "network_get-success",
+      "input": {
+        "sort": "fixture"
+      },
+      "expectedRequestQuery": {
+        "sort": "fixture"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Network `id`, `name`, `driver`, `scope` and attached `containersList`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "network-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.containersList",
+            "value": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "success",
+          "data": {
+            "id": "network-1",
+            "name": "fixture-name",
+            "driver": "fixture",
+            "scope": "fixture",
+            "containersList": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "network_get-input-order",
+      "base": "network_get-success",
+      "input": {
+        "order": "desc"
+      },
+      "expectedRequestQuery": {
+        "order": "desc"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Network `id`, `name`, `driver`, `scope` and attached `containersList`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "network-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.containersList",
+            "value": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "success",
+          "data": {
+            "id": "network-1",
+            "name": "fixture-name",
+            "driver": "fixture",
+            "scope": "fixture",
+            "containersList": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_deploy-input-forceRecreate",
+      "base": "project_deploy-success",
+      "input": {
+        "forceRecreate": true
+      },
+      "expectedRequestBody": {
+        "forceRecreate": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_deploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_deploy-input-removeOrphans",
+      "base": "project_deploy-success",
+      "input": {
+        "removeOrphans": true
+      },
+      "expectedRequestBody": {
+        "removeOrphans": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_deploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_deploy-input-pullPolicy",
+      "base": "project_deploy-success",
+      "input": {
+        "pullPolicy": "always"
+      },
+      "expectedRequestBody": {
+        "pullPolicy": "always"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_deploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-input-forceRecreate",
+      "base": "project_redeploy-success",
+      "input": {
+        "forceRecreate": true
+      },
+      "expectedRequestBody": {
+        "forceRecreate": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_redeploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-input-removeOrphans",
+      "base": "project_redeploy-success",
+      "input": {
+        "removeOrphans": true
+      },
+      "expectedRequestBody": {
+        "removeOrphans": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_redeploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-input-pullPolicy",
+      "base": "project_redeploy-success",
+      "input": {
+        "pullPolicy": "always"
+      },
+      "expectedRequestBody": {
+        "pullPolicy": "always"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_redeploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_create-input-command",
+      "base": "container_create-success",
+      "input": {
+        "command": [
+          "fixture-command",
+          "argument"
+        ]
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "command": [
+          "fixture-command",
+          "argument"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_create-input-env",
+      "base": "container_create-success",
+      "input": {
+        "env": [
+          "APP_MODE=fixture",
+          "A=B=C"
+        ]
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "env": [
+          "APP_MODE=fixture",
+          "A=B=C"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_create-input-ports",
+      "base": "container_create-success",
+      "input": {
+        "ports": {
+          "80": "8080"
+        }
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "ports": {
+          "80": "8080"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_create-input-labels",
+      "base": "container_create-success",
+      "input": {
+        "labels": {
+          "fixture": "value"
+        }
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "labels": {
+          "fixture": "value"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_create-input-restartPolicy",
+      "base": "container_create-success",
+      "input": {
+        "restartPolicy": "always"
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "restartPolicy": "always"
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_create-input-tags",
+      "base": "project_create-success",
+      "input": {
+        "tags": [
+          "first",
+          "second"
+        ]
+      },
+      "expectedRequestMultipart": {
+        "project": {
+          "name": "fixture-name",
+          "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+          "tags": [
+            "first",
+            "second"
+          ]
+        },
+        "manifest": {
+          "fileChanges": []
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created project ID and name; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_create",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "name": "fixture-name",
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_create-input-envContent",
+      "base": "project_create-success",
+      "input": {
+        "envContent": "SECRET=synthetic-fixture-secret\n"
+      },
+      "expectedRequestMultipart": {
+        "project": {
+          "name": "fixture-name",
+          "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+          "envContent": "SECRET=synthetic-fixture-secret\n"
+        },
+        "manifest": {
+          "fileChanges": []
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created project ID and name; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_create",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "name": "fixture-name",
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_destroy-input-removeFiles",
+      "base": "project_destroy-success",
+      "input": {
+        "removeFiles": true
+      },
+      "expectedRequestBody": {
+        "removeFiles": true,
+        "removeVolumes": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID, the effective `removeFiles` and `removeVolumes` flags, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "effectiveFlags": {
+          "removeFiles": true,
+          "removeVolumes": false
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_destroy",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "effectiveFlags": {
+              "removeFiles": true,
+              "removeVolumes": false
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_destroy-input-removeVolumes",
+      "base": "project_destroy-success",
+      "input": {
+        "removeVolumes": true
+      },
+      "expectedRequestBody": {
+        "removeFiles": false,
+        "removeVolumes": true
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID, the effective `removeFiles` and `removeVolumes` flags, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "effectiveFlags": {
+          "removeFiles": false,
+          "removeVolumes": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_destroy",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "effectiveFlags": {
+              "removeFiles": false,
+              "removeVolumes": true
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_delete-input-force",
+      "base": "container_delete-success",
+      "input": {
+        "force": true
+      },
+      "replaceExchange": 1,
+      "expectedRequestQuery": {
+        "force": true,
+        "volumes": false
+      },
+      "responseFromBaseline": true,
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container ID, effective `force` and `volumes` flags, ownership warning when applicable, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "requiresProjectManagedWarning": true,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "effectiveFlags": {
+          "force": true,
+          "volumes": false
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_delete",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "effectiveFlags": {
+              "force": true,
+              "volumes": false
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [
+            "project-managed"
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_delete-input-volumes",
+      "base": "container_delete-success",
+      "input": {
+        "volumes": true
+      },
+      "replaceExchange": 1,
+      "expectedRequestQuery": {
+        "force": false,
+        "volumes": true
+      },
+      "responseFromBaseline": true,
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container ID, effective `force` and `volumes` flags, ownership warning when applicable, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "requiresProjectManagedWarning": true,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "effectiveFlags": {
+          "force": false,
+          "volumes": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_delete",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "effectiveFlags": {
+              "force": false,
+              "volumes": true
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [
+            "project-managed"
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_update-input-empty-envContent",
+      "base": "project_update-success",
+      "replaceInput": {
+        "projectId": "project-1",
+        "envContent": ""
+      },
+      "replaceExchange": 1,
+      "expectedRequestBody": {
+        "envContent": "",
+        "expectedComposeHash": "fixture-compose-hash"
+      },
+      "responseFromBaseline": true,
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID and update confirmation; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_update",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "project_update-input-empty-composeContent",
+      "base": "project_update-success",
+      "replaceInput": {
+        "projectId": "project-1",
+        "composeContent": ""
+      },
+      "replaceExchange": 1,
+      "expectedRequestBody": {
+        "composeContent": "",
+        "expectedComposeHash": "fixture-compose-hash"
+      },
+      "responseFromBaseline": true,
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID and update confirmation; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_update",
+            "confirmed": true,
+            "activityId": "activity-1",
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_logs-input-one-line",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 1
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Selected log text with the mandatory best-effort warning and truncation disclosure when applicable.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "containsText": [
+          "fixture log line two"
+        ],
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "fixture log line two\n"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        },
+        "mustNotContain": [
+          "fixture log line one"
+        ]
+      }
+    },
+    {
+      "id": "container_list-input-includeInternal-false",
+      "base": "container_list-success",
+      "input": {
+        "includeInternal": false
+      },
+      "expectedRequestQuery": {
+        "includeInternal": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-includeHidden-false",
+      "base": "container_list-success",
+      "input": {
+        "includeHidden": false
+      },
+      "expectedRequestQuery": {
+        "includeHidden": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "volume_list-input-includeInternal-false",
+      "base": "volume_list-success",
+      "input": {
+        "includeInternal": false
+      },
+      "expectedRequestQuery": {
+        "includeInternal": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "activity_list-input-includeTotal-false",
+      "base": "activity_list-success",
+      "input": {
+        "includeTotal": false
+      },
+      "expectedRequestQuery": {
+        "includeTotal": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_counts-input-includeInternal-false",
+      "base": "container_counts-success",
+      "input": {
+        "includeInternal": false
+      },
+      "expectedRequestQuery": {
+        "includeInternal": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.unhealthyContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "success",
+          "data": {
+            "totalContainers": 1,
+            "runningContainers": 1,
+            "stoppedContainers": 1,
+            "unhealthyContainers": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_counts-input-includeHidden-false",
+      "base": "container_counts-success",
+      "input": {
+        "includeHidden": false
+      },
+      "expectedRequestQuery": {
+        "includeHidden": false
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.unhealthyContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "success",
+          "data": {
+            "totalContainers": 1,
+            "runningContainers": 1,
+            "stoppedContainers": 1,
+            "unhealthyContainers": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "container_list-input-limit-zero",
+      "base": "container_list-success",
+      "input": {
+        "limit": 0
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-input-start-negative",
+      "base": "container_list-success",
+      "input": {
+        "start": -1
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-input-start-above-maximum",
+      "base": "container_list-success",
+      "input": {
+        "start": 1000001
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_get-input-limit-zero",
+      "base": "activity_get-success",
+      "input": {
+        "limit": 0
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-input-lines-zero",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 0
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-input-lines-above-maximum",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 2001
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-input-lines-fractional",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 1.5
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_create-input-invalid-restart-policy",
+      "base": "container_create-success",
+      "input": {
+        "restartPolicy": "sometimes"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_create-input-invalid-env-entry",
+      "base": "container_create-success",
+      "input": {
+        "env": [
+          "MISSING_EQUALS"
+        ]
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-start-configured-maximum",
+      "base": "container_list-success",
+      "config": {
+        "ARCANE_LIST_MAX_START": "5"
+      },
+      "input": {
+        "start": 5
+      },
+      "expectedRequestQuery": {
+        "start": 5
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/totalItems": 6
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 6,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 6
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-url-encoded",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "fixture%2Dsecret\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "fixture%2Dsecret",
+          "fragments": [
+            "fixture%2D",
+            "secret"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-json-escaped",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "fixture\\u002dsecret\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "fixture\\u002dsecret",
+          "fragments": [
+            "fixture\\u002d",
+            "secret"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-base64",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "Zml4dHVyZS1zZWNyZXQ=\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "Zml4dHVyZS1zZWNyZXQ=",
+          "fragments": [
+            "Zml4dHVyZS",
+            "zZWNyZXQ="
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-partial-value",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "fixture-fragment\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "fixture-fragment",
+          "fragments": [
+            "fixture-",
+            "fragment"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-ansi-key-obfuscation",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "to\u001b[0mken=fixture-control-secret\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "to\u001b[0mken=fixture-control-secret",
+          "fragments": [
+            "fixture-control",
+            "secret"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-unknown-multiline",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "fixture-first\nfixture-second\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "fixture-first\nfixture-second",
+          "fragments": [
+            "fixture-first",
+            "fixture-second"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-residual-unknown-private-key",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "-----BEGIN PRIVATE KEY-----\nfixture-key-body\n-----END PRIVATE KEY-----\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "residualProbe": {
+          "full": "-----BEGIN PRIVATE KEY-----\nfixture-key-body\n-----END PRIVATE KEY-----",
+          "fragments": [
+            "fixture-key-body"
+          ]
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": false
+        }
       }
     }
   ]

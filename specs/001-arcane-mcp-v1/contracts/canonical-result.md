@@ -20,8 +20,9 @@ The `structuredContent` object has exactly these required keys:
 }
 ```
 
-The envelope's structural schema is [canonical-result.schema.json](canonical-result.schema.json);
-per-tool data validation and semantic checks still follow this contract.
+The structural schema and per-tool data allowlists are in
+[canonical-result.schema.json](canonical-result.schema.json); semantic checks still follow this
+contract.
 
 `tool` is the unprefixed catalogue name. `outcome` is one of `success`, `error`,
 `confirmed-state-unknown`, `still-visible`, or `write-outcome-unknown`. `data` is an object using
@@ -133,9 +134,11 @@ error strings are included.
 
 For validation, refusal, transport, invalid-response and HTTP errors, use outcome `error` and
 `isError: true`. `data` contains `errorKind`, one of `validation`, `disabled`, `transport`,
-`invalid-response`, `http`, `stream`, or `audit`. Add integer `status` only when an HTTP status was
+`invalid-response`, `http`, `stream`, `audit`, or `environment`. Add integer `status` only when an HTTP status was
 received, and add `permission` only when the pinned allowlist identifies it. Do not copy upstream
 text, input values or exceptions into error data. The human text uses a fixed safe summary.
+Use `environment` when successful discovery cannot produce one unambiguous ID; a failed discovery
+request uses its underlying HTTP, transport or invalid-response error kind.
 An exception is a sent non-GET request whose response was lost or timed out: use outcome
 `write-outcome-unknown`, `errorKind: transport`, the corresponding warning, and `isError: true`.
 Never present that uncertain outcome as a confirmed failure or suggest a retry.

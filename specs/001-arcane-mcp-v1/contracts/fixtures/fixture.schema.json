@@ -115,6 +115,15 @@
         "invalidTokenRejected": {"type": "boolean"},
         "auditFileRecords": {"$ref": "#/$defs/count"},
         "auditFailureFlag": {"type": "boolean"},
+        "residualProbe": {
+          "type": "object",
+          "required": ["full", "fragments"],
+          "properties": {
+            "full": {"type": "string", "minLength": 1},
+            "fragments": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+          },
+          "additionalProperties": false
+        },
         "structuredContent": {"type": "object"},
         "structuredSubset": {"type": "object"},
         "structuredAbsentPaths": {"$ref": "#/$defs/stringArray"}
@@ -222,6 +231,7 @@
         "base": {"type": "string", "minLength": 1},
         "config": {"$ref": "#/$defs/settings"},
         "input": {"type": "object"},
+        "replaceInput": {"type": "object"},
         "action": {"enum": ["startup", "discover-and-call", "http-authentication"]},
         "replaceExchange": {"$ref": "#/$defs/index"},
         "responses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edgeResponse"}},
@@ -264,7 +274,8 @@
         },
         "expected": {"$ref": "#/$defs/expectation"}
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "not": {"required": ["input", "replaceInput"]}
     },
     "edges": {
       "type": "object",

@@ -24,7 +24,9 @@ records separately. HTTP scenarios use a loopback listener and the same mock fix
 transport configuration passed to the supplied executable.
 
 Run the same scenario and fixture revision for each variant. Record its full source revision,
-command, configuration, platform and pass/fail/not-run result per scenario. Normalize only the
+redacted command identity, nonsecret configuration, platform and pass/fail/not-run result per
+scenario. Report shape and aggregation are defined in
+[conformance-report.md](fixtures/conformance-report.md). Normalize only the
 values identified in [acceptance.md](acceptance.md); do not suppress meaningful differences.
 Complete fixture definitions remain under specification gate T068. Implementing the harness and
 materializing executable fixtures is later work under T072, after the specification gates; this
