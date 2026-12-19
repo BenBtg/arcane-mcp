@@ -21,13 +21,15 @@ audit append returns the same safe audit error instead of its data. For an alrea
 write, preserve its confirmed result, observed or unknown state, and `isError` semantics; add the
 `audit-failure` warning. Never say that the confirmed write failed or imply that it should be
 repeated. Preserve an unknown write outcome and `isError: true` when the action outcome was
-already unknown, also adding `audit-failure`.
+already unknown, also adding `audit-failure`. For an already-failed call, preserve its safe
+error outcome and add `audit-failure`; do not replace a known failure with a success or repeat
+the operation.
 
 The primary sink itself can fail, so durable emission cannot be guaranteed in that circumstance.
 Do not silently continue after detecting its failure: attempt a fixed safe diagnostic and an
 `audit-failure` result if the response channel is still usable, refuse subsequent mutations, and
 stop the process. When that channel is usable, deliver the result before stopping and apply the same
-outcome rule as for a file failure:
-return a safe audit error for a read, retain an already-confirmed write, and retain an unknown
-write outcome. A failure to write a diagnostic cannot be treated as proof that one was emitted.
+outcome rule as for a file failure: return a safe audit error for a successful read, retain an
+already-confirmed write, and retain an unknown or failed outcome. A failure to write a diagnostic
+cannot be treated as proof that one was emitted.
 No sink failure is permission to retry a non-GET Arcane request.

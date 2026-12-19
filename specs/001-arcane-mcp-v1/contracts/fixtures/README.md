@@ -98,7 +98,8 @@ diagnostics and audit. `sanitizedText` is the expected returned content before n
 `containsText` checks retained content rather than layout. Check configured byte limits on the
 complete MCP text including notices and the canonical structured representation separately, not
 on raw mock data. `structuredSubset` recursively compares the specified object properties and
-array values against canonical `structuredContent`; unspecified properties are checked against the
+array values against canonical `structuredContent`. Arrays must match exactly in length, order
+and elements; unspecified object properties are checked against the
 canonical contract, not ignored as permitted extensions. `structuredAbsentPaths` contains JSON
 Pointers that must not exist in `structuredContent`. The other expectation fields remain mandatory.
 When no fixed `expectedText` is supplied, independently render the actual structured result using

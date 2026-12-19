@@ -13050,6 +13050,41 @@
       }
     },
     {
+      "id": "audit-file-failure-after-http-error",
+      "base": "container_get-success",
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/audit.jsonl"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 404,
+          "json": {
+            "status": 404,
+            "detail": "fixture-private-audit-error"
+          }
+        }
+      ],
+      "faults": {
+        "auditFile": "fail-record-append"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "auditFailureFlag": true,
+        "mustNotContain": ["fixture-private-audit-error"],
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 404
+          },
+          "warnings": ["audit-failure"]
+        }
+      }
+    },
+    {
       "id": "stream-exact-line-byte-limit",
       "base": "project_deploy-success",
       "config": {

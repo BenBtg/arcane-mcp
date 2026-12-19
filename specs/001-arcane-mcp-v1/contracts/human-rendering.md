@@ -86,7 +86,8 @@ applicable combination of these warnings, always including `truncated`. Read too
 - `project-managed` and `ownership-unknown` are mutually exclusive optional warnings only for
   `container_delete`. `state-unknown`, `still-visible`, and `write-outcome-unknown` are each
   required exactly for their corresponding outcome and otherwise absent.
-- `audit-failure` is optional for every tool outcome. No other warning combination is applicable.
+- `audit-failure` is optional for error outcomes and write outcomes; a successful read instead
+  becomes an audit error when a sink fails. No other warning combination is applicable.
 
 Check all possible mandatory skeleton fields that can be present in each such outcome, retaining
 only combinations permitted by the result contract and schema. `status` can be represented by any three-digit HTTP status;
