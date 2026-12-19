@@ -3,6 +3,160 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "container-delete-ownership-unknown",
+      "base": "container_delete-success",
+      "removeFromExchangeResponse": {"exchange": 0, "pointer": "/data/composeInfo"},
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 1,
+        "auditRecords": 1,
+        "deletionReadBack": "not-found",
+        "structuredSubset": {
+          "contractVersion": "1", "tool": "container_delete", "outcome": "success",
+          "data": {"action": "container_delete", "confirmed": true, "deletionReadBack": "not-found"},
+          "warnings": ["ownership-unknown"]
+        }
+      }
+    },
+    {
+      "id": "project-destroy-still-visible",
+      "base": "project_destroy-success",
+      "replaceExchange": 1,
+      "responses": [{
+        "status": 200,
+        "json": {
+          "success": true,
+          "data": {
+            "id": "project-1", "name": "fixture-name", "path": "fixture", "status": "fixture",
+            "createdAt": "fixture", "updatedAt": "fixture", "tags": [], "composeHistoryLimit": 1,
+            "isArchived": false, "runningCount": 1, "serviceCount": 1
+          }
+        }
+      }],
+      "expected": {
+        "isError": false, "confirmedWrite": true, "mutatingRequests": 1, "readBackRequests": 1,
+        "auditRecords": 1, "state": "still-visible",
+        "structuredSubset": {
+          "contractVersion": "1", "tool": "project_destroy", "outcome": "still-visible",
+          "data": {
+            "action": "project_destroy", "confirmed": true, "deletionReadBack": "still-visible",
+            "effectiveFlags": {"removeFiles": false, "removeVolumes": false}
+          },
+          "warnings": ["still-visible"]
+        }
+      }
+    },
+    {
+      "id": "redeploy-stream-raw-progress-suppressed",
+      "base": "project_redeploy-success",
+      "replaceExchange": 0,
+      "streamLines": [{"text": "fixture-private-progress"}, {"json": {"done": true}}],
+      "expected": {
+        "isError": false, "progressEvents": 1, "mustNotContain": ["fixture-private-progress"],
+        "structuredSubset": {"contractVersion": "1", "tool": "project_redeploy", "outcome": "success", "data": {"progressEvents": 1}}
+      }
+    },
+    {
+      "id": "redeploy-stream-terminal-error",
+      "base": "project_redeploy-success",
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"error": "fixture-private-stream-error"}}],
+      "expected": {
+        "isError": true, "streamOutcome": "failed", "mutatingRequests": 1, "readBackRequests": 0,
+        "mustNotContain": ["fixture-private-stream-error"],
+        "structuredSubset": {"contractVersion": "1", "tool": "project_redeploy", "outcome": "error", "data": {"errorKind": "stream", "streamOutcome": "failed"}}
+      }
+    },
+    {
+      "id": "redeploy-stream-premature-eof",
+      "base": "project_redeploy-success",
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_redeploy", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown", "activityId": "activity-1"}}
+      }
+    },
+    {
+      "id": "redeploy-stream-timeout",
+      "base": "project_redeploy-success",
+      "config": {"ARCANE_DEPLOY_TIMEOUT_S": "1"},
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
+      "keepStreamOpen": true,
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_redeploy", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown", "activityId": "activity-1"}}
+      }
+    },
+    {
+      "id": "redeploy-stream-oversized-line",
+      "base": "project_redeploy-success",
+      "config": {"ARCANE_STREAM_LINE_MAX_BYTES": "64"},
+      "replaceExchange": 0,
+      "streamLines": [{"repeatText": "x", "count": 65}],
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_redeploy", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown"}}
+      }
+    },
+    {
+      "id": "pull-stream-raw-progress-suppressed",
+      "base": "project_pull-success",
+      "replaceExchange": 0,
+      "streamLines": [{"text": "fixture-private-progress"}, {"json": {"done": true}}],
+      "expected": {
+        "isError": false, "progressEvents": 1, "mustNotContain": ["fixture-private-progress"],
+        "structuredSubset": {"contractVersion": "1", "tool": "project_pull", "outcome": "success", "data": {"progressEvents": 1}}
+      }
+    },
+    {
+      "id": "pull-stream-terminal-error",
+      "base": "project_pull-success",
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"error": "fixture-private-stream-error"}}],
+      "expected": {
+        "isError": true, "streamOutcome": "failed", "mutatingRequests": 1, "readBackRequests": 0,
+        "mustNotContain": ["fixture-private-stream-error"],
+        "structuredSubset": {"contractVersion": "1", "tool": "project_pull", "outcome": "error", "data": {"errorKind": "stream", "streamOutcome": "failed"}}
+      }
+    },
+    {
+      "id": "pull-stream-premature-eof",
+      "base": "project_pull-success",
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_pull", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown", "activityId": "activity-1"}}
+      }
+    },
+    {
+      "id": "pull-stream-timeout",
+      "base": "project_pull-success",
+      "config": {"ARCANE_DEPLOY_TIMEOUT_S": "1"},
+      "replaceExchange": 0,
+      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
+      "keepStreamOpen": true,
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_pull", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown", "activityId": "activity-1"}}
+      }
+    },
+    {
+      "id": "pull-stream-oversized-line",
+      "base": "project_pull-success",
+      "config": {"ARCANE_STREAM_LINE_MAX_BYTES": "64"},
+      "replaceExchange": 0,
+      "streamLines": [{"repeatText": "x", "count": 65}],
+      "expected": {
+        "isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0,
+        "structuredSubset": {"contractVersion": "1", "tool": "project_pull", "outcome": "write-outcome-unknown", "data": {"errorKind": "stream", "streamOutcome": "unknown"}}
+      }
+    },
+    {
       "id": "write-malformed-acknowledgement-is-unknown",
       "base": "container_start-success",
       "replaceExchange": 0,
