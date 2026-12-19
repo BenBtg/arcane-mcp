@@ -54,3 +54,30 @@ describe('encodePathSegment', () => {
         expect(() => encodePathSegment('..')).toThrow('traversal');
     });
 });
+
+describe('percent handling (fixture path-valid-literal-percent)', () => {
+    it('treats malformed escapes as literal text and encodes them once', () => {
+        expect(validatePathSegment('container%2g')).toBe('container%2g');
+        expect(encodePathSegment('container%2g')).toBe('container%252g');
+        expect(encodePathSegment('trailing%')).toBe('trailing%25');
+    });
+
+    it('accepts valid escapes that decode to safe values', () => {
+        expect(validatePathSegment('%41bc')).toBe('%41bc');
+        expect(encodePathSegment('%41bc')).toBe('%2541bc');
+        expect(validatePathSegment('caf\u00e9%21')).toBe('caf\u00e9%21');
+    });
+
+    it('validates decoded escapes against traversal and forbidden forms', () => {
+        expect(() => validatePathSegment('%2e%2e')).toThrow('traversal');
+        expect(() => validatePathSegment('%2E%2E')).toThrow('traversal');
+        expect(() => validatePathSegment('%2F')).toThrow('forbidden character');
+        expect(() => validatePathSegment('a%5Cb')).toThrow('forbidden character');
+        expect(() => validatePathSegment('a%00b')).toThrow('forbidden character');
+    });
+
+    it('rejects escapes that do not decode to valid UTF-8', () => {
+        expect(() => validatePathSegment('%FF')).toThrow('not valid UTF-8');
+        expect(() => validatePathSegment('x%80y')).toThrow('not valid UTF-8');
+    });
+});

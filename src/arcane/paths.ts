@@ -5,14 +5,21 @@
  * behavioural contract rejects malformed path segments before the target
  * operation, so validation happens here, once, and encoding is applied only to
  * values that passed it.
+ *
+ * Percent handling follows the shared `path-valid-literal-percent` fixture:
+ * valid `%HH` escapes are decoded and the decoded form is validated for
+ * forbidden shapes and UTF-8 validity, while malformed escapes are literal
+ * text. The original input is then percent-encoded exactly once.
  */
 
-/** Characters that must never appear in a raw path segment. */
-const FORBIDDEN_CHARACTERS = /[/\\?#%]/;
+/** Characters that must never appear in a raw or decoded path segment. */
+const FORBIDDEN_CHARACTERS = /[/\\?#]/;
 
 /** C0 controls, DEL and Unicode line/paragraph separators. */
 // eslint-disable-next-line no-control-regex -- detecting control characters is the point
 const CONTROL_CHARACTERS = /[\u0000-\u001F\u007F-\u009F]/;
+
+const HEX_ESCAPE = /^[0-9A-Fa-f]{2}$/;
 
 function hasUnpairedSurrogate(value: string): boolean {
     for (let index = 0; index < value.length; index += 1) {
@@ -28,6 +35,39 @@ function hasUnpairedSurrogate(value: string): boolean {
         }
     }
     return false;
+}
+
+/**
+ * Decode valid `%HH` escapes into their byte form and re-interpret as UTF-8.
+ * Malformed escapes (for example `%2g` or a trailing `%`) are literal text.
+ * Returns undefined when the decoded bytes are not valid UTF-8.
+ */
+function decodePercentEscapes(value: string): string | undefined {
+    const bytes: number[] = [];
+    const encoder = new TextEncoder();
+    let index = 0;
+    let plainStart = 0;
+    const flushPlain = (end: number): void => {
+        if (end > plainStart) {
+            for (const byte of encoder.encode(value.slice(plainStart, end))) bytes.push(byte);
+        }
+    };
+    while (index < value.length) {
+        if (value[index] === '%' && HEX_ESCAPE.test(value.slice(index + 1, index + 3))) {
+            flushPlain(index);
+            bytes.push(Number.parseInt(value.slice(index + 1, index + 3), 16));
+            index += 3;
+            plainStart = index;
+            continue;
+        }
+        index += 1;
+    }
+    flushPlain(value.length);
+    try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
+    } catch {
+        return undefined;
+    }
 }
 
 /**
@@ -56,10 +96,20 @@ export function validatePathSegment(value: unknown): string {
     if (hasUnpairedSurrogate(value)) {
         throw new Error('Invalid path segment: contains an unpaired surrogate.');
     }
+    const decoded = decodePercentEscapes(value);
+    if (decoded === undefined) {
+        throw new Error('Invalid path segment: escape sequences are not valid UTF-8.');
+    }
+    if (decoded === '.' || decoded === '..') {
+        throw new Error('Invalid path segment: traversal is not allowed.');
+    }
+    if (FORBIDDEN_CHARACTERS.test(decoded) || CONTROL_CHARACTERS.test(decoded)) {
+        throw new Error('Invalid path segment: decoded value contains a forbidden character.');
+    }
     return value;
 }
 
-/** Validate and then percent-encode a single raw path segment. */
+/** Validate and then percent-encode a single raw path segment, exactly once. */
 export function encodePathSegment(value: unknown): string {
     return encodeURIComponent(validatePathSegment(value));
 }

@@ -110,6 +110,7 @@ export function retryAfterMs(
 
 export class ArcaneClient {
     #base: URL;
+    #basePath: string;
     #apiKey: Secret;
     #fetch: typeof fetch;
     #sleep: (milliseconds: number) => Promise<void>;
@@ -138,8 +139,9 @@ export class ArcaneClient {
             throw new Error('Invalid Arcane URL.');
         }
         // Remove literal trailing slashes from the base path; the operation
-        // path is appended without decoding either part.
-        url.pathname = url.pathname.replace(/\/+$/, '');
+        // path is appended without decoding either part. A root base yields an
+        // empty base path so concatenation cannot produce a double slash.
+        this.#basePath = url.pathname.replace(/\/+$/, '');
         this.#base = url;
         this.#apiKey = apiKey;
         this.#fetch = options.fetcher ?? fetch;
@@ -150,7 +152,14 @@ export class ArcaneClient {
         this.#retryMaxMs = options.retryMaxMs ?? 2_000;
         this.#allowlist = options.permissionAllowlist ?? new Set();
         if (options.tlsInsecure === true) {
-            (options.warn ?? (() => undefined))(TLS_INSECURE_WARNING);
+            // The fixed warning is mandatory regardless of LOG_LEVEL; default
+            // the sink to stderr rather than discarding it.
+            const warn =
+                options.warn ??
+                ((message: string) => {
+                    process.stderr.write(`${message}\n`);
+                });
+            warn(TLS_INSECURE_WARNING);
             this.#agent = new Agent({ connect: { rejectUnauthorized: false } });
         }
     }
@@ -169,7 +178,7 @@ export class ArcaneClient {
             throw new Error('Invalid Arcane operation path.');
         }
         const url = new URL(this.#base);
-        url.pathname = `${this.#base.pathname}${operationPath}`;
+        url.pathname = `${this.#basePath}${operationPath}`;
         for (const [name, value] of Object.entries(query ?? {})) {
             if (value === undefined) continue;
             const values = Array.isArray(value) ? value : [value];
@@ -250,17 +259,31 @@ export class ArcaneClient {
                         this.#allowlist,
                         options.operationId,
                     );
+                    // A valid Retry-After only extends the backoff, never
+                    // shortens it; both are capped at the configured maximum.
                     const retryAfter = retryAfterMs(
                         response.headers.get('Retry-After'),
                         Date.now(),
                         this.#retryMaxMs,
                     );
-                    await this.#sleep(retryAfter ?? this.retryDelayMs(attempt));
+                    await this.#sleep(Math.max(this.retryDelayMs(attempt), retryAfter ?? 0));
                     continue;
                 }
                 throw httpError(response.status, parsed, this.#allowlist, options.operationId);
             }
-            const text = await response.text();
+            // fetch resolves when headers arrive; body consumption can still
+            // fail (timeout, connection loss), so it stays inside the
+            // per-attempt transport handling.
+            let text: string;
+            try {
+                text = await response.text();
+            } catch {
+                if (method === 'GET' && attempt + 1 < attempts) {
+                    await this.#sleep(this.retryDelayMs(attempt));
+                    continue;
+                }
+                throw new ArcaneError('transport', { operationId: options.operationId });
+            }
             try {
                 return JSON.parse(text);
             } catch {

@@ -69,6 +69,13 @@ describe('ArcaneClient construction', () => {
         expect(client.urlFor('/agents').href).toBe('http://host:3552/arcane/agents');
     });
 
+    it('handles a root base URL without producing a double slash', () => {
+        const client = new ArcaneClient('http://host:3552', KEY);
+        expect(client.urlFor('/agents').href).toBe('http://host:3552/agents');
+        const slashed = new ArcaneClient('http://host:3552/', KEY);
+        expect(slashed.urlFor('/agents').href).toBe('http://host:3552/agents');
+    });
+
     it('rejects operation paths that could alter the URL', () => {
         const client = new ArcaneClient('http://host:3552', KEY);
         expect(() => client.urlFor('agents')).toThrow('Invalid Arcane operation path.');
@@ -92,6 +99,14 @@ describe('ArcaneClient construction', () => {
         const client = new ArcaneClient('http://host:3552', KEY, { tlsInsecure: true, warn });
         expect(warn).toHaveBeenCalledWith(TLS_INSECURE_WARNING);
         expect(TLS_INSECURE_WARNING).toBe('TLS certificate verification is disabled for Arcane.');
+        return client.close();
+    });
+
+    it('defaults the TLS warning to stderr when no sink is supplied', () => {
+        const write = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+        const client = new ArcaneClient('http://host:3552', KEY, { tlsInsecure: true });
+        expect(write).toHaveBeenCalledWith(`${TLS_INSECURE_WARNING}\n`);
+        write.mockRestore();
         return client.close();
     });
 });
@@ -162,6 +177,22 @@ describe('ArcaneClient requests', () => {
         expect(sleeps).toEqual([1_000]);
     });
 
+    it('never shortens the backoff with a shorter Retry-After', async () => {
+        const { fetcher } = scriptedFetcher([
+            jsonResponse({}, 429, { 'Retry-After': '0' }),
+            jsonResponse({ data: [] }),
+        ]);
+        const sleeps: number[] = [];
+        const client = new ArcaneClient('http://host:3552', KEY, {
+            fetcher,
+            sleep: async (ms) => {
+                sleeps.push(ms);
+            },
+        });
+        await client.request('GET', '/agents');
+        expect(sleeps).toEqual([200]);
+    });
+
     it('ignores invalid Retry-After values and falls back to backoff', async () => {
         const { fetcher } = scriptedFetcher([
             jsonResponse({}, 429, { 'Retry-After': 'soon, please' }),
@@ -218,6 +249,45 @@ describe('ArcaneClient requests', () => {
         });
         await client.request('GET', '/agents');
         expect(calls).toHaveLength(2);
+    });
+
+    it('retries a GET whose response body fails to read', async () => {
+        const brokenBody = {
+            ok: true,
+            status: 200,
+            headers: new Headers(),
+            text: async () => {
+                throw new Error('read failed');
+            },
+        } as unknown as Response;
+        const { fetcher, calls } = scriptedFetcher([brokenBody, jsonResponse({ data: [] })]);
+        const client = new ArcaneClient('http://host:3552', KEY, {
+            fetcher,
+            sleep: async () => undefined,
+        });
+        await expect(client.request('GET', '/agents')).resolves.toEqual({ data: [] });
+        expect(calls).toHaveLength(2);
+    });
+
+    it('reports an exhausted GET body-read failure as transport, never a raw exception', async () => {
+        const brokenBody = {
+            ok: true,
+            status: 200,
+            headers: new Headers(),
+            text: async () => {
+                throw new Error('read failed');
+            },
+        } as unknown as Response;
+        const { fetcher } = scriptedFetcher([brokenBody]);
+        const client = new ArcaneClient('http://host:3552', KEY, {
+            fetcher,
+            getRetries: 1,
+            sleep: async () => undefined,
+        });
+        const error = await client.request('GET', '/agents').catch((cause: unknown) => cause);
+        expect(error).toBeInstanceOf(ArcaneError);
+        expect((error as ArcaneError).kind).toBe('transport');
+        expect((error as ArcaneError).message).not.toContain('read failed');
     });
 
     it('reports a 200 with invalid JSON as invalid-response', async () => {

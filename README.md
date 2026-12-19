@@ -69,7 +69,7 @@ per-tool contracts.
 ## Development
 
 The TypeScript implementation lives on `main` (Phase 1 setup is complete; see
-[`tasks.md`](specs/001-arcane-mcp-v1/tasks.md)). Requires Node.js 22.13+:
+[`tasks.md`](specs/001-arcane-mcp-v1/tasks.md)). Requires Node.js 22.18+ (the locked development dependency graph requires it):
 
 ```sh
 npm ci

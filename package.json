@@ -6,7 +6,7 @@
     "description": "Independent MCP server for the Arcane Docker management platform (specification-first; see specs/001-arcane-mcp-v1)",
     "license": "MIT",
     "engines": {
-        "node": ">=22.13"
+        "node": ">=22.18"
     },
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
