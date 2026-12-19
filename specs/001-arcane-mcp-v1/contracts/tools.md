@@ -78,7 +78,19 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 - Plain text, first line states the result (e.g. `Deployed project "demo": 2/2 services running`).
 - Container logs and Compose content use best-effort redaction and warn that unknown secrets may
   remain; Arcane's own logs are not modified.
-- Lists end with `Showing X of Y (start=S, limit=L)`.
+- Lists report the number shown and the total when Arcane provides it; do not invent unavailable
+  totals or pagination parameters.
 - Absent optional fields render as `unknown` or are omitted.
 - Failures return `isError: true` with `Arcane <status> <title>: <detail>` and field errors.
 - Write tools append `Activity: <id>` when Arcane returns one.
+- A confirmed write followed by failed read-back reports the confirmed write and warns that the
+  resulting state is unknown; the write is not retried solely because read-back failed.
+
+## Container log limit
+
+The tool returns recent lines (default 200, maximum 2,000) from Arcane's log download. Its returned
+MCP text, including warnings and a truncation notice, is limited to 262,144 UTF-8 bytes after
+best-effort redaction; JSON serialization and protocol framing are not included in this measurement.
+The response states when content was truncated and warns that unknown secrets may remain. The
+underlying download has no tail or offset parameter, so truncation does not imply a way to fetch an
+earlier portion. Exact input schema, limit edge cases and truncation ordering remain part of T067.

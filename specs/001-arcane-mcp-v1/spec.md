@@ -48,8 +48,9 @@ tool is absent from the tool list.
    tools, **Then** only read tools are offered.
 2. **Given** a running project, **When** the AI asks for its status, **Then** it reports the project
    name, status, and each service with its container state, matching the Arcane UI.
-3. **Given** a list with more items than one page, **When** the AI lists them, **Then** the reply
-   states how many were shown and how many exist, and the AI can fetch the next page.
+3. **Given** a paginated Arcane list with more items than one page, **When** the AI lists them,
+   **Then** the reply reports the shown count and the total when available, and the AI can fetch
+   the next page where Arcane supports an offset.
 4. **Given** a single environment, **When** a tool is called without an environment, **Then** that
    environment is used; **Given** several, **Then** the tool asks for one by name or ID.
 
@@ -89,6 +90,8 @@ Arcane's error text.
 6. **Given** the key lacks a needed permission (for example `projects:deploy`), **When** the AI
    tries the action, **Then** the tool reports that Arcane refused it and names the missing
    permission.
+7. **Given** Arcane confirms a write, **When** the subsequent state read fails, **Then** the tool
+   reports that the write was confirmed and warns that the resulting state is unknown.
 
 ---
 
@@ -209,8 +212,8 @@ health check passes; the portal lists the tools.
 - Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
   message is returned after secret redaction.
 - IDs or names containing `/`, `..`, `?` or encoded separators: rejected before any request.
-- Very large outputs (long container lists, big compose files, logs): truncated with a note and a
-  way to fetch more.
+- Very large outputs (long container lists, big compose files, logs): truncated with a note. A way
+  to fetch more is provided only where the underlying operation supports it.
 - Arcane returns a field the spec marks optional as absent: rendered as "unknown", never "undefined".
 - Multiple environments with the same name: the tool asks for the ID.
 - Operator changes tool configuration while running: the tool list updates for new sessions without
@@ -237,8 +240,9 @@ health check passes; the portal lists the tools.
   service state, counts, available image updates); images (list, details, update summary); volumes
   (list, details, usage); networks (list, details); Docker info and disk usage; activities (list,
   details) and recent events; vulnerability summary per environment.
-- **FR-011**: List tools MUST support search, sort, page size and offset, and MUST report shown vs
-  total counts.
+- **FR-011**: List tools MUST expose search, sort, page size and offset where their pinned Arcane
+  operation supports the corresponding parameters. They MUST report how many items are shown and
+  the total where Arcane provides it; an unavailable total MUST NOT be invented.
 - **FR-012**: Tools MUST accept an environment by ID or name and default to the only environment
   when there is exactly one.
 
@@ -254,6 +258,9 @@ health check passes; the portal lists the tools.
 - **FR-022**: Provide container write tools: start, stop, restart, redeploy, create (common options
   only), delete (destructive).
 - **FR-023**: After any write, the tool MUST read back the resulting state from Arcane and report it.
+  If Arcane confirmed the write but read-back fails, the tool MUST report the confirmed write and
+  warn that the resulting state is unknown; it MUST NOT retry the write merely because read-back
+  failed.
 - **FR-024**: Write requests MUST NOT be retried automatically unless Arcane documents them as
   idempotent.
 
@@ -296,6 +303,9 @@ health check passes; the portal lists the tools.
 - **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
   redacted arguments, outcome, duration, Arcane activity ID when present) written to stderr in
   stdio mode or stdout in HTTP mode and, optionally, a file. Stdio stdout is reserved for MCP.
+- **FR-054**: A `container_logs` result MUST contain at most 262,144 UTF-8 bytes of MCP text,
+  including its warnings and truncation notice, after redaction. If the limit truncates the result,
+  it MUST say so. This limit does not modify Arcane's stored logs.
 
 **Quality & distribution**
 

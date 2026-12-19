@@ -77,11 +77,11 @@ The read-only stage is incomplete; review any existing partial implementation be
 
 - [ ] T021 [P] [US1] Tests for environment resolution: by ID, by name, default when only one, choices when several, and duplicate names.
 - [ ] T022 [US1] Implement environment resolution and `environment_list`, `environment_get`, `version_get` (warns when Arcane differs from the pin).
-- [ ] T023 [P] [US1] Container read tools `container_list|get|counts|processes|logs` (logs: last N lines, byte cap) with behavior tests.
+- [ ] T023 [P] [US1] Container read tools `container_list|get|counts|processes|logs` (logs: last N lines, 262,144-byte MCP text cap including notices) with behavior tests.
 - [ ] T024 [P] [US1] Project read tools `project_list|get|compose|runtime|counts|updates`; `project_compose` always redacts `.env` values; test for redaction.
 - [ ] T025 [P] [US1] Image, volume and network read tools with tests.
 - [ ] T026 [P] [US1] `system_docker_info`, `system_disk_usage`, `activity_list|get`, `event_list`, `vulnerability_summary` with tests
-- [ ] T027 [US1] Shared formatting (sizes, dates, "unknown", `Showing X of Y`) with tests.
+- [ ] T027 [US1] Shared formatting (sizes, dates, "unknown", shown and available total counts) with tests.
 - [ ] T028 [US1] Security test: a 403 from Arcane on a read tool surfaces status, title, detail and permission.
 - [ ] T029 [US1] CLI `serve --stdio`, `tools`; stdio smoke test listing 28 tools under the default preset.
 - [ ] T065 [US1] Test the unstructured log and Compose redaction cases in the secret-leak matrix below, including warning and truncation behavior.
@@ -108,6 +108,8 @@ The read-only stage is incomplete; review any existing partial implementation be
 - [ ] T038 [US2] `project_update` (fetch compose hash, send `expectedComposeHash`; test the conflict error path)
 - [ ] T039 [US2] `project_deploy`, `project_redeploy`, `project_pull` on `deploy-project` with fixed `action`, using the stream reader; success message includes running/total from `get-project-runtime`
 - [ ] T040 [US2] `project_down`, `project_restart` (`services[]`) on `project-action`; read back runtime
+- [ ] T070 [US2] Test confirmed writes followed by failed read-back: report confirmation with an
+  unknown-state warning and never retry the write solely because read-back failed.
 - [ ] T041 [US2] `project_destroy` (destructive): always sends `removeFiles` and `removeVolumes`, default `false`; test asserts the body even when the caller omits them
 - [ ] T042 [US2] Security tests: deploy refused when `projects-write` disabled; Arcane 403 for `projects:deploy` surfaced; `.env` secrets in `project_create` absent from audit and logs
 - [ ] T043 [US2] Opt-in live lifecycle test: create → deploy → running → down → destroy, plus broken-image deploy → failed.

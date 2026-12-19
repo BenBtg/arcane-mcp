@@ -71,7 +71,8 @@ the operator's running build).
 - `POST .../redeploy` (`redeploy-container`), `POST /agents/{id}/containers` (`create-container`,
   body `Container`), `DELETE .../{containerId}?force&volumes` (`delete-container`).
 - Logs: only `GET .../logs/download` (`download-container-logs`) exists, no tail parameter. The tool
-  streams the body, keeps the last N lines (default 200, max 2000) and caps bytes.
+  streams the body, keeps the last N lines (default 200, max 2000) and caps returned MCP text at
+  262,144 UTF-8 bytes, including notices.
 
 ## R6. Permissions per operation
 
