@@ -1,0 +1,190 @@
+{
+  "activity-action": {
+    "parameter": "action",
+    "actions": {
+      "cancel": "activities:cancel"
+    }
+  },
+  "bulk-ignored-vulnerabilities-action": {
+    "parameter": "action",
+    "actions": {
+      "ignore": "vulnerabilities:update",
+      "unignore": "vulnerabilities:update"
+    }
+  },
+  "check-images": {
+    "parameter": "action",
+    "actions": {
+      "all": "image-updates:check",
+      "batch": "image-updates:check"
+    }
+  },
+  "container-action": {
+    "parameter": "action",
+    "actions": {
+      "start": "containers:start",
+      "stop": "containers:stop",
+      "restart": "containers:restart",
+      "kill": "containers:kill",
+      "pause": "containers:pause",
+      "unpause": "containers:pause"
+    }
+  },
+  "containerRegistryAction": {
+    "parameter": "action",
+    "actions": {
+      "test": "registries:test"
+    }
+  },
+  "deploy-project": {
+    "parameter": "action",
+    "actions": {
+      "up": "projects:deploy",
+      "redeploy": "projects:deploy",
+      "pull": "projects:deploy"
+    }
+  },
+  "generate-system-backup-recovery-key": {
+    "parameter": "action",
+    "actions": {
+      "generate": "system-backups:recovery-key"
+    }
+  },
+  "gitOpsSyncAction": {
+    "parameter": "action",
+    "actions": {
+      "sync": "gitops:sync"
+    }
+  },
+  "gitRepositoryAction": {
+    "parameter": "action",
+    "actions": {
+      "test": "git-repositories:test"
+    }
+  },
+  "job-action": {
+    "parameter": "action",
+    "actions": {
+      "run": "jobs:run",
+      "restart": "jobs:restart"
+    }
+  },
+  "job-run-action": {
+    "parameter": "action",
+    "actions": {
+      "retry": "jobs:retry",
+      "cancel": "jobs:cancel",
+      "ack": "jobs:ack"
+    }
+  },
+  "list-project-directories": {
+    "parameter": "view",
+    "actions": {
+      "projects": "projects:list",
+      "settings": "environment-settings:read"
+    }
+  },
+  "network-container-action": {
+    "parameter": "action",
+    "actions": {
+      "connect": "networks:connect",
+      "disconnect": "networks:disconnect"
+    }
+  },
+  "notification-settings-action": {
+    "parameter": "action",
+    "actions": {
+      "test": "notifications:test"
+    }
+  },
+  "podman-pod-action": {
+    "parameter": "action",
+    "actions": {
+      "start": "podman-pods:start",
+      "stop": "podman-pods:stop",
+      "restart": "podman-pods:restart",
+      "pause": "podman-pods:pause",
+      "unpause": "podman-pods:pause",
+      "kill": "podman-pods:kill"
+    }
+  },
+  "podman-quadlet-action": {
+    "parameter": "action",
+    "actions": {
+      "start": "podman-quadlets:start",
+      "stop": "podman-quadlets:stop",
+      "restart": "podman-quadlets:restart"
+    }
+  },
+  "preview-podman-quadlet": {
+    "parameter": "intent",
+    "actions": {
+      "create": "podman-quadlets:create",
+      "update": "podman-quadlets:update"
+    }
+  },
+  "project-action": {
+    "parameter": "action",
+    "actions": {
+      "down": "projects:down",
+      "restart": "projects:restart",
+      "archive": "projects:archive",
+      "unarchive": "projects:archive",
+      "updateservices": "projects:update"
+    }
+  },
+  "s3-destination-action": {
+    "parameter": "action",
+    "actions": {
+      "test": "s3-destinations:test"
+    }
+  },
+  "swarm-join-tokens-action": {
+    "parameter": "action",
+    "actions": {
+      "rotate": "swarm:unlock"
+    }
+  },
+  "swarm-node-action": {
+    "parameter": "action",
+    "actions": {
+      "promote": "swarm-nodes:promote",
+      "demote": "swarm-nodes:demote"
+    }
+  },
+  "swarm-service-action": {
+    "parameter": "action",
+    "actions": {
+      "rollback": "swarm-services:update",
+      "force-update": "swarm-services:update"
+    }
+  },
+  "system-backup-action": {
+    "parameter": "action",
+    "actions": {
+      "restore": "system-backups:restore",
+      "restorefiles": "system-backups:restore"
+    }
+  },
+  "system-containers-action": {
+    "parameter": "action",
+    "actions": {
+      "startall": "containers:start",
+      "startstopped": "containers:start",
+      "stopall": "containers:stop"
+    }
+  },
+  "templateAction": {
+    "parameter": "action",
+    "actions": {
+      "download": "templates:create"
+    }
+  },
+  "volume-backup-action": {
+    "parameter": "action",
+    "actions": {
+      "restore": "volumes:backup",
+      "restorefiles": "volumes:backup"
+    }
+  }
+}

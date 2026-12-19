@@ -1,0 +1,1316 @@
+{
+  "activity-action": [
+    "activities:cancel"
+  ],
+  "backup-has-path": [
+    "volumes:read"
+  ],
+  "browse-system-backup-files": [
+    "system-backups:read"
+  ],
+  "browse-volume-backup-files": [
+    "volumes:read"
+  ],
+  "browseGitOpsSyncFiles": [
+    "gitops:read"
+  ],
+  "browseGitRepositoryFiles": [
+    "git-repositories:read"
+  ],
+  "build-image": [
+    "images:build"
+  ],
+  "build-project-images": [
+    "projects:deploy"
+  ],
+  "bulk-ignored-vulnerabilities-action": [
+    "vulnerabilities:update"
+  ],
+  "check-image-update": [
+    "image-updates:check"
+  ],
+  "check-image-update-by-id": [
+    "image-updates:check"
+  ],
+  "check-image-update-by-id-post": [
+    "image-updates:check"
+  ],
+  "check-images": [
+    "image-updates:check"
+  ],
+  "check-project-updates": [
+    "image-updates:check"
+  ],
+  "check-upgrade": [
+    "system:read"
+  ],
+  "clear-activity-history": [
+    "activities:delete"
+  ],
+  "commit-container": [
+    "images:commit"
+  ],
+  "container-action": [
+    "containers:kill",
+    "containers:pause",
+    "containers:restart",
+    "containers:start",
+    "containers:stop"
+  ],
+  "container-status-counts": [
+    "containers:list"
+  ],
+  "containerRegistryAction": [
+    "registries:test"
+  ],
+  "convert-docker-run": [
+    "containers:create"
+  ],
+  "create-api-key": [
+    "apikeys:create"
+  ],
+  "create-container": [
+    "containers:create"
+  ],
+  "create-enrollment-token": [
+    "environments:create"
+  ],
+  "create-federated-credential": [
+    "federated:create"
+  ],
+  "create-network": [
+    "networks:create"
+  ],
+  "create-or-update-notification-settings": [
+    "notifications:update"
+  ],
+  "create-podman-pod": [
+    "podman-pods:create"
+  ],
+  "create-podman-secret": [
+    "podman-secrets:create"
+  ],
+  "create-project": [
+    "projects:create"
+  ],
+  "create-project-backup": [
+    "projects:backup"
+  ],
+  "create-project-transfer-resource": [
+    "projects:read"
+  ],
+  "create-s3-destination": [
+    "s3-destinations:create"
+  ],
+  "create-swarm-config": [
+    "swarm-configs:create"
+  ],
+  "create-swarm-secret": [
+    "swarm-secrets:create"
+  ],
+  "create-swarm-service": [
+    "swarm-services:create"
+  ],
+  "create-system-backup": [
+    "system-backups:create"
+  ],
+  "create-volume": [
+    "volumes:create"
+  ],
+  "create-volume-backup": [
+    "volumes:backup"
+  ],
+  "create-webhook": [
+    "webhooks:create"
+  ],
+  "createContainerRegistry": [
+    "registries:create"
+  ],
+  "createEnvironment": [
+    "environments:create"
+  ],
+  "createGitCredential": [
+    "git-repositories:create"
+  ],
+  "createGitOpsSync": [
+    "gitops:create"
+  ],
+  "createGitRepository": [
+    "git-repositories:create"
+  ],
+  "createProvider": [
+    "variables:providers:create"
+  ],
+  "createTemplate": [
+    "templates:create"
+  ],
+  "createTemplateRegistry": [
+    "templates:create"
+  ],
+  "createUser": [
+    "users:create"
+  ],
+  "createVariable": [
+    "variables:create"
+  ],
+  "decide-patch-deployment": [
+    "image-updates:apply"
+  ],
+  "delete-api-key": [
+    "apikeys:delete"
+  ],
+  "delete-container": [
+    "containers:delete"
+  ],
+  "delete-enrollment-token": [
+    "environments:create"
+  ],
+  "delete-favicon": [
+    "settings:update"
+  ],
+  "delete-federated-credential": [
+    "federated:delete"
+  ],
+  "delete-logo": [
+    "settings:update"
+  ],
+  "delete-network": [
+    "networks:delete"
+  ],
+  "delete-notification-settings": [
+    "notifications:delete"
+  ],
+  "delete-podman-pod": [
+    "podman-pods:delete"
+  ],
+  "delete-podman-quadlet": [
+    "podman-quadlets:delete"
+  ],
+  "delete-podman-secret": [
+    "podman-secrets:delete"
+  ],
+  "delete-project-backup": [
+    "projects:backup"
+  ],
+  "delete-pwa-icon": [
+    "settings:update"
+  ],
+  "delete-s3-destination": [
+    "s3-destinations:delete"
+  ],
+  "delete-swarm-config": [
+    "swarm-configs:delete"
+  ],
+  "delete-swarm-node": [
+    "swarm-nodes:delete"
+  ],
+  "delete-swarm-node-agent-binding": [
+    "swarm-nodes:update"
+  ],
+  "delete-swarm-node-agent-deployment": [
+    "swarm-nodes:update"
+  ],
+  "delete-swarm-secret": [
+    "swarm-secrets:delete"
+  ],
+  "delete-swarm-service": [
+    "swarm-services:delete"
+  ],
+  "delete-swarm-stack": [
+    "swarm-stacks:delete"
+  ],
+  "delete-system-backup": [
+    "system-backups:delete"
+  ],
+  "delete-volume-backup": [
+    "volumes:backup"
+  ],
+  "delete-webhook": [
+    "webhooks:delete"
+  ],
+  "deleteContainerRegistry": [
+    "registries:delete"
+  ],
+  "deleteContainerRegistryTag": [
+    "registries:delete-tags"
+  ],
+  "deleteEnvironment": [
+    "environments:delete"
+  ],
+  "deleteEvent": [
+    "events:delete"
+  ],
+  "deleteEvents": [
+    "events:delete"
+  ],
+  "deleteGitCredential": [
+    "git-repositories:delete"
+  ],
+  "deleteGitOpsSync": [
+    "gitops:delete"
+  ],
+  "deleteGitRepository": [
+    "git-repositories:delete"
+  ],
+  "deleteProvider": [
+    "variables:providers:delete"
+  ],
+  "deleteTemplate": [
+    "templates:delete"
+  ],
+  "deleteTemplateRegistry": [
+    "templates:delete"
+  ],
+  "deleteUser": [
+    "users:delete"
+  ],
+  "deleteVariable": [
+    "variables:delete"
+  ],
+  "deploy-project": [
+    "projects:deploy"
+  ],
+  "deploy-swarm-stack": [
+    "swarm-stacks:create"
+  ],
+  "destroy-project": [
+    "projects:delete"
+  ],
+  "df": [
+    "system:read"
+  ],
+  "discover-project-backups": [
+    "system-backups:update"
+  ],
+  "discover-system-backups": [
+    "system-backups:update"
+  ],
+  "discover-volume-backups": [
+    "volumes:backup"
+  ],
+  "down-podman-kube": [
+    "podman-kube:delete"
+  ],
+  "down-swarm-stack": [
+    "swarm-stacks:update"
+  ],
+  "download-build-workspace-file": [
+    "build-workspaces:read"
+  ],
+  "download-container-logs": [
+    "containers:logs"
+  ],
+  "download-project-workspace-file": [
+    "projects:read"
+  ],
+  "download-upload-session": [
+    "projects:export"
+  ],
+  "download-volume-backup": [
+    "volumes:read"
+  ],
+  "download-volume-workspace-file": [
+    "volumes:read"
+  ],
+  "downloadAgentMTLSCA": [
+    "environments:pair"
+  ],
+  "downloadEnvironmentMTLSBundle": [
+    "environments:pair"
+  ],
+  "downloadEnvironmentMTLSFile": [
+    "environments:pair"
+  ],
+  "edit-container": [
+    "containers:update"
+  ],
+  "export-environment-vulnerabilities": [
+    "vulnerabilities:list"
+  ],
+  "export-image": [
+    "images:read"
+  ],
+  "export-project-archive": [
+    "projects:export"
+  ],
+  "export-volume-archive": [
+    "volumes:backup"
+  ],
+  "fetchTemplateRegistry": [
+    "templates:read"
+  ],
+  "force-update-swarm-stack": [
+    "swarm-stacks:update"
+  ],
+  "generate-compose": [
+    "containers:read"
+  ],
+  "generate-podman-kube": [
+    "podman-kube:read"
+  ],
+  "generate-system-backup-recovery-key": [
+    "system-backups:recovery-key"
+  ],
+  "get-activity": [
+    "activities:read"
+  ],
+  "get-all-notification-settings": [
+    "notifications:list"
+  ],
+  "get-api-key": [
+    "apikeys:read"
+  ],
+  "get-backup-storage-stats": [
+    "system-backups:read"
+  ],
+  "get-build-workspace": [
+    "build-workspaces:list"
+  ],
+  "get-build-workspace-file": [
+    "build-workspaces:read"
+  ],
+  "get-container": [
+    "containers:read"
+  ],
+  "get-container-edit-config": [
+    "containers:read"
+  ],
+  "get-container-metrics": [
+    "containers:read"
+  ],
+  "get-container-processes": [
+    "containers:read"
+  ],
+  "get-current-upgrade-job": [
+    "system:read"
+  ],
+  "get-default-email-template": [
+    "notifications:read"
+  ],
+  "get-docker-info": [
+    "system:read"
+  ],
+  "get-enrollment-token-secret": [
+    "environments:create"
+  ],
+  "get-environment-actor-diagnostics": [
+    "diagnostics:read"
+  ],
+  "get-environment-goroutine-diagnostics": [
+    "diagnostics:read"
+  ],
+  "get-environment-settings": [
+    "environment-settings:read"
+  ],
+  "get-environment-vulnerability-overview": [
+    "vulnerabilities:list"
+  ],
+  "get-environment-vulnerability-summary": [
+    "vulnerabilities:list"
+  ],
+  "get-federated-credential": [
+    "federated:read"
+  ],
+  "get-global-project-backup-config": [
+    "system-backups:read"
+  ],
+  "get-group": [
+    "groups:read"
+  ],
+  "get-host-metrics": [
+    "system:read"
+  ],
+  "get-host-temperatures": [
+    "system:read"
+  ],
+  "get-image": [
+    "images:read"
+  ],
+  "get-image-attestations": [
+    "images:read"
+  ],
+  "get-image-build": [
+    "images:read"
+  ],
+  "get-image-history": [
+    "images:read"
+  ],
+  "get-image-release-notes": [
+    "image-updates:read"
+  ],
+  "get-image-usage-counts": [
+    "images:list"
+  ],
+  "get-image-vulnerabilities": [
+    "vulnerabilities:read"
+  ],
+  "get-image-vulnerability-summaries": [
+    "vulnerabilities:list"
+  ],
+  "get-image-vulnerability-summary": [
+    "vulnerabilities:read"
+  ],
+  "get-job-run": [
+    "jobs:read"
+  ],
+  "get-job-schedules": [
+    "jobs:read"
+  ],
+  "get-network": [
+    "networks:read"
+  ],
+  "get-network-topology": [
+    "networks:read"
+  ],
+  "get-notification-settings": [
+    "notifications:read"
+  ],
+  "get-podman-info": [
+    "podman:read"
+  ],
+  "get-podman-pod": [
+    "podman-pods:read"
+  ],
+  "get-podman-pod-stats": [
+    "podman-pods:read"
+  ],
+  "get-podman-pod-top": [
+    "podman-pods:read"
+  ],
+  "get-podman-quadlet": [
+    "podman-quadlets:read"
+  ],
+  "get-podman-quadlet-file": [
+    "podman-quadlets:read"
+  ],
+  "get-podman-secret": [
+    "podman-secrets:read"
+  ],
+  "get-podman-status": [
+    "podman:read"
+  ],
+  "get-project": [
+    "projects:read"
+  ],
+  "get-project-backup": [
+    "projects:read"
+  ],
+  "get-project-backup-options": [
+    "projects:backup"
+  ],
+  "get-project-backup-policies": [
+    "projects:read"
+  ],
+  "get-project-compose": [
+    "projects:read"
+  ],
+  "get-project-export-options": [
+    "projects:export"
+  ],
+  "get-project-metrics": [
+    "projects:read"
+  ],
+  "get-project-revision": [
+    "projects:read"
+  ],
+  "get-project-runtime": [
+    "projects:read"
+  ],
+  "get-project-status-counts": [
+    "projects:list"
+  ],
+  "get-project-updates": [
+    "projects:read"
+  ],
+  "get-project-workspace": [
+    "projects:read"
+  ],
+  "get-project-workspace-file": [
+    "projects:read"
+  ],
+  "get-role": [
+    "roles:read"
+  ],
+  "get-s3-destination": [
+    "s3-destinations:read"
+  ],
+  "get-s3-destination-usage": [
+    "s3-destinations:read"
+  ],
+  "get-settings": [
+    "settings:read"
+  ],
+  "get-swarm-config": [
+    "swarm-configs:read"
+  ],
+  "get-swarm-info": [
+    "swarm:read"
+  ],
+  "get-swarm-join-candidates": [
+    "swarm:join"
+  ],
+  "get-swarm-join-tokens": [
+    "swarm:unlock"
+  ],
+  "get-swarm-node": [
+    "swarm-nodes:read"
+  ],
+  "get-swarm-node-agent-deployment": [
+    "swarm-nodes:update"
+  ],
+  "get-swarm-node-identity": [
+    "swarm:read"
+  ],
+  "get-swarm-secret": [
+    "swarm-secrets:read"
+  ],
+  "get-swarm-service": [
+    "swarm-services:read"
+  ],
+  "get-swarm-stack": [
+    "swarm-stacks:read"
+  ],
+  "get-swarm-stack-source": [
+    "swarm-stacks:read"
+  ],
+  "get-swarm-status": [
+    "swarm:read"
+  ],
+  "get-swarm-task-hostnames": [
+    "containers:read"
+  ],
+  "get-swarm-unlock-key": [
+    "swarm:unlock"
+  ],
+  "get-system-backup-policies": [
+    "system-backups:read"
+  ],
+  "get-system-volume-backup-config": [
+    "system-backups:read"
+  ],
+  "get-update-info-by-refs": [
+    "image-updates:list"
+  ],
+  "get-update-summary": [
+    "image-updates:list"
+  ],
+  "get-updater-history": [
+    "image-updates:list"
+  ],
+  "get-updater-overview": [
+    "image-updates:list"
+  ],
+  "get-updater-status": [
+    "image-updates:read"
+  ],
+  "get-volume": [
+    "volumes:read"
+  ],
+  "get-volume-backup-policy": [
+    "volumes:read"
+  ],
+  "get-volume-sizes": [
+    "volumes:list"
+  ],
+  "get-volume-usage": [
+    "volumes:read"
+  ],
+  "get-volume-usage-counts": [
+    "volumes:list"
+  ],
+  "get-volume-workspace": [
+    "volumes:read"
+  ],
+  "get-volume-workspace-file": [
+    "volumes:read"
+  ],
+  "get-vulnerability-scanner-status": [
+    "vulnerabilities:read"
+  ],
+  "getAllTemplates": [
+    "templates:list"
+  ],
+  "getContainerRegistry": [
+    "registries:read"
+  ],
+  "getContainerRegistryPullUsage": [
+    "registries:read"
+  ],
+  "getDefaultTemplates": [
+    "templates:read"
+  ],
+  "getDeploymentSnippets": [
+    "environments:pair"
+  ],
+  "getEnvironment": [
+    "environments:read"
+  ],
+  "getEnvironmentVersion": [
+    "environments:read"
+  ],
+  "getEventStats": [
+    "events:list"
+  ],
+  "getEventsByEnvironment": [
+    "events:list"
+  ],
+  "getGitOpsBackupRevision": [
+    "gitops:read"
+  ],
+  "getGitOpsSync": [
+    "gitops:read"
+  ],
+  "getGitOpsSyncStatus": [
+    "gitops:read"
+  ],
+  "getGitRepository": [
+    "git-repositories:read"
+  ],
+  "getProvider": [
+    "variables:providers:read"
+  ],
+  "getTemplate": [
+    "templates:read"
+  ],
+  "getTemplateContent": [
+    "templates:read"
+  ],
+  "getTemplateRegistries": [
+    "templates:list"
+  ],
+  "getUser": [
+    "users:read"
+  ],
+  "getVariableSyncStatus": [
+    "variables:read"
+  ],
+  "gitOpsSyncAction": [
+    "gitops:sync"
+  ],
+  "gitRepositoryAction": [
+    "git-repositories:test"
+  ],
+  "ignore-vulnerability": [
+    "vulnerabilities:update"
+  ],
+  "import-project-archive": [
+    "projects:create"
+  ],
+  "importGitOpsSyncs": [
+    "gitops:create"
+  ],
+  "init-swarm": [
+    "swarm:init"
+  ],
+  "install-podman-quadlet": [
+    "podman-quadlets:create"
+  ],
+  "job-action": [
+    "jobs:restart",
+    "jobs:run"
+  ],
+  "job-run-action": [
+    "jobs:ack",
+    "jobs:cancel",
+    "jobs:retry"
+  ],
+  "join-swarm": [
+    "swarm:join"
+  ],
+  "join-swarm-environments": [
+    "swarm:join"
+  ],
+  "leave-swarm": [
+    "swarm:leave"
+  ],
+  "list-activities": [
+    "activities:list"
+  ],
+  "list-all-s3-destinations": [
+    "s3-destinations:list"
+  ],
+  "list-api-keys": [
+    "apikeys:list"
+  ],
+  "list-backup-files": [
+    "volumes:read"
+  ],
+  "list-backup-history": [
+    "system-backups:list"
+  ],
+  "list-containers": [
+    "containers:list"
+  ],
+  "list-enrollment-tokens": [
+    "environments:create"
+  ],
+  "list-environment-backup-history": [
+    "volumes:read"
+  ],
+  "list-environment-vulnerabilities": [
+    "vulnerabilities:list"
+  ],
+  "list-environment-vulnerability-image-options": [
+    "vulnerabilities:list"
+  ],
+  "list-federated-credentials": [
+    "federated:list"
+  ],
+  "list-global-project-backup-options": [
+    "system-backups:read"
+  ],
+  "list-group-members": [
+    "groups:read"
+  ],
+  "list-group-role-assignments": [
+    "groups:read"
+  ],
+  "list-groups": [
+    "groups:list"
+  ],
+  "list-ignored-vulnerabilities": [
+    "vulnerabilities:list"
+  ],
+  "list-image-builds": [
+    "images:list"
+  ],
+  "list-image-patch-targets": [
+    "vulnerabilities:list"
+  ],
+  "list-image-patches": [
+    "images:list"
+  ],
+  "list-image-vulnerabilities": [
+    "vulnerabilities:read"
+  ],
+  "list-images": [
+    "images:list"
+  ],
+  "list-job-runs": [
+    "jobs:list"
+  ],
+  "list-jobs": [
+    "jobs:list"
+  ],
+  "list-networks": [
+    "networks:list"
+  ],
+  "list-patch-deployments": [
+    "image-updates:read"
+  ],
+  "list-podman-pods": [
+    "podman-pods:list"
+  ],
+  "list-podman-quadlets": [
+    "podman-quadlets:list"
+  ],
+  "list-podman-secrets": [
+    "podman-secrets:list"
+  ],
+  "list-ports": [
+    "containers:list"
+  ],
+  "list-project-backups": [
+    "projects:read"
+  ],
+  "list-project-directories": [
+    "environment-settings:read",
+    "projects:list"
+  ],
+  "list-project-references": [
+    "projects:list"
+  ],
+  "list-project-revisions": [
+    "projects:read"
+  ],
+  "list-project-tags": [
+    "projects:list"
+  ],
+  "list-projects": [
+    "projects:list"
+  ],
+  "list-roles": [
+    "roles:list"
+  ],
+  "list-s3-destinations": [
+    "s3-destinations:list"
+  ],
+  "list-swarm-configs": [
+    "swarm-configs:list"
+  ],
+  "list-swarm-node-tasks": [
+    "swarm-nodes:read"
+  ],
+  "list-swarm-nodes": [
+    "swarm-nodes:list"
+  ],
+  "list-swarm-secrets": [
+    "swarm-secrets:list"
+  ],
+  "list-swarm-service-tasks": [
+    "swarm-services:read"
+  ],
+  "list-swarm-services": [
+    "swarm-services:list"
+  ],
+  "list-swarm-stack-services": [
+    "swarm-stacks:read"
+  ],
+  "list-swarm-stack-tasks": [
+    "swarm-stacks:read"
+  ],
+  "list-swarm-stacks": [
+    "swarm-stacks:list"
+  ],
+  "list-swarm-tasks": [
+    "swarm:read"
+  ],
+  "list-system-backup-options": [
+    "system-backups:read"
+  ],
+  "list-system-backups": [
+    "system-backups:list"
+  ],
+  "list-system-volume-backup-options": [
+    "system-backups:read"
+  ],
+  "list-volume-backups": [
+    "volumes:read"
+  ],
+  "list-volumes": [
+    "volumes:list"
+  ],
+  "list-webhooks": [
+    "webhooks:list"
+  ],
+  "listContainerRegistries": [
+    "registries:list"
+  ],
+  "listContainerRegistryRepositories": [
+    "registries:browse"
+  ],
+  "listContainerRegistryTags": [
+    "registries:browse"
+  ],
+  "listEvents": [
+    "events:list"
+  ],
+  "listGitCredentials": [
+    "git-repositories:read"
+  ],
+  "listGitOpsBackupHistory": [
+    "gitops:read"
+  ],
+  "listGitOpsSyncs": [
+    "gitops:list"
+  ],
+  "listGitRepositories": [
+    "git-repositories:list"
+  ],
+  "listGitRepositoryBranches": [
+    "git-repositories:read"
+  ],
+  "listProviderPresets": [
+    "variables:providers:list"
+  ],
+  "listProviders": [
+    "variables:providers:list"
+  ],
+  "listRecentEnvironmentEvents": [
+    "events:list"
+  ],
+  "listTemplatesPaginated": [
+    "templates:list"
+  ],
+  "listUsers": [
+    "users:list"
+  ],
+  "listVariables": [
+    "variables:list"
+  ],
+  "network-container-action": [
+    "networks:connect",
+    "networks:disconnect"
+  ],
+  "network-counts": [
+    "networks:list"
+  ],
+  "notification-settings-action": [
+    "notifications:test"
+  ],
+  "patch-image": [
+    "images:patch"
+  ],
+  "play-podman-kube": [
+    "podman-kube:create"
+  ],
+  "podman-pod-action": [
+    "podman-pods:kill",
+    "podman-pods:pause",
+    "podman-pods:restart",
+    "podman-pods:start",
+    "podman-pods:stop"
+  ],
+  "podman-quadlet-action": [
+    "podman-quadlets:restart",
+    "podman-quadlets:start",
+    "podman-quadlets:stop"
+  ],
+  "podman-quadlet-journal": [
+    "podman-quadlets:read"
+  ],
+  "pprof-cmdline": [
+    "diagnostics:profile"
+  ],
+  "pprof-index": [
+    "diagnostics:profile"
+  ],
+  "pprof-index-slash": [
+    "diagnostics:profile"
+  ],
+  "pprof-named-profile": [
+    "diagnostics:profile"
+  ],
+  "pprof-profile": [
+    "diagnostics:profile"
+  ],
+  "pprof-symbol": [
+    "diagnostics:profile"
+  ],
+  "pprof-symbol-lookup": [
+    "diagnostics:profile"
+  ],
+  "pprof-trace": [
+    "diagnostics:profile"
+  ],
+  "preflight-project-transfer": [
+    "projects:read"
+  ],
+  "preview-email-template": [
+    "notifications:update"
+  ],
+  "preview-podman-quadlet": [
+    "podman-quadlets:create",
+    "podman-quadlets:update"
+  ],
+  "previewGitOpsBackup": [
+    "gitops:read"
+  ],
+  "project-action": [
+    "projects:archive",
+    "projects:down",
+    "projects:restart",
+    "projects:update"
+  ],
+  "prune-all": [
+    "system:prune"
+  ],
+  "prune-images": [
+    "images:prune"
+  ],
+  "prune-networks": [
+    "networks:prune"
+  ],
+  "prune-podman-pods": [
+    "podman-pods:prune"
+  ],
+  "prune-volumes": [
+    "volumes:prune"
+  ],
+  "pull-image": [
+    "images:pull"
+  ],
+  "put-swarm-node-agent-binding": [
+    "swarm-nodes:update"
+  ],
+  "read-upload-chunk": [
+    "projects:export"
+  ],
+  "reconcile-swarm-node-agents": [
+    "swarm-nodes:update"
+  ],
+  "redeploy-container": [
+    "containers:redeploy"
+  ],
+  "refresh-backup-storage-stats": [
+    "system-backups:read"
+  ],
+  "refreshProvider": [
+    "variables:providers:refresh"
+  ],
+  "remove-image": [
+    "images:delete"
+  ],
+  "remove-volume": [
+    "volumes:delete"
+  ],
+  "rename-volume": [
+    "volumes:rename"
+  ],
+  "render-swarm-stack-config": [
+    "swarm-stacks:create"
+  ],
+  "resolveGitOpsBackupConflict": [
+    "gitops:read"
+  ],
+  "restartEnvironmentTunnel": [
+    "environments:restart"
+  ],
+  "restore-project-backup": [
+    "projects:restore"
+  ],
+  "restore-project-backup-as-new": [
+    "projects:create"
+  ],
+  "run-global-project-backups": [
+    "system-backups:create"
+  ],
+  "run-podman-autoupdate": [
+    "podman:autoupdate"
+  ],
+  "run-project-job": [
+    "projects:jobs:run"
+  ],
+  "run-system-volume-backups": [
+    "system-backups:create"
+  ],
+  "run-updater": [
+    "image-updates:apply"
+  ],
+  "s3-destination-action": [
+    "s3-destinations:test"
+  ],
+  "saveDefaultTemplates": [
+    "templates:update"
+  ],
+  "scale-swarm-service": [
+    "swarm-services:update"
+  ],
+  "scan-image-vulnerabilities": [
+    "vulnerabilities:scan"
+  ],
+  "search-images": [
+    "images:read"
+  ],
+  "set-container-auto-update": [
+    "containers:autoupdate"
+  ],
+  "set-system-backup-recovery-key": [
+    "system-backups:recovery-key"
+  ],
+  "start-project-transfer": [
+    "projects:read"
+  ],
+  "start-upgrade-job": [
+    "system:upgrade"
+  ],
+  "swarm-join-tokens-action": [
+    "swarm:unlock"
+  ],
+  "swarm-node-action": [
+    "swarm-nodes:demote",
+    "swarm-nodes:promote"
+  ],
+  "swarm-service-action": [
+    "swarm-services:update"
+  ],
+  "sync-ldap": [
+    "settings:update"
+  ],
+  "sync-s3-destinations": [
+    "s3-destinations:sync"
+  ],
+  "syncContainerRegistries": [
+    "registries:update"
+  ],
+  "syncEnvironment": [
+    "environments:sync"
+  ],
+  "syncGitRepositories": [
+    "git-repositories:sync"
+  ],
+  "syncVariables": [
+    "variables:sync"
+  ],
+  "system-backup-action": [
+    "system-backups:restore"
+  ],
+  "system-containers-action": [
+    "containers:start",
+    "containers:stop"
+  ],
+  "system-health": [
+    "system:read"
+  ],
+  "tag-image": [
+    "images:tag"
+  ],
+  "templateAction": [
+    "templates:create"
+  ],
+  "test-s3-destination-configuration": [
+    "s3-destinations:test"
+  ],
+  "testConnection": [
+    "environments:read"
+  ],
+  "testProvider": [
+    "variables:providers:refresh"
+  ],
+  "trigger-upgrade": [
+    "system:upgrade"
+  ],
+  "unignore-vulnerability": [
+    "vulnerabilities:update"
+  ],
+  "unlock-swarm": [
+    "swarm:unlock"
+  ],
+  "up-swarm-stack": [
+    "swarm-stacks:update"
+  ],
+  "update-api-key": [
+    "apikeys:update"
+  ],
+  "update-build-workspace": [
+    "build-workspaces:read"
+  ],
+  "update-container": [
+    "image-updates:apply"
+  ],
+  "update-environment-settings": [
+    "environment-settings:update"
+  ],
+  "update-federated-credential": [
+    "federated:update"
+  ],
+  "update-global-project-backup-config": [
+    "system-backups:update"
+  ],
+  "update-job-schedules": [
+    "jobs:update"
+  ],
+  "update-podman-quadlet": [
+    "podman-quadlets:update"
+  ],
+  "update-podman-secret": [
+    "podman-secrets:update"
+  ],
+  "update-project": [
+    "projects:update"
+  ],
+  "update-project-backup-policies": [
+    "projects:backup"
+  ],
+  "update-project-tag": [
+    "projects:update"
+  ],
+  "update-project-workspace": [
+    "projects:update"
+  ],
+  "update-s3-destination": [
+    "s3-destinations:update"
+  ],
+  "update-settings": [
+    "settings:update"
+  ],
+  "update-swarm-config": [
+    "swarm-configs:update"
+  ],
+  "update-swarm-node": [
+    "swarm-nodes:update"
+  ],
+  "update-swarm-secret": [
+    "swarm-secrets:update"
+  ],
+  "update-swarm-service": [
+    "swarm-services:update"
+  ],
+  "update-swarm-spec": [
+    "swarm:update"
+  ],
+  "update-swarm-stack-source": [
+    "swarm-stacks:update"
+  ],
+  "update-system-backup-policies": [
+    "system-backups:update"
+  ],
+  "update-system-volume-backup-config": [
+    "system-backups:update"
+  ],
+  "update-volume-backup-policy": [
+    "volumes:backup"
+  ],
+  "update-volume-workspace": [
+    "volumes:read"
+  ],
+  "update-webhook": [
+    "webhooks:update"
+  ],
+  "updateContainerRegistry": [
+    "registries:update"
+  ],
+  "updateEnvironment": [
+    "environments:update"
+  ],
+  "updateGitCredential": [
+    "git-repositories:update"
+  ],
+  "updateGitOpsSync": [
+    "gitops:update"
+  ],
+  "updateGitRepository": [
+    "git-repositories:update"
+  ],
+  "updateProvider": [
+    "variables:providers:update"
+  ],
+  "updateTemplate": [
+    "templates:update"
+  ],
+  "updateTemplateRegistry": [
+    "templates:update"
+  ],
+  "updateUser": [
+    "users:update"
+  ],
+  "updateVariable": [
+    "variables:update"
+  ],
+  "upload-build-workspace-file": [
+    "build-workspaces:create"
+  ],
+  "upload-favicon": [
+    "settings:update"
+  ],
+  "upload-image": [
+    "images:upload"
+  ],
+  "upload-logo": [
+    "settings:update"
+  ],
+  "upload-pwa-icon": [
+    "settings:update"
+  ],
+  "upload-retained-volume-backup-to-s3": [
+    "volumes:backup"
+  ],
+  "upload-system-backup": [
+    "system-backups:upload"
+  ],
+  "upload-volume-backup": [
+    "volumes:upload"
+  ],
+  "validateProviderDefinition": [
+    "variables:providers:read"
+  ],
+  "verify-system-backup-recovery-key": [
+    "system-backups:recovery-key"
+  ],
+  "volume-backup-action": [
+    "volumes:backup"
+  ],
+  "waitForEnvironmentChanges": [
+    "events:list"
+  ]
+}

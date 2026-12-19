@@ -30,22 +30,22 @@ implement.
 
 ## Phase 2: Foundational (blocks all stories)
 
-- [ ] T005 Test: `tests/unit/spec-pin.test.ts` fails if `spec/PIN` and spec file name disagree
-- [ ] T006 `scripts/generate-types.ts` → `src/arcane/generated.ts` (openapi-typescript) + `Resp<op>`/`Body<op>`/`Query<op>` helpers; CI fails if regeneration produces a diff
-- [ ] T007 [P] Test then implement `scripts/extract-permissions.ts` (parses `RegisterWithPermission`/`RegisterWithActionPermissions` in Arcane source at the pinned tag) → `spec/arcane-permissions.v3.4.0.json`; test with a fixture Go file
-- [ ] T008 [P] Test: `tests/unit/paths.test.ts` rejects `..`, `/`, `?`, `#`, `%2F`, empty, over-long IDs; then implement `src/arcane/paths.ts`
-- [ ] T009 [P] Test: `tests/unit/errors.test.ts` maps RFC 9457 bodies (incl. `permission denied: containers:create`) and non-JSON bodies to `ArcaneError`; then implement `src/arcane/errors.ts`
-- [ ] T010 Test: `tests/unit/client.test.ts` (auth header `X-API-Key`, envelope unwrap, pagination, GET-only retry, no retry on POST, timeout, TLS-insecure opt-in warning); then implement `src/arcane/client.ts`
-- [ ] T011 [P] Test: `tests/unit/redact.test.ts` (API key, bearer, `envContent` values, secret-looking keys, nested objects); then implement `src/security/redact.ts`
-- [ ] T012 Define `ToolDef` in `src/catalogue/types.ts` and the empty catalogue `src/catalogue/index.ts`
-- [ ] T013 Test then implement `scripts/check-catalogue.ts`: every operationId/param/enum value exists in spec, permissions exist in the permission map, names match `^[a-z]+(_[a-z]+)+$` with no `arcane_` prefix, ≤ 30 chars, unique
-- [ ] T014 Test: `tests/unit/tool-names.test.ts` composes `mcp__<connector>__` + `<portalId>_` + optional `MCP_TOOL_PREFIX` + name for every tool and fails over 64 chars; bare names over 40 fail (portal alias limit). Defaults `Arcane_MCP`, `arcane`
-- [ ] T015 Test then implement `src/catalogue/presets.ts` (`read-only`/`operator`/`full`, enable/disable lists, deny wins, unknown names fail, destructive only via `full` or explicit enable)
-- [ ] T016 Test then implement `src/config.ts` per contracts/config.md (env > file > defaults, zod, unknown keys fail, secrets never in `toString`)
-- [ ] T017 Test then implement `src/audit/audit.ts` (one JSON line per call, redacted args, `composeContent` → length + hash, outcome values)
-- [ ] T018 `src/server.ts`: tool wrapper registering only enabled ToolDefs with derived annotations, applying `MCP_TOOL_PREFIX`, catching errors into `isError` results, writing audit records
-- [ ] T019 Test: `tests/security/disabled-tool.test.ts` — a disabled tool is not listed and a direct call is refused and audited as `refused`
-- [ ] T020 Contract test generator `tests/contract/generate.ts`: for each ToolDef, build a deterministic sample response from the spec schema, capture the outgoing request with a mock server, assert method/path/query/body match the spec, and assert rendered output has no `undefined`, `null` or `[object Object]`
+- [x] T005 Test: `tests/unit/spec-pin.test.ts` fails if `spec/PIN` and spec file name disagree
+- [x] T006 `scripts/generate-types.ts` → `src/arcane/generated.ts` (openapi-typescript) + `Resp<op>`/`Body<op>`/`Query<op>` helpers; CI fails if regeneration produces a diff
+- [x] T007 [P] Test then implement `scripts/extract-permissions.ts` (parses `RegisterWithPermission`/`RegisterWithActionPermissions` in Arcane source at the pinned tag) → `spec/arcane-permissions.v3.4.0.json`; test with a fixture Go file
+- [x] T008 [P] Test: `tests/unit/paths.test.ts` rejects `..`, `/`, `?`, `#`, `%2F`, empty, over-long IDs; then implement `src/arcane/paths.ts`
+- [x] T009 [P] Test: `tests/unit/errors.test.ts` maps RFC 9457 bodies (incl. `permission denied: containers:create`) and non-JSON bodies to `ArcaneError`; then implement `src/arcane/errors.ts`
+- [x] T010 Test: `tests/unit/client.test.ts` (auth header `X-API-Key`, envelope unwrap, pagination, GET-only retry, no retry on POST, timeout, TLS-insecure opt-in warning); then implement `src/arcane/client.ts`
+- [x] T011 [P] Test: `tests/unit/redact.test.ts` (API key, bearer, `envContent` values, secret-looking keys, nested objects); then implement `src/security/redact.ts`
+- [x] T012 Define `ToolDef` in `src/catalogue/types.ts` and the empty catalogue `src/catalogue/index.ts`
+- [x] T013 Test then implement `scripts/check-catalogue.ts`: every operationId/param/enum value exists in spec, permissions exist in the permission map, names match `^[a-z]+(_[a-z]+)+$` with no `arcane_` prefix, ≤ 30 chars, unique
+- [x] T014 Test: `tests/unit/catalogue.test.ts` composes `mcp__<connector>__` + `<portalId>_` + optional `MCP_TOOL_PREFIX` + name for every tool and fails over 64 chars; bare names over 40 fail (portal alias limit). Defaults `Arcane_MCP`, `arcane`
+- [x] T015 Test then implement `src/catalogue/presets.ts` (`read-only`/`operator`/`full`, enable/disable lists, deny wins, unknown names fail, destructive only via `full` or explicit enable)
+- [x] T016 Test then implement `src/config.ts` per contracts/config.md (env > file > defaults, zod, unknown keys fail, secrets never in `toString`)
+- [x] T017 Test then implement `src/audit/audit.ts` (one JSON line per call, redacted args, `composeContent` → length + hash, outcome values)
+- [x] T018 `src/server.ts`: tool wrapper registering only enabled ToolDefs with derived annotations, applying `MCP_TOOL_PREFIX`, catching errors into `isError` results, writing audit records
+- [x] T019 Test: `tests/security/disabled-tool.test.ts` — a disabled tool is not listed and a direct call is refused and audited as `refused`
+- [x] T020 Contract test generator `tests/contract/generate.ts`: for each ToolDef, build a deterministic sample response from the spec schema, capture the outgoing request with a mock server, assert method/path/query/body match the spec, and assert rendered output has no `undefined`, `null` or `[object Object]`
 
 **Checkpoint**: an empty server builds, CI is green, gates are enforced.
 

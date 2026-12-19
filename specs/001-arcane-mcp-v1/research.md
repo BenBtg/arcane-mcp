@@ -74,10 +74,11 @@ the operator's running build).
 
 ## R6. Permissions per operation
 
-- The spec does not list permissions. Arcane registers each route with
-  `middleware.RegisterWithPermission(..., authz.Perm*)` or `RegisterWithActionPermissions` (per
-  `action` value). `scripts/extract-permissions.ts` parses these at the pinned tag into
-  `spec/arcane-permissions.v3.4.0.json` (255 operations mapped). Live check:
+- The spec does not list permissions. Arcane registers routes with
+  `middleware.RegisterWithPermission(..., authz.Perm*)`, `RegisterWithActionPermissions` (per
+  action value), or the `handlerutil.RegisterSecured` wrapper. `scripts/extract-permissions.ts`
+  parses these at the pinned tag into `spec/arcane-permissions.v3.4.0.json` (431 operations mapped)
+  and a separate action-specific map. Live check:
   `GET /roles/permissions` returns the manifest, used by the live test to confirm strings exist.
 - API keys: `kind` is `scoped` (own grants) or `personal` (inherits user role). Grants are
   `{ permission, environmentId? }` and the server adds transitive `requires`. Built-in **Viewer** role

@@ -1,7 +1,8 @@
 # Contract: Configuration and CLI
 
 Precedence: environment variables > config file (`ARCANE_CONFIG`, default `/config/arcane-mcp.json`)
-> defaults. Unknown keys fail startup.
+> defaults. The JSON config file uses the same keys and string values as the environment variables
+below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fail startup.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -12,10 +13,13 @@ Precedence: environment variables > config file (`ARCANE_CONFIG`, default `/conf
 | `ARCANE_ENABLE` | (empty) | Comma list of tools or groups to add (e.g. `projects-write,project_destroy`) |
 | `ARCANE_DISABLE` | (empty) | Comma list of tools or groups to remove; wins over enable |
 | `MCP_TOOL_PREFIX` | (empty) | Optional prefix added to every tool name, e.g. `arcane_` for a client that does not namespace tools. Leave empty behind a Cloudflare portal (it adds `<serverId>_`) |
+| `MCP_CONNECTOR_NAME` | `Arcane_MCP` | Connector name used to validate the composed tool-name budget (maximum 16 characters) |
+| `MCP_PORTAL_ID` | `arcane` | Cloudflare portal server ID used to validate the tool-name budget (maximum 8 characters; no underscores) |
 | `ARCANE_SHOW_ENV_VALUES` | `false` | Show `.env` values in `project_compose` |
 | `ARCANE_TLS_INSECURE` | `false` | Skip TLS verification to Arcane (logged as a warning) |
 | `ARCANE_DEPLOY_TIMEOUT_S` | `600` | Max wait for deploy/redeploy/pull streams |
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
+| `MCP_HTTP_HOST` | `0.0.0.0` | HTTP bind address; must be `127.0.0.1` when authentication is disabled |
 | `MCP_HTTP_PORT` | `8080` | HTTP listen port (container-internal) |
 | `MCP_AUTH_TOKEN` | (required for http) | Bearer token clients must send |
 | `MCP_AUTH_DISABLED` | `false` | Only honoured when bound to 127.0.0.1; logs a warning |

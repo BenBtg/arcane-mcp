@@ -67,3 +67,5 @@ Rules: arguments pass through `redact()` (keys matching secret patterns, all `en
 - `spec/PIN`: `version=v3.4.0`, `commit=576a007`, `generated=<date>`.
 - `spec/arcane-openapi.v3.4.0.json`: Arcane's generated OpenAPI 3.1 document.
 - `spec/arcane-permissions.v3.4.0.json`: `{ "<operationId>": ["<permission>", ...] }`.
+- `spec/arcane-action-permissions.v3.4.0.json`: action parameter and action-specific permission
+  for each action-dispatched operation, extracted alongside the operation permission map.
