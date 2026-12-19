@@ -28,7 +28,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 |---|---|---|
 | Discovery | Start each preset and apply allow/deny overrides. | Read-only exposes the 28 read tools; operator excludes destructive tools; full exposes all 42; deny wins. Verify names, groups and annotations against the catalogue. |
 | Refusal | Call a disabled tool directly. | Call is refused and audited; no Arcane request is sent. |
-| Environment | Use a single environment, an explicit ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows the agreed contract; ambiguity is reported instead of selecting arbitrarily. |
+| Environment | Use a single environment, an explicit or configured ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows [read-inputs.md](read-inputs.md); ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid inputs are rejected before an Arcane request; valid path segments are encoded. |
 | Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. Numeric bounds and response details remain open. |
 | Output limits | Use default and non-default byte limits and upper bounds; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and discloses truncation; invalid configurations fail startup. |
@@ -49,7 +49,7 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 |---|---|
 | `environment_list`, `environment_get`, `version_get` | List and resolve environments; report the connected version and warn on a mismatch with the pin. |
 | `container_list`, `container_get`, `container_counts`, `container_processes` | Return representative state, counts and process data, including empty and missing optional fields. |
-| `container_logs` | Exercise default and non-default line counts, byte limits and newest/oldest truncation, including chunk and UTF-8 boundaries. Verify MCP text including notices stays within the configured limit after redaction, and always disclose truncation and the best-effort warning. |
+| `container_logs` | Exercise default and non-default line counts, byte limits and newest/oldest truncation, including chunk and UTF-8 boundaries. Verify MCP text including notices stays within the configured limit after redaction; disclose truncation when it occurs and always include the best-effort warning. |
 | `project_list`, `project_get`, `project_runtime`, `project_counts`, `project_updates` | Return representative project state, service counts and update information; exercise empty results. |
 | `project_compose` | Return Compose content with its warning and redact every `.env` field value, including on error and diagnostic paths. |
 | `image_list`, `image_get`, `image_update_summary` | Return representative image data and update counts, including empty results. |

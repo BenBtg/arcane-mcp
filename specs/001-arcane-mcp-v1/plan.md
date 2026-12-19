@@ -68,6 +68,7 @@ specs/001-arcane-mcp-v1/
 ├── contracts/
 │   ├── tools.md         # Tool catalogue: name → operationIds, permissions, class, group
 │   ├── list-inputs.md   # Native list query inputs (draft)
+│   ├── read-inputs.md   # Environment selection and other read inputs (draft)
 │   ├── config.md        # Environment variables, presets, CLI
 │   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
 └── tasks.md             # Phase 2 (/speckit-tasks)
