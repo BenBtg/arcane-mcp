@@ -19,7 +19,9 @@ mocks, target exchanges and expected outcomes. Start a fresh server and mock for
 Merge the fixture settings into otherwise default configuration and do not supply a prefix.
 `input` is the MCP tool argument object. Follow `exchanges` in order; an exchange contains an
 expected request and a mock response. `auxiliaryMocks` may serve the listed non-mutating
-discovery operations separately from target exchanges. Compare query parameters semantically,
+discovery operations separately from target exchanges. Once the tool call begins, a request
+matching the next target exchange takes precedence over an identical auxiliary mock; this matters
+for `environment_list` and `version_get`. Compare query parameters semantically,
 including repeated values in order, and ignore query parameter ordering. Parse the two multipart
 JSON-string parts as JSON before comparing their values.
 

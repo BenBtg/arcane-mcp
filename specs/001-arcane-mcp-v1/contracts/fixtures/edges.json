@@ -1712,7 +1712,9 @@
         "mustNotContain": [
           "fixture-malformed-value"
         ],
-        "structuredAbsentPaths": ["/data/envKeys"],
+        "structuredAbsentPaths": [
+          "/data/envKeys"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_compose",
@@ -1738,13 +1740,22 @@
       "expected": {
         "isError": false,
         "requiresBestEffortWarning": true,
-        "mustNotContain": ["fixture-first\nfixture-second"],
+        "mustNotContain": [
+          "fixture-first\nfixture-second"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_compose",
           "outcome": "success",
-          "data": {"composeContent": "label: '[REDACTED]'\n", "envKeys": ["PRIVATE"]},
-          "warnings": ["best-effort"],
+          "data": {
+            "composeContent": "label: '[REDACTED]'\n",
+            "envKeys": [
+              "PRIVATE"
+            ]
+          },
+          "warnings": [
+            "best-effort"
+          ],
           "truncated": false
         }
       }
@@ -1762,13 +1773,24 @@
       "expected": {
         "isError": false,
         "requiresBestEffortWarning": true,
-        "mustNotContain": ["fixture-abcdef", "abcdef"],
+        "mustNotContain": [
+          "fixture-abcdef",
+          "abcdef"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_compose",
           "outcome": "success",
-          "data": {"composeContent": "image: [REDACTED]\n", "envKeys": ["FIRST", "SECOND"]},
-          "warnings": ["best-effort"],
+          "data": {
+            "composeContent": "image: [REDACTED]\n",
+            "envKeys": [
+              "FIRST",
+              "SECOND"
+            ]
+          },
+          "warnings": [
+            "best-effort"
+          ],
           "truncated": false
         }
       }
@@ -1778,17 +1800,25 @@
       "base": "project_compose-success",
       "replaceResponseFields": {
         "exchange": 0,
-        "values": {"/data/envContent": ["synthetic-fixture-secret"]}
+        "values": {
+          "/data/envContent": [
+            "synthetic-fixture-secret"
+          ]
+        }
       },
       "expected": {
         "isError": true,
         "targetRequests": 1,
-        "mustNotContain": ["synthetic-fixture-secret"],
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_compose",
           "outcome": "error",
-          "data": {"errorKind": "invalid-response"}
+          "data": {
+            "errorKind": "invalid-response"
+          }
         }
       }
     },
@@ -1797,49 +1827,73 @@
       "base": "project_compose-success",
       "replaceResponseFields": {
         "exchange": 0,
-        "values": {"/data/envContent": {"nested": "synthetic-fixture-secret"}}
+        "values": {
+          "/data/envContent": {
+            "nested": "synthetic-fixture-secret"
+          }
+        }
       },
       "expected": {
         "isError": true,
         "targetRequests": 1,
-        "mustNotContain": ["synthetic-fixture-secret"],
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_compose",
           "outcome": "error",
-          "data": {"errorKind": "invalid-response"}
+          "data": {
+            "errorKind": "invalid-response"
+          }
         }
       }
     },
     {
       "id": "input-env-array-is-invalid",
       "base": "project_update-success",
-      "input": {"envContent": ["synthetic-fixture-secret"]},
+      "input": {
+        "envContent": [
+          "synthetic-fixture-secret"
+        ]
+      },
       "expected": {
         "isError": true,
         "targetRequests": 0,
-        "mustNotContain": ["synthetic-fixture-secret"],
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_update",
           "outcome": "error",
-          "data": {"errorKind": "validation"}
+          "data": {
+            "errorKind": "validation"
+          }
         }
       }
     },
     {
       "id": "input-env-object-is-invalid",
       "base": "project_update-success",
-      "input": {"envContent": {"nested": "synthetic-fixture-secret"}},
+      "input": {
+        "envContent": {
+          "nested": "synthetic-fixture-secret"
+        }
+      },
       "expected": {
         "isError": true,
         "targetRequests": 0,
-        "mustNotContain": ["synthetic-fixture-secret"],
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
         "structuredSubset": {
           "contractVersion": "1",
           "tool": "project_update",
           "outcome": "error",
-          "data": {"errorKind": "validation"}
+          "data": {
+            "errorKind": "validation"
+          }
         }
       }
     },
@@ -1875,13 +1929,23 @@
       "id": "audit-file-unopenable-at-startup",
       "base": "container_get-success",
       "action": "startup",
-      "config": {"AUDIT_LOG_FILE": "@fixture/existing-directory"},
-      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/existing-directory"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
     },
     {
       "id": "audit-file-success",
       "base": "container_get-success",
-      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/audit.jsonl"
+      },
       "expected": {
         "isError": false,
         "targetRequests": 1,
@@ -1898,8 +1962,12 @@
     {
       "id": "audit-file-preflight-prevents-write",
       "base": "container_start-success",
-      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
-      "faults": {"auditFile": "fail-before-mutation"},
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/audit.jsonl"
+      },
+      "faults": {
+        "auditFile": "fail-before-mutation"
+      },
       "expected": {
         "isError": true,
         "mutatingRequests": 0,
@@ -1909,16 +1977,24 @@
           "contractVersion": "1",
           "tool": "container_start",
           "outcome": "error",
-          "data": {"errorKind": "audit"},
-          "warnings": ["audit-failure"]
+          "data": {
+            "errorKind": "audit"
+          },
+          "warnings": [
+            "audit-failure"
+          ]
         }
       }
     },
     {
       "id": "audit-file-failure-after-confirmed-write",
       "base": "container_start-success",
-      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
-      "faults": {"auditFile": "fail-record-append"},
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/audit.jsonl"
+      },
+      "faults": {
+        "auditFile": "fail-record-append"
+      },
       "expected": {
         "isError": false,
         "confirmedWrite": true,
@@ -1930,16 +2006,26 @@
           "contractVersion": "1",
           "tool": "container_start",
           "outcome": "success",
-          "data": {"resourceId": "container-1", "action": "container_start", "confirmed": true},
-          "warnings": ["audit-failure"]
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_start",
+            "confirmed": true
+          },
+          "warnings": [
+            "audit-failure"
+          ]
         }
       }
     },
     {
       "id": "audit-file-failure-after-read",
       "base": "container_get-success",
-      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
-      "faults": {"auditFile": "fail-record-append"},
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/audit.jsonl"
+      },
+      "faults": {
+        "auditFile": "fail-record-append"
+      },
       "expected": {
         "isError": true,
         "targetRequests": 1,
@@ -1949,9 +2035,4469 @@
           "contractVersion": "1",
           "tool": "container_get",
           "outcome": "error",
-          "data": {"errorKind": "audit"},
-          "warnings": ["audit-failure"]
+          "data": {
+            "errorKind": "audit"
+          },
+          "warnings": [
+            "audit-failure"
+          ]
         }
+      }
+    },
+    {
+      "id": "environment_list-disabled",
+      "base": "environment_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "environment_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment_list-unknown-input",
+      "base": "environment_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment_list-first-request-unauthorized",
+      "base": "environment_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-environment_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-environment_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "environment_get-disabled",
+      "base": "environment_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "environment_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment_get-unknown-input",
+      "base": "environment_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "environment_get-first-request-unauthorized",
+      "base": "environment_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-environment_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-environment_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "environment_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "version_get-disabled",
+      "base": "version_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "version_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "version_get-unknown-input",
+      "base": "version_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "version_get-first-request-unauthorized",
+      "base": "version_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-version_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-version_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-disabled",
+      "base": "container_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-unknown-input",
+      "base": "container_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_list-first-request-unauthorized",
+      "base": "container_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_get-disabled",
+      "base": "container_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_get-unknown-input",
+      "base": "container_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_get-first-request-unauthorized",
+      "base": "container_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_counts-disabled",
+      "base": "container_counts-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_counts"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_counts-unknown-input",
+      "base": "container_counts-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_counts-first-request-unauthorized",
+      "base": "container_counts-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_counts-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_counts-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_processes-disabled",
+      "base": "container_processes-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_processes"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_processes",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_processes-unknown-input",
+      "base": "container_processes-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_processes",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_processes-first-request-unauthorized",
+      "base": "container_processes-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_processes-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_processes-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_processes",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-disabled",
+      "base": "container_logs-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_logs"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-unknown-input",
+      "base": "container_logs-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_logs-first-request-unauthorized",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_logs-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_logs-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_list-disabled",
+      "base": "project_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_list-unknown-input",
+      "base": "project_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_list-first-request-unauthorized",
+      "base": "project_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_get-disabled",
+      "base": "project_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_get-unknown-input",
+      "base": "project_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_get-first-request-unauthorized",
+      "base": "project_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_compose-disabled",
+      "base": "project_compose-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_compose"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_compose-unknown-input",
+      "base": "project_compose-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_compose-first-request-unauthorized",
+      "base": "project_compose-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_compose-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_compose-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_runtime-disabled",
+      "base": "project_runtime-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_runtime"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_runtime",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_runtime-unknown-input",
+      "base": "project_runtime-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_runtime",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_runtime-first-request-unauthorized",
+      "base": "project_runtime-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_runtime-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_runtime-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_runtime",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_counts-disabled",
+      "base": "project_counts-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_counts"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_counts-unknown-input",
+      "base": "project_counts-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_counts-first-request-unauthorized",
+      "base": "project_counts-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_counts-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_counts-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_counts",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_updates-disabled",
+      "base": "project_updates-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_updates"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_updates",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_updates-unknown-input",
+      "base": "project_updates-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_updates",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_updates-first-request-unauthorized",
+      "base": "project_updates-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_updates-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_updates-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_updates",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "image_list-disabled",
+      "base": "image_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "image_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_list-unknown-input",
+      "base": "image_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_list-first-request-unauthorized",
+      "base": "image_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-image_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-image_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "image_get-disabled",
+      "base": "image_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "image_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_get-unknown-input",
+      "base": "image_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_get-first-request-unauthorized",
+      "base": "image_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-image_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-image_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "image_update_summary-disabled",
+      "base": "image_update_summary-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "image_update_summary"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_update_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_update_summary-unknown-input",
+      "base": "image_update_summary-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_update_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "image_update_summary-first-request-unauthorized",
+      "base": "image_update_summary-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-image_update_summary-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-image_update_summary-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "image_update_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_list-disabled",
+      "base": "volume_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "volume_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_list-unknown-input",
+      "base": "volume_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_list-first-request-unauthorized",
+      "base": "volume_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-volume_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-volume_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_get-disabled",
+      "base": "volume_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "volume_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_get-unknown-input",
+      "base": "volume_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_get-first-request-unauthorized",
+      "base": "volume_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-volume_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-volume_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_usage-disabled",
+      "base": "volume_usage-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "volume_usage"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_usage-unknown-input",
+      "base": "volume_usage-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "volume_usage-first-request-unauthorized",
+      "base": "volume_usage-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-volume_usage-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-volume_usage-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "volume_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "network_list-disabled",
+      "base": "network_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "network_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "network_list-unknown-input",
+      "base": "network_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "network_list-first-request-unauthorized",
+      "base": "network_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-network_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-network_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "network_get-disabled",
+      "base": "network_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "network_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "network_get-unknown-input",
+      "base": "network_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "network_get-first-request-unauthorized",
+      "base": "network_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-network_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-network_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "system_docker_info-disabled",
+      "base": "system_docker_info-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "system_docker_info"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_docker_info",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "system_docker_info-unknown-input",
+      "base": "system_docker_info-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_docker_info",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "system_docker_info-first-request-unauthorized",
+      "base": "system_docker_info-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-system_docker_info-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-system_docker_info-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_docker_info",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "system_disk_usage-disabled",
+      "base": "system_disk_usage-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "system_disk_usage"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_disk_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "system_disk_usage-unknown-input",
+      "base": "system_disk_usage-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_disk_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "system_disk_usage-first-request-unauthorized",
+      "base": "system_disk_usage-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-system_disk_usage-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-system_disk_usage-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "system_disk_usage",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_list-disabled",
+      "base": "activity_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "activity_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_list-unknown-input",
+      "base": "activity_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_list-first-request-unauthorized",
+      "base": "activity_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-activity_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-activity_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_get-disabled",
+      "base": "activity_get-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "activity_get"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_get-unknown-input",
+      "base": "activity_get-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "activity_get-first-request-unauthorized",
+      "base": "activity_get-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-activity_get-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-activity_get-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "event_list-disabled",
+      "base": "event_list-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "event_list"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "event_list-unknown-input",
+      "base": "event_list-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "event_list-first-request-unauthorized",
+      "base": "event_list-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-event_list-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-event_list-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "vulnerability_summary-disabled",
+      "base": "vulnerability_summary-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "vulnerability_summary"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "vulnerability_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "vulnerability_summary-unknown-input",
+      "base": "vulnerability_summary-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "vulnerability_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "vulnerability_summary-first-request-unauthorized",
+      "base": "vulnerability_summary-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-vulnerability_summary-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-vulnerability_summary-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "vulnerability_summary",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_create-disabled",
+      "base": "project_create-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_create"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_create-unknown-input",
+      "base": "project_create-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_create-first-request-unauthorized",
+      "base": "project_create-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_create-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_create-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_create-readback-unavailable",
+      "base": "project_create-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_create-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_create-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_create-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_create-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_create",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_create-write-timeout",
+      "base": "project_create-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_update-disabled",
+      "base": "project_update-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_update"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_update-unknown-input",
+      "base": "project_update-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_update-first-request-unauthorized",
+      "base": "project_update-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_update-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_update-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_update-readback-unavailable",
+      "base": "project_update-success",
+      "replaceExchange": 2,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_update-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_update-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_update-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_update-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_update",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_update-write-timeout",
+      "base": "project_update-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_deploy-disabled",
+      "base": "project_deploy-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_deploy"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_deploy-unknown-input",
+      "base": "project_deploy-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_deploy-first-request-unauthorized",
+      "base": "project_deploy-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_deploy-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_deploy-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_deploy-readback-unavailable",
+      "base": "project_deploy-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_deploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_deploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_deploy-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_deploy-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_deploy",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_deploy-write-timeout",
+      "base": "project_deploy-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_redeploy-disabled",
+      "base": "project_redeploy-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_redeploy"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-unknown-input",
+      "base": "project_redeploy-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-first-request-unauthorized",
+      "base": "project_redeploy-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_redeploy-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_redeploy-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-readback-unavailable",
+      "base": "project_redeploy-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_redeploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_redeploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_redeploy-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_redeploy-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_redeploy",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_redeploy-write-timeout",
+      "base": "project_redeploy-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_pull-disabled",
+      "base": "project_pull-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_pull"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_pull-unknown-input",
+      "base": "project_pull-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_pull-first-request-unauthorized",
+      "base": "project_pull-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_pull-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_pull-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_pull-readback-unavailable",
+      "base": "project_pull-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_pull-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_pull-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_pull-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_pull-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_pull",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_pull-write-timeout",
+      "base": "project_pull-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_down-disabled",
+      "base": "project_down-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_down"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_down-unknown-input",
+      "base": "project_down-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_down-first-request-unauthorized",
+      "base": "project_down-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_down-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_down-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_down-readback-unavailable",
+      "base": "project_down-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_down-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_down-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_down-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_down-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_down",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_down-write-timeout",
+      "base": "project_down-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_restart-disabled",
+      "base": "project_restart-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_restart"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_restart-unknown-input",
+      "base": "project_restart-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_restart-first-request-unauthorized",
+      "base": "project_restart-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_restart-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_restart-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_restart-readback-unavailable",
+      "base": "project_restart-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_restart-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_restart-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_restart-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_restart-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_restart",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_restart-write-timeout",
+      "base": "project_restart-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_destroy-disabled",
+      "base": "project_destroy-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "project_destroy"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_destroy-unknown-input",
+      "base": "project_destroy-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "project_destroy-first-request-unauthorized",
+      "base": "project_destroy-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-project_destroy-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_destroy-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "project_destroy-readback-unavailable",
+      "base": "project_destroy-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_destroy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_destroy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-project_destroy-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-project_destroy-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_destroy",
+            "confirmed": true,
+            "deletionReadBack": "unknown"
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "project_destroy-write-timeout",
+      "base": "project_destroy-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_start-disabled",
+      "base": "container_start-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_start"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_start-unknown-input",
+      "base": "container_start-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_start-first-request-unauthorized",
+      "base": "container_start-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_start-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_start-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_start-readback-unavailable",
+      "base": "container_start-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_start-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_start-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_start-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_start-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_start",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_start-write-timeout",
+      "base": "container_start-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_stop-disabled",
+      "base": "container_stop-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_stop"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_stop-unknown-input",
+      "base": "container_stop-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_stop-first-request-unauthorized",
+      "base": "container_stop-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_stop-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_stop-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_stop-readback-unavailable",
+      "base": "container_stop-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_stop-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_stop-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_stop-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_stop-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_stop",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_stop-write-timeout",
+      "base": "container_stop-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_restart-disabled",
+      "base": "container_restart-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_restart"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_restart-unknown-input",
+      "base": "container_restart-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_restart-first-request-unauthorized",
+      "base": "container_restart-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_restart-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_restart-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_restart-readback-unavailable",
+      "base": "container_restart-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_restart-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_restart-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_restart-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_restart-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_restart",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_restart-write-timeout",
+      "base": "container_restart-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_redeploy-disabled",
+      "base": "container_redeploy-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_redeploy"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_redeploy-unknown-input",
+      "base": "container_redeploy-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_redeploy-first-request-unauthorized",
+      "base": "container_redeploy-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_redeploy-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_redeploy-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_redeploy-readback-unavailable",
+      "base": "container_redeploy-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_redeploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_redeploy-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_redeploy-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_redeploy-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_redeploy",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_redeploy-write-timeout",
+      "base": "container_redeploy-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_create-disabled",
+      "base": "container_create-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_create"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_create-unknown-input",
+      "base": "container_create-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_create-first-request-unauthorized",
+      "base": "container_create-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_create-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_create-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_create-readback-unavailable",
+      "base": "container_create-success",
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_create-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_create-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_create-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_create-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true
+          },
+          "warnings": [
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_create-write-timeout",
+      "base": "container_create-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_delete-disabled",
+      "base": "container_delete-success",
+      "action": "discover-and-call",
+      "config": {
+        "ARCANE_DISABLE": "container_delete"
+      },
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "error",
+          "data": {
+            "errorKind": "disabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_delete-unknown-input",
+      "base": "container_delete-success",
+      "input": {
+        "fixtureUnexpectedField": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "container_delete-first-request-unauthorized",
+      "base": "container_delete-success",
+      "replaceExchange": 0,
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-container_delete-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_delete-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "error",
+          "data": {
+            "errorKind": "http",
+            "status": 401
+          }
+        }
+      }
+    },
+    {
+      "id": "container_delete-readback-unavailable",
+      "base": "container_delete-success",
+      "replaceExchange": 2,
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_delete-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_delete-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-container_delete-readback"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-container_delete-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "confirmed-state-unknown",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_delete",
+            "confirmed": true,
+            "deletionReadBack": "unknown"
+          },
+          "warnings": [
+            "project-managed",
+            "state-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/observedState"
+        ]
+      }
+    },
+    {
+      "id": "container_delete-write-timeout",
+      "base": "container_delete-success",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1",
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
+      "replaceExchange": 1,
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "errorKind": "transport"
+          },
+          "warnings": [
+            "project-managed",
+            "write-outcome-unknown"
+          ]
+        },
+        "structuredAbsentPaths": [
+          "/data/confirmed",
+          "/data/observedState"
+        ]
       }
     }
   ]

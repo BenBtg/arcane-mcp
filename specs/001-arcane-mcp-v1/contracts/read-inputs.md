@@ -49,7 +49,8 @@ are omitted from the Arcane request when omitted by the caller.
 `container_logs` rejects a `lines` value below one or above the configured maximum, without
 requesting logs. The download operation has no `lines` query parameter; selection is performed
 by the server. Other numeric bounds are in [behavior.md](behavior.md); exact error text is not
-prescribed.
+prescribed. For `version_get`, request the server version first and, if it succeeds, the selected
+environment version; fail without the second request if the first fails.
 
 ## Planned contract checks
 

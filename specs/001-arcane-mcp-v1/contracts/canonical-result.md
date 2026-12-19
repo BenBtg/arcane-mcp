@@ -40,7 +40,7 @@ same outcome, available data and warnings as the structured result.
 | `ownership-unknown` | The container preflight did not establish ownership. |
 | `state-unknown` | A confirmed write's read-back failed. |
 | `still-visible` | A confirmed delete's verification still found the resource. |
-| `write-outcome-unknown` | A deploy stream ended, timed out or exceeded the line cap before a terminal result. |
+| `write-outcome-unknown` | A sent mutation lost its response, or a deploy stream ended, timed out or exceeded the line cap before a terminal result. |
 | `audit-failure` | An audit sink could not be written; any confirmed write remains confirmed. |
 | `truncated` | Data was shortened or omitted to fit the configured limit. |
 
@@ -136,6 +136,9 @@ For validation, refusal, transport, invalid-response and HTTP errors, use outcom
 `invalid-response`, `http`, `stream`, or `audit`. Add integer `status` only when an HTTP status was
 received, and add `permission` only when the pinned allowlist identifies it. Do not copy upstream
 text, input values or exceptions into error data. The human text uses a fixed safe summary.
+An exception is a sent non-GET request whose response was lost or timed out: use outcome
+`write-outcome-unknown`, `errorKind: transport`, the corresponding warning, and `isError: true`.
+Never present that uncertain outcome as a confirmed failure or suggest a retry.
 
 ## Open work
 

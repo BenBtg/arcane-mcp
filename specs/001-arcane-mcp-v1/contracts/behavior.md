@@ -58,6 +58,9 @@ is used. If a valid `Retry-After` requests a longer delay, honor it up to that c
 Other HTTP statuses are not retried. Every non-stream request attempt uses
 `ARCANE_REQUEST_TIMEOUT_S`; deploy streams use `ARCANE_DEPLOY_TIMEOUT_S`. Never automatically
 retry a non-GET request. An internal GET retry does not create an additional tool-call audit record.
+A non-GET request that was sent but loses its response or times out has an unknown write outcome,
+not a confirmed failure. Return `isError: true` and a `write-outcome-unknown` warning; do not
+repeat the request or claim that retrying is safe.
 
 ## Redaction and truncation
 

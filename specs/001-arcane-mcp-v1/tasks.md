@@ -31,7 +31,8 @@ resolved.
 - [ ] T068 Define deterministic common acceptance scenarios, mock Arcane fixtures, expected wire
   requests and outcomes, failure/timeout cases, normalization rules and conformance reporting for
   all 42 tools, including the secret-leak matrix below. The draft coverage matrix is in
-  [contracts/acceptance.md](contracts/acceptance.md); fixture payloads and exact outcomes remain open.
+  [contracts/acceptance.md](contracts/acceptance.md); baseline and edge fixture drafts are in
+  [contracts/fixtures](contracts/fixtures/README.md). Completion and conformance reporting remain open.
 - [x] T069 Define comparison defaults, variant isolation and artifact naming, shared harness
   invocation, and an optional reproducible benchmark method without choosing a winner in advance.
   See [contracts/comparison.md](contracts/comparison.md). Harness implementation is later work
