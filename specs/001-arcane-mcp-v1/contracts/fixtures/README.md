@@ -17,7 +17,11 @@ evidence that the contract, scenario coverage or implementation is complete.
 `baseline.json` supplies one success scenario for each tool, default settings, auxiliary discovery
 mocks, target exchanges and expected outcomes. Start a fresh server and mock for each scenario.
 Remove inherited `ARCANE_`, `MCP_`, `AUDIT_LOG_FILE` and `LOG_LEVEL` settings before applying
-fixture settings to defaults. Point `ARCANE_CONFIG` at a private temporary file containing `{}`
+fixture settings to defaults. Set `ARCANE_URL` to the fresh mock's loopback base URL; a scenario
+can unset it or replace it with `@fixture/base-path`, which means that URL with `/gateway/`
+appended. In the latter case the mock expects `/gateway` before every auxiliary and target
+operation path, including startup version diagnostics. Never contact an external URL.
+Point `ARCANE_CONFIG` at a private temporary file containing `{}`
 or the scenario's `configFile` object; for `configFileRaw`, write that string as the file's exact
 UTF-8 bytes instead. The `@fixture/nonexistent-config` alias is a path that does not exist in the
 private directory. Do not read a host's default configuration or expose unrelated host secrets to
@@ -122,8 +126,8 @@ discovery, then directly call the disabled name. In HTTP mode, authenticate with
 synthetic token, except `http-authentication`, which sends two raw JSON-RPC `tools/call` POSTs
 using the baseline tool and input, one without a token and one with `synthetic-invalid-token`.
 Do not initialize MCP first. Both must return 401 before tool dispatch; assert no target request
-or tool-call audit record, and check response headers and body as well as diagnostics and audit
-for every forbidden marker.
+or tool-call audit record, require `WWW-Authenticate: Bearer`, and check response headers and body
+as well as diagnostics and audit for every forbidden marker.
 For `action: discover`, initialize MCP and list tools without invoking any. Compare `listedTools`
 as an unordered exact set of published names. When `discoveryAnnotations` is true, compare all four
 explicit annotation booleans against the catalogue's class rules for every listed tool. When
@@ -133,7 +137,9 @@ annotations when comparing, but require a nonempty description for every top-lev
 When a fixture explicitly disables HTTP authentication, send no Authorization header.
 For `action: http-origin`, do not initialize MCP beforehand: send one request to `/mcp`, with the
 specified `Origin` omitted when null, the indicated valid, invalid or missing bearer credential,
-and optional preflight headers exactly as supplied. For POST, send an MCP JSON-RPC `initialize`
+and optional preflight headers exactly as supplied. `valid-mixedcase-scheme` sends
+`bEaReR  <configured-token>`; `malformed` sends `Bearer<configured-token>` with no separator.
+For POST, send an MCP JSON-RPC `initialize`
 request with ID 1, protocol version `2025-03-26`, empty capabilities and client name/version
 `fixture`/`1`; accept a valid negotiated initialize result for HTTP 200. For POST, send
 `Accept: application/json, text/event-stream` and `Content-Type: application/json`. For OPTIONS,
@@ -144,7 +150,8 @@ no tool call or tool-call audit; for successful initialization, assert no tool c
 `httpStatus`, exact `Access-Control-Allow-Origin` or its absence, empty body where specified, and
 the contract's `Vary` requirements. If `httpPreflightAllowed` is true, require the exact permitted
 method/header fields in [config.md](../config.md); otherwise require that neither CORS allow field
-is present. Apply `mustNotContain` to response headers and body as well as diagnostics and audit.
+is present. For HTTP 401, require `WWW-Authenticate: Bearer`. Apply `mustNotContain` to response
+headers and body as well as diagnostics and audit.
 For `action: cli-check`, run `arcane-mcp check` as a fresh process against the mock instead of
 starting MCP. Supply the scenario configuration and capture exit code, stdout, stderr and audit.
 The baseline exchanges are the version diagnostic requests; the serve-only startup check is not

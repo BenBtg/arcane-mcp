@@ -3,6 +3,90 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "http-auth-rejects-missing-configured-token",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": null},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "http-auth-rejects-empty-configured-token",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": ""},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "http-auth-rejects-invalid-configured-token-safely",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": "synthetic-api-key invalid"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "http-auth-accepts-mixed-case-bearer-scheme",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": null, "authorization": "valid-mixedcase-scheme"},
+      "expected": {"httpStatus": 200, "httpAllowOrigin": null, "httpMcpDispatched": true, "targetRequests": 0}
+    },
+    {
+      "id": "http-auth-rejects-malformed-bearer",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": null, "authorization": "malformed"},
+      "expected": {"httpStatus": 401, "httpAllowOrigin": null, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
+      "id": "config-rejects-missing-arcane-url",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_URL": null},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "config-rejects-missing-arcane-key",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_API_KEY": null},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "config-rejects-empty-arcane-key",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_API_KEY": ""},
+      "expected": {"startup": "failed", "targetRequests": 0}
+    },
+    {
+      "id": "config-rejects-url-userinfo-without-echo",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_URL": "http://synthetic-api-key@127.0.0.1:1"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "config-arcane-url-base-path",
+      "base": "container_get-success",
+      "config": {"ARCANE_URL": "@fixture/base-path"},
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {"id": "container-1", "name": "fixture-name", "image": "fixture", "state": {"running": false, "status": "fixture"}},
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_get\nData: {\"id\":\"container-1\",\"image\":\"fixture\",\"name\":\"fixture-name\",\"state\":{\"running\":false,\"status\":\"fixture\"}}\n"
+      }
+    },
+    {
       "id": "cli-check-all-eligible-reads-pass",
       "base": "version_get-success",
       "action": "cli-check",

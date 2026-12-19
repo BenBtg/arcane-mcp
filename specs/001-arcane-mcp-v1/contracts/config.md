@@ -6,6 +6,11 @@ below. A missing default file is treated as empty; an explicitly configured file
 read, malformed JSON, a non-object root, non-string values, unknown file keys and unknown
 `ARCANE_` or `MCP_` environment settings fail startup with a safe error.
 `ARCANE_CONFIG` is a bootstrap environment setting and is not permitted inside the config file.
+`ARCANE_URL` and `ARCANE_API_KEY` must both be present and nonempty. `ARCANE_URL` must be an
+absolute HTTP(S) URL with a host and without userinfo, query or fragment; an optional base path
+is allowed. Reject invalid or missing values with a fixed safe startup error, without echoing
+the URL or key. For each Arcane operation, remove literal trailing slashes from the base URL's
+path and append the operation path beginning with `/`, without decoding the base path.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -108,6 +113,18 @@ CLI:
 
 HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required unless the loopback-only opt-out is
 enabled), `GET /healthz` (no auth, no detail), and CORS preflight `OPTIONS /mcp`.
+
+### HTTP bearer authentication
+
+When HTTP authentication is enabled, `MCP_AUTH_TOKEN` is required and must match the RFC 6750
+`b64token` grammar `[A-Za-z0-9._~+/-]+=*` as a whole. Reject an invalid token at startup with a
+fixed safe error. After the Origin gate, authenticate an MCP POST using exactly one Authorization field:
+the case-insensitive scheme `Bearer`, one or more ASCII spaces, and the exact configured token,
+with no comma-combined credentials or extra material. Compare the token in constant time.
+Reject missing, malformed, duplicate or incorrect credentials with HTTP 401 and
+`WWW-Authenticate: Bearer`; do not dispatch MCP or echo credentials. Emit a fixed safe diagnostic
+without credential or arbitrary header content. The explicit `MCP_AUTH_DISABLED=true` opt-out
+is valid only with `MCP_HTTP_HOST=127.0.0.1`; an invalid bind fails startup.
 
 ### HTTP Origin and CORS
 

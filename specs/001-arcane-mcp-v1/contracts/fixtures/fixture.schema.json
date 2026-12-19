@@ -258,7 +258,7 @@
           "properties": {
             "method": {"enum": ["POST", "OPTIONS"]},
             "origin": {"type": ["string", "null"]},
-            "authorization": {"enum": ["valid", "missing", "invalid"]},
+            "authorization": {"enum": ["valid", "valid-mixedcase-scheme", "missing", "invalid", "malformed"]},
             "requestMethod": {"type": "string"},
             "requestHeaders": {"type": "string"}
           },
