@@ -14,7 +14,7 @@ the operator's running build).
   (JWT). The source commit and release remain pinned in `spec/PIN`; a locally built binary may
   report a different version unless built with the release's version metadata.
 - **Alternatives**: fetching `/api/openapi.json` from the live instance (works, but ties CI to the
-  operator's server); hand-maintained types (rejected by principle I).
+  operator's server); unchecked hand-maintained mappings (inconsistent with principle I).
 
 ## R2. Paths and envelope
 
@@ -24,8 +24,8 @@ the operator's running build).
   `limit` (plus per-resource filters).
 - Errors are `application/problem+json` (RFC 9457 `ErrorModel`: `title`, `detail`, `status`,
   `errors[]`). Permission refusals carry e.g. `permission denied: containers:create` in `detail`.
-- Docker passthrough objects keep Docker's capitalised keys in places (e.g. `UsageData`); formatters
-  rely on generated types, so these are caught at compile time.
+- Docker passthrough objects keep Docker's capitalised keys in places (e.g. `UsageData`); each
+  implementation must test the actual response shapes. Compile-time bindings are optional.
 
 ## R3. Project creation (multipart)
 
@@ -51,8 +51,9 @@ the operator's running build).
   - progress lines from the activity writer
   - `{"error":"<message>"}` on failure, then the stream ends
   - `{"done":true}` on success
-- **Decision**: `src/arcane/stream.ts` reads to EOF with a timeout. Outcome = success only on `done`;
-  failure on `error`; "unknown" (with activity ID) if the stream ends or times out without either.
+- **Decision**: read the stream to EOF with a timeout. Outcome = success only on `done`;
+  failure on `error`; "unknown" (with activity ID when available) if the stream ends or times out
+  without either.
   Progress lines are summarised (last N, de-duplicated).
 - `POST /agents/{id}/projects/{projectId}?action=down|restart|archive|unarchive|updateservices`
   (`project-action`), `services[]` query for restart/updateservices. Returns JSON (not a stream).
@@ -76,9 +77,9 @@ the operator's running build).
 
 - The spec does not list permissions. Arcane registers routes with
   `middleware.RegisterWithPermission(..., authz.Perm*)`, `RegisterWithActionPermissions` (per
-  action value), or the `handlerutil.RegisterSecured` wrapper. `scripts/extract-permissions.ts`
-  parses these at the pinned tag into `spec/arcane-permissions.v3.4.0.json` (431 operations mapped)
-  and a separate action-specific map. Live check:
+  action value), or the `handlerutil.RegisterSecured` wrapper. The existing TypeScript extraction
+  script parses these at the pinned tag into `spec/arcane-permissions.v3.4.0.json` (431 operations
+  mapped) and a separate action-specific map; another language need not use that script. Live check:
   `GET /roles/permissions` returns the manifest, used by the live test to confirm strings exist.
 - API keys: `kind` is `scoped` (own grants) or `personal` (inherits user role). Grants are
   `{ permission, environmentId? }` and the server adds transitive `requires`. Built-in **Viewer** role
@@ -86,34 +87,35 @@ the operator's running build).
 - **Decision**: recommend a scoped key whose grants = `arcane-mcp permissions` output for the
   configured preset, scoped to the target environment.
 
-## R7. Libraries
+## R7. Implementation choices
 
-- **MCP SDK**: official `@modelcontextprotocol/sdk`, `registerTool` with annotations and zod input
-  schemas; Streamable HTTP transport, stateless mode.
-- **Types**: `openapi-typescript` → `paths`/`operations`; helper `Resp<"operationId">`.
-- **Client**: thin wrapper over `fetch` (Node 22 built-in, undici) typed from `paths`; GET retries
-  with backoff; no retries for non-GET; `ARCANE_TLS_INSECURE` opt-in only.
-- **Tests**: vitest; contract tests generate a sample response per operation from the spec schema
-  (deterministic example generator) and assert no `undefined`/`[object Object]` in output.
-- **Alternatives**: zodios/orval clients (more generated code than needed).
+- **Shared requirements**: MCP tool annotations, stdio and stateless Streamable HTTP transports,
+  pinned-API conformance, GET-only retries and explicit `ARCANE_TLS_INSECURE` opt-in.
+- **Historical TypeScript prototype**: Node.js 22, `@modelcontextprotocol/sdk`, zod,
+  `openapi-typescript`, undici and vitest. These choices and generated TypeScript bindings are
+  not requirements for Rust or Python; each variant may use suitable SDKs and tools.
+- **Comparison**: use the same black-box fixtures and outcomes across variants; local tests and
+  their tooling may differ. The common harness mechanism is an open decision.
 
 ## R8. Lessons carried over from earlier attempts (as requirements, not code)
 
 - Path IDs must be validated: an unvalidated ID let a read tool reach any GET endpoint.
 - v3 renamed routes (`/environments` → `/agents`, registries, API keys); never hard-code from older
   docs.
-- Response fields were wrong when formatters were hand-typed; generated types are mandatory.
+- Response fields were wrong when formatters were hand-typed; automated response-schema conformance
+  is mandatory, whether or not a language uses generated types.
 - Streamable HTTP: the JSON body must reach the transport unparsed-or-parsed consistently (a mismatch
   made every POST fail with -32700); covered by an HTTP transport test.
-- Docker multi-arch build: running `npm ci` for arm64 under QEMU hung for over an hour; compile on
-  `$BUILDPLATFORM`, copy `dist/` and production `node_modules` per arch; set job timeouts.
+- Docker multi-arch build: an earlier TypeScript `npm ci` under arm64 QEMU hung for over an hour.
+  Treat native build stages, architecture-specific dependencies and timeouts as implementation
+  concerns; do not assume the same build procedure for every language.
 - Tool names were doubled (`arcane_arcane_container_create`) because the portal adds the server ID
   in front of names that already started with `arcane_`. Fixed by dropping the server-side prefix (R10).
 
 ## R9. Drift detection
 
 - **Decision**: weekly workflow resolves the latest Arcane release tag, builds its spec with the same
-  generator, runs `drift-report.ts` (added/removed/changed operations, parameters and response
+  generator, runs a drift report (added/removed/changed operations, parameters and response
   schemas used by the catalogue) and opens or updates one issue labelled `arcane-drift`. If the
   release changes nothing the catalogue uses, the issue notes "no impact".
 

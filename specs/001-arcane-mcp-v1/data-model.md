@@ -13,11 +13,11 @@ The server is stateless; these are the in-memory and on-disk shapes it works wit
 | `class` | `read` \| `write` \| `destructive` | drives presets and annotations |
 | `operations` | `{ operationId, fixedQuery? }[]` | each `operationId` exists in pinned spec; `fixedQuery` values (e.g. `action=up`) are in the param's enum |
 | `permissions` | string[] | each exists in `arcane-permissions` for those operations |
-| `input` | zod schema | every field `.describe()`d; IDs use `PathSegment` type |
+| `input` | JSON Schema-compatible input contract | fields have descriptions; path IDs are validated and encoded |
 | `annotations` | derived | `readOnlyHint = class==read`, `destructiveHint = class==destructive`, `idempotentHint` set per tool, `openWorldHint = false` |
-| `handler` | function | returns `ToolResult`; never throws past the wrapper |
+| `handler` | implementation-defined | returns a `ToolResult`; failures must not escape the tool boundary |
 
-Validation: `check-catalogue.ts` (CI) + a unit test that loads the catalogue.
+Validation: each implementation checks its catalogue against the shared contracts and pinned API.
 
 ## ToolConfig (resolved at startup)
 
@@ -26,7 +26,7 @@ Validation: `check-catalogue.ts` (CI) + a unit test that loads the catalogue.
 | `preset` | `read-only` \| `operator` \| `full` | default `read-only` |
 | `enable` | string[] | tool names or groups; unknown names fail startup |
 | `disable` | string[] | applied last (deny wins) |
-| `enabledTools` | Set<string> | derived; logged at startup with count |
+| `enabledTools` | set of strings | derived; logged at startup with count |
 
 Resolution: `preset classes → + enable → − disable`. Destructive tools are only in `full` or via
 explicit `enable` naming the tool or its `*-destroy` group.
@@ -41,9 +41,9 @@ permission?: string, operationId: string }`. `permission` is parsed from
 
 | Field | Type |
 |---|---|
-| `activityId` | string \| undefined (from first `{"type":"activity"}` line) |
+| `activityId` | optional string (from first `{"type":"activity"}` line) |
 | `result` | `success` (saw `{"done":true}`) \| `failed` (saw `{"error":...}`) \| `unknown` (EOF/timeout without either) |
-| `error` | string \| undefined |
+| `error` | optional string |
 | `progress` | string[] (last 20 distinct progress messages) |
 | `durationMs` | number |
 

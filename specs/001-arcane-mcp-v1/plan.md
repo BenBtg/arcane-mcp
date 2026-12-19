@@ -1,13 +1,14 @@
 # Implementation Plan: Arcane MCP Server v1
 
-**Branch**: `001-arcane-mcp-v1` | **Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
+**Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
 
 ## Summary
 
-A new TypeScript MCP server for Arcane v3.4.0, built spec-first. Arcane's official OpenAPI document
-for the pinned release is vendored, types are generated from it, and every tool is declared in a
+A shared behavioral specification for independently built MCP servers for Arcane v3.4.0. Arcane's
+official OpenAPI document for the pinned release is vendored, and every tool is declared in a
 single **operation catalogue** that names the `operationId`s it calls, the Arcane permissions it
-needs, its class (read / write / destructive) and its group. The catalogue drives everything else:
+needs, its class (read / write / destructive) and its group. Each implementation uses the catalogue
+to drive:
 tool registration, preset filtering, the generated permission table, contract tests and the drift
 report. Writes are off by default. Project deploy/redeploy/pull read Arcane's JSON stream to the
 final `done`/`error` line so outcomes are real. The server ships as a multi-arch image that runs as
@@ -15,44 +16,44 @@ an Arcane project behind a Cloudflare tunnel and MCP portal.
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x on Node.js 22 LTS (ESM)
+**Languages**: Rust and a TypeScript or Python comparison are under consideration. Runtime versions,
+SDKs, schema-validation libraries and package managers are implementation choices, not requirements.
+Existing TypeScript code is a prototype, not a normative reference implementation.
 
-**Primary Dependencies**: `@modelcontextprotocol/sdk` (official), `zod`, `openapi-typescript`
-(build-time type generation), `openapi-fetch` or a thin typed `fetch` wrapper over the generated
-`paths` type, `express` only for HTTP transport
+**Storage**: none (stateless). Audit records are JSON lines; see the transport-specific channels in
+the configuration contract.
 
-**Storage**: none (stateless). Audit log as JSON lines to stdout and an optional file
-
-**Testing**: vitest; contract tests generated from the vendored spec; `msw` or an in-process mock
-HTTP server for request capture; opt-in live tests against a real Arcane (`ARCANE_LIVE_TEST=1`)
+**Testing**: common black-box acceptance scenarios and fixtures against each variant, supplemented
+by its own unit, contract and security tests; opt-in live tests against a real Arcane test instance.
 
 **Target Platform**: Linux container (amd64, arm64) run as an Arcane project; stdio for local use
 
-**Project Type**: MCP server (single package)
+**Project Type**: MCP server; each variant may use its own package and source structure.
 
 **Performance Goals**: read tools answer in under 2 s on a home server; deploy tools wait up to a
 configurable timeout (default 10 min) for the stream to finish
 
 **Constraints**: read-only by default; redact secrets in structured output and use best-effort
 redaction with a warning for unstructured logs and Compose content; tool names ≤ 40 chars; image
-compile stage runs natively (no QEMU)
+container builds must support the declared target architectures
 
 **Scale/Scope**: single operator, 1–5 environments; 42 tools in v1 (28 read, 12 write, 2 destructive)
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-checked after Phase 1 design.*
+These are design intentions, not evidence that the incomplete contracts or any variant pass.
+The specification gates in [tasks.md](./tasks.md) must be resolved before implementation.
 
 | Principle | How the plan complies | Status |
 |---|---|---|
-| I. Spec is source of truth | Vendored `arcane-openapi.v3.4.0.json`; generated types; catalogue entries reference `operationId`s; build check rejects unknown ops/params. Non-spec behaviour (multipart JSON parts, `application/x-json-stream`, destroy defaults) confirmed in Arcane source at tag v3.4.0 and recorded in research.md | Pass |
-| II. Least privilege | Default preset `read-only`; write groups opt-in via env/config only; destructive tools need explicit enable even in `operator`; per-tool permissions extracted from Arcane source; `arcane-mcp permissions` prints the scoped-key grant list | Pass |
-| III. Tested (≥1 test per feature) | Every catalogue entry gets a generated contract test (request + response render) plus at least one hand-written behaviour test; CI blocks on coverage of catalogue; red/green order enforced in tasks | Pass |
-| IV. Honest results | RFC 9457 parsing; stream reader returns failure on `error` line and "unknown" on truncation; writes read back state | Pass |
-| V. Secure by default | Path-segment validator + `encodeURIComponent`; bearer auth required for HTTP; redaction module with tests; audit log; `npm audit` + secret scan in CI; ≥1 security test per tool (generated: disabled-tool refusal; hand-written: permission error surfaced) | Pass |
-| VI. Simplicity | One package; 42 tools mapped 1:1 to intents; no plugin system, no hot reload in v1 | Pass |
+| I. Spec is source of truth | Vendored `arcane-openapi.v3.4.0.json`; catalogue entries reference `operationId`s; automated checks reject unknown ops/params. Non-spec behaviour (multipart JSON parts, `application/x-json-stream`, destroy defaults) confirmed in Arcane source at tag v3.4.0 and recorded in research.md | Planned |
+| II. Least privilege | Default preset `read-only`; write groups opt-in via env/config only; destructive tools need explicit enable even in `operator`; per-tool permissions extracted from Arcane source; `arcane-mcp permissions` prints the scoped-key grant list | Planned |
+| III. Tested (≥1 test per feature) | Every catalogue entry gets a generated contract test (request + response render) plus at least one hand-written behaviour test; CI blocks on coverage of catalogue; red/green order enforced in tasks | Planned |
+| IV. Honest results | RFC 9457 parsing; stream reader returns failure on `error` line and "unknown" on truncation; writes read back state | Planned |
+| V. Secure by default | Validated and percent-encoded path segments; bearer auth required for HTTP; redaction tests; audit log; dependency and secret scans; ≥1 security test per tool | Planned |
+| VI. Simplicity | 42 tools mapped 1:1 to intents; no plugin system or hot reload in v1 | Planned |
 
-Post-design re-check: Pass (no violations; Complexity Tracking empty).
+Post-design re-check: pending completion of the shared contracts and acceptance scenarios.
 
 ## Project Structure
 
@@ -70,68 +71,29 @@ specs/001-arcane-mcp-v1/
 └── tasks.md             # Phase 2 (/speckit-tasks)
 ```
 
-### Source Code (repository root)
+### Shared artifacts and logical components
 
-```text
-spec/
-├── arcane-openapi.v3.4.0.json   # vendored, generated by Arcane's `arcane openapi` at the tag
-├── arcane-permissions.v3.4.0.json  # operationId → permissions, extracted from Arcane source
-└── PIN                          # version + commit (v3.4.0 / 576a007)
+The pinned OpenAPI document, permission maps and contracts are common inputs, not a requirement to
+share code. Each independent variant needs configuration, catalogue, Arcane client, MCP transports,
+tool handlers, redaction, auditing, and contract/security tests. Paths and module organization are
+variant-specific. The TypeScript files and CI on `typescript-prototype` are prototype artifacts;
+their presence does not imply another variant has been built or validated.
 
-src/
-├── index.ts                 # CLI entry: `serve --stdio | --http`, `permissions`, `tools`
-├── server.ts                # McpServer factory; registers enabled catalogue entries
-├── config.ts                # env > file > defaults; zod-validated
-├── catalogue/
-│   ├── types.ts             # ToolDef type (name, group, class, operations, permissions, input)
-│   ├── index.ts             # all ToolDefs (single list)
-│   └── presets.ts           # read-only / operator / full + allow/deny resolution
-├── arcane/
-│   ├── generated.ts         # openapi-typescript output (do not edit)
-│   ├── client.ts            # typed fetch, auth header, timeouts, retry for GET only
-│   ├── errors.ts            # RFC 9457 → ArcaneError
-│   ├── stream.ts            # application/x-json-stream reader (activity/progress/error/done)
-│   ├── multipart.ts         # create-project form (project + manifest JSON parts)
-│   └── paths.ts             # path segment validation + encoding
-├── tools/
-│   ├── environments.ts  containers.ts  projects.ts  images.ts
-│   ├── volumes.ts  networks.ts  system.ts  activities.ts  vulnerabilities.ts
-│   └── format.ts            # shared formatters (sizes, dates, "unknown" for absent)
-├── security/
-│   ├── redact.ts            # secret redaction for logs/audit/output
-│   └── http-auth.ts         # bearer token middleware, constant-time compare
-└── audit/
-    └── audit.ts             # one JSON line per tool call
+The common comparison suite must drive each variant through its public CLI and MCP transports
+against the same deterministic mock Arcane responses. Compare tool names, schemas, annotations,
+requests, outcomes, security boundaries and required output information. Ignore timestamps, durations,
+generated identifiers and other fixture-declared nondeterministic values; compare text semantically
+except where the contracts require a specific string or format. Run destructive live tests only
+against separately provisioned disposable environments.
 
-scripts/
-├── generate-types.ts        # spec → src/arcane/generated.ts
-├── extract-permissions.ts   # Arcane source at tag → spec/arcane-permissions.*.json
-├── check-catalogue.ts       # every ToolDef op/param exists in spec; names ≤ 40; perms known
-├── drift-report.ts          # diff pinned vs newer spec, filtered to catalogue ops
-└── permissions-table.ts     # docs/permissions.md from catalogue
-
-tests/
-├── contract/                # generated per ToolDef: request shape + response render
-├── unit/                    # client, errors, stream, multipart, paths, presets, redact, audit
-├── security/                # disabled-tool refusal, auth, traversal, redaction, 403 surfacing
-└── live/                    # opt-in, against a real Arcane v3.4.0
-
-deploy/
-├── compose.yaml             # Arcane project example: server + cloudflared, no published ports
-└── .env.example
-
-.github/workflows/
-├── ci.yml                   # typecheck, lint, test, check-catalogue, audit, secret scan, buildx
-├── image.yml                # publish ghcr.io/benbtg/arcane-mcp (amd64, arm64) on tags/main
-└── arcane-drift.yml         # weekly: build latest Arcane release spec, open/update drift issue
-```
-
-**Structure Decision**: single package. The catalogue (`src/catalogue/index.ts`) is the one place a
-tool is defined; registration, presets, docs and tests are derived from it.
+**Open decisions before implementation**: choose TypeScript or Python as the comparison to Rust
+(or explicitly choose both); decide variant isolation and artifact/image naming; choose how the
+common conformance harness is distributed and invoked; agree benchmark hardware, workload, metrics
+and success thresholds. These decisions are not implied by the existing TypeScript prototype.
 
 ## Phases
 
-- **Phase 0** (research.md): confirm Arcane behaviour not described by the spec; choose libraries.
+- **Phase 0** (research.md): confirm Arcane behaviour not described by the spec.
 - **Phase 1** (data-model.md, contracts/, quickstart.md): catalogue schema, tool list with
   permissions, configuration contract, validation guide.
 - **Phase 2** (tasks.md): dependency-ordered tasks, tests first, grouped by user story.

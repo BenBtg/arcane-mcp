@@ -2,39 +2,35 @@
 
 ## Prerequisites
 
-- Node.js 22 (for development) or Docker (to run the image)
+- The selected variant's documented runtime/build tools, or Docker to run its image
 - An Arcane v3.4.0 instance and a **scoped API key** (Arcane → Settings → API Keys → New → Scoped);
   tick the grants printed by `arcane-mcp permissions` (see [contracts/config.md](contracts/config.md))
 
 ## 1. Offline checks (no Arcane needed)
 
-```bash
-npm ci
-npm run typecheck && npm run lint
-npm test                  # unit + contract + security
-npm run check-catalogue   # every tool matches the pinned spec; names ≤ 40 chars
-npm run permissions-table # regenerates docs/permissions.md; git diff must be empty
-```
+Use the selected variant's documented commands to install dependencies and run its static checks,
+unit, contract and security tests; check catalogue and generated permission documentation against
+the pinned spec. Run the same shared black-box scenarios and fixtures against every variant.
 
-Expected: all green; contract tests list 42 tools; no `undefined` in rendered sample output.
+Expected: all green; contract tests cover 42 tools; rendered sample output contains no missing-value
+placeholders such as `undefined`, `null` or `[object Object]`. Report absent or unrun tests.
 
 ## 2. Read-only against a live Arcane
 
 ```bash
-ARCANE_URL=... ARCANE_API_KEY=... npx arcane-mcp check
-ARCANE_URL=... ARCANE_API_KEY=... npx arcane-mcp tools     # 28 read tools, 0 write
-ARCANE_LIVE_TEST=1 npm run test:live -- read
+ARCANE_URL=... ARCANE_API_KEY=... arcane-mcp check
+ARCANE_URL=... ARCANE_API_KEY=... arcane-mcp tools     # 28 read tools, 0 write
 ```
 
+Run the selected variant's documented opt-in read-only live tests against the same test instance.
 Expected: version matches pin; every read tool returns data matching the Arcane UI (spot-check
 containers, projects, images); any write tool call is refused as "not enabled".
 
 ## 3. Project lifecycle (test environment only)
 
-```bash
-ARCANE_TOOL_PRESET=operator ARCANE_ENABLE=project_destroy \
-ARCANE_LIVE_TEST=1 npm run test:live -- project-lifecycle
-```
+Use the selected variant's documented opt-in lifecycle test command with
+`ARCANE_TOOL_PRESET=operator` and `ARCANE_ENABLE=project_destroy`. Never run it against an
+unspecified or production environment.
 
 Scenario (throwaway project `mcp-lifecycle-<random>`, single `nginx:alpine` service):
 create → deploy (expect `success`, activity ID) → runtime shows 1/1 running → down (0 running,
@@ -58,3 +54,16 @@ after each step.
 Arcane → Projects → Create Project → paste `deploy/compose.yaml`, fill `.env` from
 `deploy/.env.example` → Save & Deploy. Expected: `/healthz` OK inside the network; the Cloudflare
 MCP portal lists the enabled tools; no ports published on the host.
+
+## 7. Compare variants
+
+Run the same pinned API, mocked responses, configuration, call sequence and acceptance checks for
+each variant independently. Compare MCP schemas and annotations, outgoing Arcane requests, tool
+outcomes, redaction warnings, permission behavior and audit records. Normalize only values that
+are inherently nondeterministic (such as timestamps, durations and generated IDs); compare
+human-readable wording by required information unless a contract specifies exact text. Record
+variant revision, environment, commands, results and any skipped scenario.
+
+For live write tests, give each variant its own disposable project and isolated resources with
+equivalent permissions; clean up only those explicitly created by the test. Do not compare
+performance until hardware, workloads, sampling and metrics have been agreed.

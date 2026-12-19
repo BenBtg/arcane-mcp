@@ -1,9 +1,13 @@
 # Contract: Tool Catalogue (v1)
 
-Source of truth for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
+**Draft:** this catalogue does not yet specify complete per-tool input, output and error contracts.
+Specification gate T067 in [tasks.md](../tasks.md) remains open; do not use this catalogue alone
+as an implementation-ready contract.
+
+The shared catalogue for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
 permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
 All environment-scoped tools take `environment` (ID or name; optional when only one exists).
-`scripts/check-catalogue.ts` fails CI if any row disagrees with the spec.
+Each implementation's automated checks fail if any row disagrees with the spec.
 
 Names carry **no `arcane_` prefix**. Behind the Cloudflare portal (server ID `arcane`) they appear as
 `arcane_project_deploy`; in Claude the full name is e.g. `mcp__Arcane_MCP__arcane_project_deploy`

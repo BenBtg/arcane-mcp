@@ -207,7 +207,7 @@ health check passes; the portal lists the tools.
 - Deploy stream cut off before a final line: reported as "outcome unknown" with the activity ID, not
   success.
 - Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
-  message is returned verbatim.
+  message is returned after secret redaction.
 - IDs or names containing `/`, `..`, `?` or encoded separators: rejected before any request.
 - Very large outputs (long container lists, big compose files, logs): truncated with a note and a
   way to fetch more.
@@ -286,15 +286,16 @@ health check passes; the portal lists the tools.
 **Security**
 
 - **FR-050**: Secrets (Arcane API key, client credentials, `.env` values, registry passwords) MUST
-  not appear in server logs, structured tool output or audit records. Unstructured container logs
-  and Compose content are shared through MCP with best-effort redaction and a warning; unknown
-  secrets may remain. This does not alter Arcane's own logs.
+  not appear in server logs, structured tool output or audit records; `.env` field values MUST always
+  be redacted. Unstructured container logs and Compose content are shared through MCP with
+  best-effort redaction and a warning; unknown secrets may remain. This does not alter Arcane's own
+  logs.
 - **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
 - **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
   explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.
 - **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
-  redacted arguments, outcome, duration, Arcane activity ID when present) written to stdout and,
-  optionally, a file.
+  redacted arguments, outcome, duration, Arcane activity ID when present) written to stderr in
+  stdio mode or stdout in HTTP mode and, optionally, a file. Stdio stdout is reserved for MCP.
 
 **Quality & distribution**
 
@@ -303,14 +304,19 @@ health check passes; the portal lists the tools.
 - **FR-065**: Every tool and every requirement above MUST have at least one automated test, and
   every tool MUST have at least one security test (refused when disabled, permission error
   surfaced, bad input rejected, or secret redacted).
-- **FR-061**: CI MUST fail on any mismatch between tools, generated types and the pinned API
-  description, and MUST build the container image for amd64 and arm64.
+- **FR-061**: Each variant's CI MUST fail on mismatches between tools and the pinned API
+  description, and MUST build its container image for amd64 and arm64. Typed bindings are an
+  implementation choice; schema conformance is required regardless of language.
 - **FR-062**: A scheduled job MUST compare the latest Arcane release's API description with the
   pinned one and open or update a single issue when operations used by tools change.
 - **FR-063**: The project MUST publish a multi-arch container image and an example Arcane project
   (compose file + `.env` example) with no published ports, plus stdio support for local clients.
 - **FR-064**: Documentation MUST include setup of a scoped Arcane API key, the permission table,
   presets, the Cloudflare MCP portal setup, and the audit log format.
+- **FR-066**: Each independently built variant MUST be evaluated against the same behavioral
+  contracts, deterministic mock Arcane fixtures and acceptance scenarios, including the
+  secret-leak matrix in `tasks.md`. Differences in implementation language, library choice,
+  internal structure or non-normative output wording are not failures of parity.
 
 ### Key Entities
 
@@ -347,6 +353,9 @@ health check passes; the portal lists the tools.
   days of the release.
 - **SC-008**: The server image deploys as an Arcane project on the arm64 Mac mini with no local
   build or install.
+- **SC-009**: Each variant passes the same applicable black-box acceptance scenarios independently;
+  results identify failures and disclose any scenarios not run. Existing prototype test results
+  are not evidence of another variant's conformance.
 
 ## Assumptions
 

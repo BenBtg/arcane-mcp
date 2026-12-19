@@ -37,3 +37,8 @@ CLI:
   read tool's operation (dry run, read-only)
 
 HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required), `GET /healthz` (no auth, no detail).
+
+Audit records and diagnostics go to stderr in stdio mode so stdout remains a valid MCP protocol
+stream. In HTTP mode, audit records go to stdout; the optional audit file receives records in either
+mode. Tool responses may contain best-effort-redacted unstructured content as described in
+[tools.md](tools.md); they are not audit or diagnostic records.
