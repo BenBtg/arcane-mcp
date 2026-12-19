@@ -3,6 +3,79 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "dotenv-decoded-and-lexical-values-masked",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/envContent": "PRIVATE=\"fixture-first\\nfixture-second\"\n",
+          "/data/composeContent": "first: 'fixture-first\nfixture-second'\nsecond: 'fixture-first\\nfixture-second'\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": ["fixture-first\nfixture-second", "fixture-first\\nfixture-second"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {
+            "composeContent": "first: '[REDACTED]'\nsecond: '[REDACTED]'\n",
+            "envKeys": ["PRIVATE"]
+          },
+          "warnings": ["best-effort"],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "dotenv-export-crlf-duplicates-and-escapes",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/envContent": " # comment\r\nexport SAME=fixture-first\r\nSAME=\"fixture-second\\tvalue\" # comment\r\n",
+          "/data/composeContent": "one: fixture-first\ntwo: 'fixture-second\tvalue'\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": ["fixture-first", "fixture-second\tvalue", "fixture-second\\tvalue"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {"composeContent": "one: [REDACTED]\ntwo: '[REDACTED]'\n", "envKeys": ["SAME", "SAME"]},
+          "warnings": ["best-effort"],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "canonical-string-escaping-and-unicode",
+      "base": "container_get-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {"/data/name": "é/\\\"\n\t🪄"}
+      },
+      "expected": {
+        "isError": false,
+        "auditRecords": 1,
+        "targetRequests": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {"id": "container-1", "name": "é/\\\"\n\t🪄", "image": "fixture", "state": {"running": false, "status": "fixture"}},
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_get\nData: {\"id\":\"container-1\",\"image\":\"fixture\",\"name\":\"é/\\\\\\\"\\n\\t🪄\",\"state\":{\"running\":false,\"status\":\"fixture\"}}\n"
+      }
+    },
+    {
       "id": "tls-self-signed-rejected-by-default",
       "base": "container_get-success",
       "mockTls": "self-signed",
