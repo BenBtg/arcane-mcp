@@ -58,7 +58,7 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 |---|---|
 | `environment_list`, `environment_get`, `version_get` | List and resolve environments; report the connected version and warn on a mismatch with the pin. |
 | `container_list`, `container_get`, `container_counts`, `container_processes` | Return representative state, counts and process data, including empty and missing optional fields. |
-| `container_logs` | Exercise default and non-default line counts, byte limits and newest/oldest truncation, including chunk and UTF-8 boundaries. Verify MCP text including notices stays within the configured limit after redaction; disclose truncation when it occurs and always include the best-effort warning. |
+| `container_logs` | Exercise default and non-default line counts, raw download and output byte limits, and newest/oldest truncation, including chunk and UTF-8 boundaries. Reject oversized downloads safely rather than returning a partial tail. Verify MCP text including notices stays within the configured limit after redaction; disclose truncation when it occurs and include the best-effort warning on successful log results. |
 | `project_list`, `project_get`, `project_runtime`, `project_counts`, `project_updates` | Return representative project state, service counts and update information; exercise empty results. |
 | `project_compose` | Return Compose content with its warning and redact every `.env` field value, including on error and diagnostic paths. |
 | `image_list`, `image_get`, `image_update_summary` | Return representative image data and update counts, including empty results. |

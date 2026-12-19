@@ -269,8 +269,14 @@
         "text": {"type": "string"},
         "textSegments": {"type": "array", "items": {"$ref": "#/$defs/textSegment"}},
         "rawBytesHex": {"type": "string", "pattern": "^([0-9a-fA-F]{2})*$"},
+        "responseHeaders": {
+          "type": "object",
+          "propertyNames": {"enum": ["Content-Encoding"]},
+          "additionalProperties": {"type": "string"}
+        },
         "streamLines": {"type": "array", "items": {"$ref": "#/$defs/streamLine"}},
         "keepStreamOpen": {"type": "boolean"},
+        "omitContentLength": {"const": true},
         "splitAtEveryByteBoundary": {"type": "boolean"},
         "faults": {
           "type": "object",

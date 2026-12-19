@@ -29,6 +29,7 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `ARCANE_ACTIVITY_MAX_MESSAGES` | `1000` | Maximum requested activity-message count |
 | `ARCANE_LOG_DEFAULT_LINES` | `200` | Default number of recent container-log lines |
 | `ARCANE_LOG_MAX_LINES` | `2000` | Configurable upper bound on requested container-log lines |
+| `ARCANE_LOG_DOWNLOAD_MAX_BYTES` | `16777216` | Maximum encoded and decoded body bytes accepted from one Arcane container-log download |
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
 | `MCP_HTTP_HOST` | `0.0.0.0` | HTTP bind address; must be `127.0.0.1` when authentication is disabled |
 | `MCP_HTTP_PORT` | `8080` | HTTP listen port (container-internal) |

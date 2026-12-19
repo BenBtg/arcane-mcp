@@ -59,10 +59,12 @@ empty query means no query parameters. `responseFromBaseline` keeps the original
 the array length, `itemsPerPage` to 20, `currentPage` to 1, `totalPages` to the ceiling of length
 divided by 20, and `hasNextPage` to false. `text`, `textSegments`, `rawBytesHex`, and `streamLines` replace the selected response
 body; text segments are concatenated, hexadecimal represents raw bytes, and each stream line ends
-with a newline. A `repeatText`
+with a newline. `responseHeaders` supplies the specified HTTP headers without transforming those
+bytes. A `repeatText`
 segment repeats its text exactly `count` times. `keepStreamOpen` withholds EOF until the
 configured stream timeout; a response with `timeout: true` sends no response until the configured
-request timeout. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
+request timeout. `omitContentLength` serves the response without a Content-Length header so the
+consumer must enforce the limit while reading. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
 encoded body into two chunks, including inside UTF-8 characters.
 The report counts the unsplit case and all interior splits separately as described in
 [conformance-report.md](conformance-report.md).

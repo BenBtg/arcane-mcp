@@ -13050,6 +13050,92 @@
       }
     },
     {
+      "id": "logs-download-exact-raw-byte-limit",
+      "base": "container_logs-success",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "64"
+      },
+      "replaceExchange": 0,
+      "textSegments": [
+        {
+          "repeatText": "é",
+          "count": 32
+        }
+      ],
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "éééééééééééééééééééééééééééééééé"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\néééééééééééééééééééééééééééééééé"
+      }
+    },
+    {
+      "id": "logs-download-over-raw-byte-limit",
+      "base": "container_logs-success",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "64"
+      },
+      "replaceExchange": 0,
+      "omitContentLength": true,
+      "textSegments": [
+        {
+          "repeatText": "é",
+          "count": 33
+        },
+        {
+          "text": "synthetic-api-key"
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ],
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "invalid-response"
+          }
+        }
+      }
+    },
+    {
+      "id": "logs-download-compressed-decoded-over-limit",
+      "base": "container_logs-success",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "64"
+      },
+      "replaceExchange": 0,
+      "responseHeaders": {
+        "Content-Encoding": "gzip"
+      },
+      "rawBytesHex": "1f8b08000000000000134b4ca41000005daf3ff341000000",
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "mustNotContain": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "invalid-response"
+          }
+        }
+      }
+    },
+    {
       "id": "logs-lines-preserve-blank-and-unterminated",
       "base": "container_logs-success",
       "input": {
@@ -13067,7 +13153,9 @@
           "data": {
             "text": "\nlast"
           },
-          "warnings": ["best-effort"],
+          "warnings": [
+            "best-effort"
+          ],
           "truncated": false
         },
         "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\n\nlast"
@@ -13091,7 +13179,9 @@
           "data": {
             "text": "last\n"
           },
-          "warnings": ["best-effort"],
+          "warnings": [
+            "best-effort"
+          ],
           "truncated": false
         },
         "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\nlast\n"
@@ -15851,6 +15941,111 @@
           "truncated": false
         },
         "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-5\",\"image\":\"fixture\",\"names\":[\"fifth\"],\"state\":\"running\",\"status\":\"Up\"},{\"id\":\"container-6\",\"image\":\"fixture\",\"names\":[\"sixth\"],\"state\":\"running\",\"status\":\"Up\"}],\"shown\":2,\"total\":7}\n"
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-download-max-bytes-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DOWNLOAD_MAX_BYTES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
       }
     }
   ]

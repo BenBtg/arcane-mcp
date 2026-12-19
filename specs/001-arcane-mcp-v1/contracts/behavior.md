@@ -29,6 +29,12 @@ every variant. Operator-configurable limits and their defaults are in [config.md
   with LF or, for the last line, EOF; retain the LF and any preceding CR verbatim. A final LF
   does not create an additional empty line, but consecutive LFs do represent blank lines. Empty
   input has no lines. Requested line selection alone does not set the byte-truncation warning.
+- Count both the encoded log-body bytes after HTTP transfer framing and the decoded body bytes
+  after any HTTP content decoding but before UTF-8 decoding. If either count exceeds
+  `ARCANE_LOG_DOWNLOAD_MAX_BYTES`, stop consuming it and return a safe `invalid-response` error;
+  never return a partial download as though it were the newest lines. Exactly the configured
+  number of bytes is allowed. A Content-Length header may cause earlier rejection, but does not
+  replace counting actual bytes. This input limit is independent of the output byte limit.
 - `project_create` requires nonempty `name` and `composeContent`; `project_update` requires at
   least one of `composeContent` and `envContent`. `project_restart.services` accepts an empty
   array to target all services, but an entry must be nonempty. Preserve array order and serialize

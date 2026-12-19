@@ -119,4 +119,5 @@ the operator may instead select the oldest. Other results default to retaining t
 but may be configured to retain the end. Reserve space for the first-line result and mandatory
 notices before truncating content. Do not split UTF-8 characters. The underlying log
 download has no tail or offset parameter, so truncation does not imply a way to fetch an earlier
-portion. Exact input schema and remaining truncation edge cases remain part of T067.
+portion. A separate configurable download cap rejects oversized encoded or decoded log bodies
+instead of returning an incomplete tail. Exact input schema and remaining truncation edge cases remain part of T067.
