@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectSecrets, redact } from '../../src/security/redact.js';
+import { collectSecrets, redact, redactUnstructured } from '../../src/security/redact.js';
 
 describe('redact', () => {
   it('redacts sensitive nested keys and known secret values', () => {
@@ -26,5 +26,27 @@ describe('redact', () => {
     expect(redact('failed with hunter2 and abc123', collectSecrets(args))).toBe(
       'failed with [REDACTED] and [REDACTED]',
     );
+  });
+
+  it('redacts recognizable secrets in unstructured logs and Compose content', () => {
+    const text = [
+      'API_TOKEN=example-token',
+      'password: "example password"',
+      'Authorization: Bearer abcdef',
+      'connect https://user:pass@example.com/',
+      'safe information',
+    ].join('\n');
+    const result = redactUnstructured(text);
+    for (const secret of ['example-token', 'example password', 'abcdef', 'user:pass']) {
+      expect(result).not.toContain(secret);
+    }
+    expect(result).toContain('safe information');
+  });
+
+  it('hides values in multiline secret fields', () => {
+    const result = redactUnstructured('password: |\n  multi-line\n  hidden\nnext: visible');
+    expect(result).not.toContain('multi-line');
+    expect(result).not.toContain('hidden');
+    expect(result).toContain('next: visible');
   });
 });

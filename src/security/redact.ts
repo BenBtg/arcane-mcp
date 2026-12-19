@@ -3,6 +3,32 @@ import { parseEnv } from 'node:util';
 const sensitiveKey = /(?:password|passwd|secret|token|authorization|api[_-]?key|credential)/i;
 const redacted = '[REDACTED]';
 
+export function redactUnstructured(value: string): string {
+  let blockIndent: number | undefined;
+  const lines = value.split('\n').map((line) => {
+    const indent = line.match(/^\s*/)?.[0].length ?? 0;
+    if (blockIndent !== undefined) {
+      if (!line.trim() || indent > blockIndent) return line.trim() ? `${' '.repeat(indent)}${redacted}` : line;
+      blockIndent = undefined;
+    }
+    const block = line.match(/^(\s*)(?:-\s*)?["']?([\w.-]+)["']?\s*[:=]\s*[>|][-+\d]*\s*(?:#.*)?$/);
+    if (block && sensitiveKey.test(block[2])) {
+      blockIndent = block[1].length;
+      return line.replace(/[>|][-+\d]*\s*(?:#.*)?$/, redacted);
+    }
+    return line;
+  });
+  return lines.join('\n')
+    .replace(/-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?-----END [^-]*PRIVATE KEY-----/g, redacted)
+    .replace(/\b(Bearer\s+)[^\s,;]+/gi, `$1${redacted}`)
+    .replace(/(https?:\/\/)[^/\s:@]+:[^@/\s]+@/gi, `$1${redacted}@`)
+    .replace(
+      /(^|[\s{,])(["']?)([A-Za-z_][\w.-]*)(\2)(\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,#}]+)/g,
+      (match, prefix: string, quote: string, key: string, closing: string, separator: string) =>
+        sensitiveKey.test(key) ? `${prefix}${quote}${key}${closing}${separator}${redacted}` : match,
+    );
+}
+
 function environmentValues(value: unknown): Record<string, string | undefined> {
   if (typeof value === 'string') return parseEnv(value);
   if (Array.isArray(value) && value.every((item) => typeof item === 'string')) {

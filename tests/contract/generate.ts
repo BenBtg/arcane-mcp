@@ -100,7 +100,19 @@ export async function runToolContract(tool: ToolDef): Promise<{ calls: string[];
     }
     const jsonSchema = content['application/json']?.schema;
     if (jsonSchema) {
-      const body = sampler.sample(jsonSchema, { quiet: true }, spec);
+      let body = sampler.sample(jsonSchema, { quiet: true }, spec);
+      const paged = z.object({
+        pagination: z.object({ hasNextPage: z.boolean() }).passthrough(),
+      }).passthrough().safeParse(body);
+      if (paged.success) {
+        paged.data.pagination.hasNextPage = false;
+        body = paged.data;
+      }
+      const failures = z.object({ failedEnvironments: z.array(z.unknown()) }).passthrough().safeParse(body);
+      if (failures.success) {
+        failures.data.failedEnvironments = [];
+        body = failures.data;
+      }
       if (typeof jsonSchema !== 'object') throw new Error(`${tool.name}: invalid response schema`);
       const ajv = new Ajv2020({ strict: false, validateFormats: false });
       const validate = ajv.compile({ ...jsonSchema, components: spec.components });

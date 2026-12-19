@@ -18,6 +18,7 @@ interface ClientOptions {
   timeoutMs?: number;
   tlsInsecure?: boolean;
   warn?: (message: string) => void;
+  defaultEnvironment?: string;
 }
 
 export function unwrapEnvelope<T>(envelope: { success?: boolean; data: T }): T {
@@ -35,6 +36,7 @@ function parseBody(text: string): unknown {
 }
 
 export class ArcaneClient {
+  readonly defaultEnvironment?: string;
   readonly #base: URL;
   readonly #key: string;
   readonly #fetch: typeof fetch;
@@ -43,6 +45,7 @@ export class ArcaneClient {
   readonly #agent?: Agent;
 
   constructor(baseUrl: string, apiKey: string, options: ClientOptions = {}) {
+    this.defaultEnvironment = options.defaultEnvironment;
     this.#base = new URL(baseUrl);
     if (!['http:', 'https:'].includes(this.#base.protocol) || this.#base.username || this.#base.password) {
       throw new Error('Arcane URL must be HTTP(S) without embedded credentials');
