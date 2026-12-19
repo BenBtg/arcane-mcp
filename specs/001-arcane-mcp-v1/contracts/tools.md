@@ -1,0 +1,78 @@
+# Contract: Tool Catalogue (v1)
+
+Source of truth for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
+permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
+All environment-scoped tools take `environment` (ID or name; optional when only one exists).
+`scripts/check-catalogue.ts` fails CI if any row disagrees with the spec.
+
+Names carry **no `arcane_` prefix**. Behind the Cloudflare portal (server ID `arcane`) they appear as
+`arcane_project_deploy`; in Claude the full name is e.g. `mcp__Arcane_MCP__arcane_project_deploy`
+(38 chars). See research R10 for the limits and the length test.
+
+Classes: **R** read-only · **W** write (reversible) · **D** destructive (separate enable).
+Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
+
+## Read tools (28) — group in brackets
+
+| Tool | operationId(s) | Arcane permission(s) |
+|---|---|---|
+| `environment_list` [environments] | `listEnvironments` | (authenticated; lists environments the key can see) |
+| `environment_get` [environments] | `getEnvironment` | `environments:read` |
+| `version_get` [system] | `getVersion`, `getEnvironmentVersion` | `environments:read` |
+| `container_list` [containers] | `list-containers` | `containers:list` |
+| `container_get` [containers] | `get-container` | `containers:read` |
+| `container_counts` [containers] | `container-status-counts` | `containers:list` |
+| `container_processes` [containers] | `get-container-processes` | `containers:read` |
+| `container_logs` [containers] | `download-container-logs` (last N lines kept client-side) | `containers:logs` |
+| `project_list` [projects] | `list-projects` | `projects:list` |
+| `project_get` [projects] | `get-project` | `projects:read` |
+| `project_compose` [projects] | `get-project-compose` (`.env` values redacted unless operator sets `ARCANE_SHOW_ENV_VALUES=true`) | `projects:read` |
+| `project_runtime` [projects] | `get-project-runtime` | `projects:read` |
+| `project_counts` [projects] | `get-project-status-counts` | `projects:list` |
+| `project_updates` [projects] | `get-project-updates` | `projects:read` |
+| `image_list` [images] | `list-images` | `images:list` |
+| `image_get` [images] | `get-image` | `images:read` |
+| `image_update_summary` [images] | `get-update-summary` | `image-updates:list` |
+| `volume_list` [volumes] | `list-volumes` | `volumes:list` |
+| `volume_get` [volumes] | `get-volume` | `volumes:read` |
+| `volume_usage` [volumes] | `get-volume-usage` | `volumes:read` |
+| `network_list` [networks] | `list-networks` | `networks:list` |
+| `network_get` [networks] | `get-network` | `networks:read` |
+| `system_docker_info` [system] | `get-docker-info` | `system:read` |
+| `system_disk_usage` [system] | `df` | `system:read` |
+| `activity_list` [activities] | `list-activities` | `activities:list` |
+| `activity_get` [activities] | `get-activity` | `activities:read` |
+| `event_list` [activities] | `listRecentEnvironmentEvents` | `events:list` |
+| `vulnerability_summary` [vulnerabilities] | `get-environment-vulnerability-summary` | `vulnerabilities:list` |
+
+## Write tools (12, class W)
+
+| Tool | operationId(s) | Arcane permission(s) | Notes |
+|---|---|---|---|
+| `project_create` [projects-write] | `create-project` | `projects:create` | multipart: `project` + `manifest` (`{"fileChanges":[]}`) JSON parts; reads back with `get-project` |
+| `project_update` [projects-write] | `get-project-compose`, `update-project` | `projects:read`, `projects:update` | sends `expectedComposeHash` |
+| `project_deploy` [projects-write] | `deploy-project` (`action=up`) | `projects:deploy` | stream read to `done`/`error`; options: `forceRecreate`, `removeOrphans`, `pullPolicy` |
+| `project_redeploy` [projects-write] | `deploy-project` (`action=redeploy`) | `projects:deploy` | pull + down + up |
+| `project_pull` [projects-write] | `deploy-project` (`action=pull`) | `projects:deploy` | |
+| `project_down` [projects-write] | `project-action` (`action=down`) | `projects:down` | containers removed, project kept |
+| `project_restart` [projects-write] | `project-action` (`action=restart`, `services[]`) | `projects:restart` | |
+| `container_start` [containers-write] | `container-action` (`action=start`) | `containers:start` | reads back state |
+| `container_stop` [containers-write] | `container-action` (`action=stop`) | `containers:stop` | |
+| `container_restart` [containers-write] | `container-action` (`action=restart`) | `containers:restart` | |
+| `container_redeploy` [containers-write] | `redeploy-container` | `containers:redeploy` | |
+| `container_create` [containers-write] | `create-container` | `containers:create` | name, image, ports, env, restart policy, labels |
+
+## Destructive tools (2, class D)
+
+| Tool | operationId(s) | Arcane permission(s) | Notes |
+|---|---|---|---|
+| `project_destroy` [projects-destroy] | `destroy-project` | `projects:delete` | always sends `removeFiles` and `removeVolumes` explicitly (default both `false`; Arcane's own default for `removeFiles` is `true`) |
+| `container_delete` [containers-destroy] | `delete-container` | `containers:delete` | `force`, `volumes` default `false`; warns if the container belongs to a project |
+
+## Output contract (all tools)
+
+- Plain text, first line states the result (e.g. `Deployed project "demo": 2/2 services running`).
+- Lists end with `Showing X of Y (start=S, limit=L)`.
+- Absent optional fields render as `unknown` or are omitted.
+- Failures return `isError: true` with `Arcane <status> <title>: <detail>` and field errors.
+- Write tools append `Activity: <id>` when Arcane returns one.

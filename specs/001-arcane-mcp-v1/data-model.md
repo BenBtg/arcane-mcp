@@ -1,0 +1,69 @@
+# Data Model: Arcane MCP Server v1
+
+The server is stateless; these are the in-memory and on-disk shapes it works with.
+
+## ToolDef (catalogue entry)
+
+| Field | Type | Rules |
+|---|---|---|
+| `name` | string | `^[a-z]+(_[a-z]+)+$` (no `arcane_` prefix), ≤ 30 chars, unique; composed-length test (FR-035) |
+| `title` | string | human readable |
+| `description` | string | what it does and returns; mentions required permissions |
+| `group` | string | e.g. `projects`, `projects-write`, `projects-destroy` |
+| `class` | `read` \| `write` \| `destructive` | drives presets and annotations |
+| `operations` | `{ operationId, fixedQuery? }[]` | each `operationId` exists in pinned spec; `fixedQuery` values (e.g. `action=up`) are in the param's enum |
+| `permissions` | string[] | each exists in `arcane-permissions` for those operations |
+| `input` | zod schema | every field `.describe()`d; IDs use `PathSegment` type |
+| `annotations` | derived | `readOnlyHint = class==read`, `destructiveHint = class==destructive`, `idempotentHint` set per tool, `openWorldHint = false` |
+| `handler` | function | returns `ToolResult`; never throws past the wrapper |
+
+Validation: `check-catalogue.ts` (CI) + a unit test that loads the catalogue.
+
+## ToolConfig (resolved at startup)
+
+| Field | Type | Rules |
+|---|---|---|
+| `preset` | `read-only` \| `operator` \| `full` | default `read-only` |
+| `enable` | string[] | tool names or groups; unknown names fail startup |
+| `disable` | string[] | applied last (deny wins) |
+| `enabledTools` | Set<string> | derived; logged at startup with count |
+
+Resolution: `preset classes → + enable → − disable`. Destructive tools are only in `full` or via
+explicit `enable` naming the tool or its `*-destroy` group.
+
+## ArcaneError
+
+`{ status: number, title: string, detail?: string, fieldErrors?: {location, message}[],
+permission?: string, operationId: string }`. `permission` is parsed from
+`permission denied: <perm>` in `detail` when present.
+
+## StreamOutcome (deploy/redeploy/pull)
+
+| Field | Type |
+|---|---|
+| `activityId` | string \| undefined (from first `{"type":"activity"}` line) |
+| `result` | `success` (saw `{"done":true}`) \| `failed` (saw `{"error":...}`) \| `unknown` (EOF/timeout without either) |
+| `error` | string \| undefined |
+| `progress` | string[] (last 20 distinct progress messages) |
+| `durationMs` | number |
+
+State transitions: `started → (progress)* → success | failed`; any state → `unknown` on EOF/timeout.
+
+## AuditRecord (one JSON line per tool call)
+
+```json
+{"ts":"2026-12-19T12:00:00.000Z","event":"tool_call","tool":"arcane_project_deploy",
+ "class":"write","client":"<session or token label>","environment":"0",
+ "args":{"projectId":"abc","forceRecreate":false},"outcome":"success|failed|unknown|refused|error",
+ "status":200,"activityId":"...","durationMs":8123}
+```
+
+Rules: arguments pass through `redact()` (keys matching secret patterns, all `envContent` values,
+`Authorization`, `X-API-Key`); `composeContent` is replaced by its length and hash; refused calls
+(disabled tool, auth failure) are recorded with `outcome:"refused"`.
+
+## Pinned spec artefacts
+
+- `spec/PIN`: `version=v3.4.0`, `commit=576a007`, `generated=<date>`.
+- `spec/arcane-openapi.v3.4.0.json`: Arcane's generated OpenAPI 3.1 document.
+- `spec/arcane-permissions.v3.4.0.json`: `{ "<operationId>": ["<permission>", ...] }`.

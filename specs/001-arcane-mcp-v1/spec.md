@@ -1,0 +1,361 @@
+# Feature Specification: Arcane MCP Server v1
+
+**Feature Branch**: `001-arcane-mcp-v1`
+
+**Created**: 2026-12-19
+
+**Status**: Draft (awaiting review)
+
+**Input**: User description: "Arcane MCP server v1 (repo BenBtg/arcane-mcp): an MCP server that lets
+AI clients (Claude Code, claude.ai connectors via Cloudflare MCP portal) inspect and manage Docker
+resources on a self-hosted Arcane v3.4.0 instance. Operator Ben runs Arcane on a Mac mini and wants:
+read-only by default with a scoped Arcane API key; tool access controllable in one place;
+operator-enabled write tools for container lifecycle and Compose projects; project create, up
+(deploy), down, restart, redeploy and pull working properly end-to-end and reporting real outcomes;
+contract tests generated from the official OpenAPI spec; CI that fails on drift and a scheduled check
+for new Arcane releases; container image deployable as an Arcane project; audit trail of what the AI
+did."
+
+## Actors
+
+- **Operator**: the person who runs Arcane and this server (Ben). Creates the Arcane API key,
+  chooses which tools are enabled, deploys the server, reads the audit log.
+- **AI client**: Claude Code or a claude.ai connector (possibly via a Cloudflare MCP portal) that
+  calls the server's tools on the operator's behalf.
+- **Arcane**: the self-hosted Docker management platform, pinned to release v3.4.0. Its role-based
+  access control decides what the server's API key may do.
+- **Maintainer**: whoever keeps the server current with new Arcane releases (Ben, helped by CI).
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Inspect Docker state read-only (Priority: P1)
+
+The operator connects an AI client and asks questions such as "what's running?", "which containers
+are unhealthy?", "what's in the sparkyfitness project?", "which images have updates?". The AI
+answers from live Arcane data. Nothing on the host can change, because the server ships read-only
+and the Arcane API key only holds read permissions.
+
+**Why this priority**: this is the everyday value and the safe first deployment. It is also the
+baseline every other story builds on (connection, auth, environment selection, output formatting).
+
+**Independent Test**: install with defaults and a scoped read-only Arcane key; ask for environments,
+containers, projects, images, volumes and networks; every answer matches the Arcane UI; every write
+tool is absent from the tool list.
+
+**Acceptance Scenarios**:
+
+1. **Given** a default install and a key holding only read permissions, **When** the AI client lists
+   tools, **Then** only read tools are offered.
+2. **Given** a running project, **When** the AI asks for its status, **Then** it reports the project
+   name, status, and each service with its container state, matching the Arcane UI.
+3. **Given** a list with more items than one page, **When** the AI lists them, **Then** the reply
+   states how many were shown and how many exist, and the AI can fetch the next page.
+4. **Given** a single environment, **When** a tool is called without an environment, **Then** that
+   environment is used; **Given** several, **Then** the tool asks for one by name or ID.
+
+---
+
+### User Story 2 - Manage Compose projects end to end (Priority: P1)
+
+With project write tools enabled by the operator, the AI creates a Compose project from a compose
+file and optional `.env`, deploys it (up), checks it is running, updates its compose file, pulls new
+images, redeploys, restarts, and takes it down. Each step reports what actually happened in Arcane,
+including failures that happen partway through a deploy.
+
+**Why this priority**: project create/up/down never worked properly before and is the main reason
+for a rewrite. It is how the operator deploys everything (projects are Arcane's unit of deployment).
+
+**Independent Test**: on a test environment, create a throwaway project (single `alpine`/`nginx`
+service), deploy it, confirm it is running, take it down, confirm containers are gone, destroy it.
+Then deploy a project with a deliberately broken image tag and confirm the tool reports failure with
+Arcane's error text.
+
+**Acceptance Scenarios**:
+
+1. **Given** project write tools are enabled and the key holds the project permissions, **When** the
+   AI creates a project named `demo` with a compose file, **Then** the project appears in Arcane with
+   that compose content and `.env`, and the tool returns its ID and status.
+2. **Given** a created project, **When** the AI deploys it, **Then** the tool waits for Arcane to
+   finish and returns success only if Arcane reported completion, along with a short progress
+   summary and the Arcane activity ID.
+3. **Given** a compose file referencing an image that does not exist, **When** the AI deploys,
+   **Then** the tool returns a failure containing Arcane's error message, even though the request
+   itself was accepted.
+4. **Given** a running project, **When** the AI takes it down, **Then** its containers are stopped
+   and removed and the project still exists; **When** it restarts specific services, **Then** only
+   those services restart.
+5. **Given** a project, **When** the AI destroys it, **Then** the tool only proceeds if the destroy
+   tool is enabled, states whether volumes and files are removed, and reports the outcome.
+6. **Given** the key lacks a needed permission (for example `projects:deploy`), **When** the AI
+   tries the action, **Then** the tool reports that Arcane refused it and names the missing
+   permission.
+
+---
+
+### User Story 3 - Control access in one place, safely (Priority: P1)
+
+The operator decides which tools exist for the AI without editing code: by preset (read-only,
+operator, full) plus per-tool allow/deny lists. Write tools are off until the operator enables them;
+the AI cannot turn them on. The server documents exactly which Arcane permissions each tool needs,
+so the operator can create a scoped Arcane API key that grants nothing more.
+
+**Why this priority**: safety is the core requirement ("read-only by default", "don't do anything
+that cannot be undone").
+
+**Independent Test**: switch presets and lists; confirm the tool list changes accordingly; confirm a
+disabled tool cannot be called; generate the permission list for the enabled tools and create a
+scoped key from it; confirm enabled tools work and an over-reaching call is refused by Arcane.
+
+**Acceptance Scenarios**:
+
+1. **Given** no configuration, **When** the server starts, **Then** the read-only preset is active
+   and the startup log states the preset and enabled tool count.
+2. **Given** the operator enables the `projects` write group, **When** the AI lists tools, **Then**
+   project write tools appear; destructive ones (destroy) still require their own explicit enable.
+3. **Given** a set of enabled tools, **When** the operator asks for the required permissions,
+   **Then** the server prints the exact Arcane permission strings (per environment where relevant).
+4. **Given** the operator controls tools in a Cloudflare MCP portal instead, **When** the server runs
+   with the full preset, **Then** all tools have short, stable names that appear exactly once-prefixed
+   (e.g. `arcane_project_deploy`, never `arcane_arcane_project_deploy`) and accurate
+   read-only/destructive hints so the portal can toggle them individually.
+
+---
+
+### User Story 4 - Container lifecycle (Priority: P2)
+
+With container write tools enabled, the AI starts, stops, restarts and redeploys a container, creates
+a simple container (name, image, ports, env, restart policy) and deletes one.
+
+**Why this priority**: useful day to day, but most of the operator's containers live in projects,
+which Story 2 covers.
+
+**Independent Test**: create a throwaway container, start/stop/restart it, check its state after each
+step, delete it.
+
+**Acceptance Scenarios**:
+
+1. **Given** a stopped container, **When** the AI starts it, **Then** the tool reports the new state
+   as read back from Arcane, not assumed.
+2. **Given** a container that belongs to a project, **When** the AI deletes it, **Then** the tool
+   warns that it is project-managed and requires the destructive tool to be enabled.
+
+---
+
+### User Story 5 - Know what the AI did (Priority: P2)
+
+The operator reviews every tool call the AI made: when, which tool, which arguments (secrets
+redacted), result, and the Arcane activity ID for actions. Arcane's own activity history is linked
+so the two can be matched.
+
+**Why this priority**: visibility was an explicit requirement from the start.
+
+**Independent Test**: run a mixed session of reads and writes; read the audit log; every call is
+present with outcome; no secret values appear.
+
+**Acceptance Scenarios**:
+
+1. **Given** any tool call, **When** it finishes, **Then** one audit record is written with time,
+   client identity (where known), tool, redacted arguments, outcome and duration.
+2. **Given** an `.env` with secrets is passed to project create, **When** the audit record is
+   written, **Then** values are redacted and only variable names appear.
+
+---
+
+### User Story 6 - Stay correct as Arcane changes (Priority: P2)
+
+The maintainer relies on CI to prove every tool matches the pinned Arcane API, and on a scheduled job
+to say when a new Arcane release changes any operation a tool uses.
+
+**Why this priority**: response-shape drift caused most past bugs ("Found undefined", missing names).
+
+**Independent Test**: change one field name in the vendored spec; CI fails naming the affected tools.
+Run the drift job against a newer Arcane release; it opens one issue listing changed operations.
+
+**Acceptance Scenarios**:
+
+1. **Given** a tool that sends a parameter the spec does not define, **When** CI runs, **Then** the
+   build fails naming the tool and the parameter.
+2. **Given** Arcane publishes a new release, **When** the scheduled job runs, **Then** an issue (or
+   pull request with the new spec) lists added, removed and changed operations used by tools; if
+   nothing relevant changed, the job stays silent or updates the existing issue.
+
+---
+
+### User Story 7 - Run as an Arcane project (Priority: P2)
+
+The operator deploys the server itself as an Arcane project from a published multi-arch image
+(arm64 for the Mac mini), with no ports published, reachable through a Cloudflare tunnel and MCP
+portal, and configured entirely through the project's `.env`.
+
+**Why this priority**: it is how the operator runs it; nothing gets installed on the Mac mini.
+
+**Independent Test**: create an Arcane project from the example compose file, set `.env`, deploy;
+health check passes; the portal lists the tools.
+
+**Acceptance Scenarios**:
+
+1. **Given** the example compose file and `.env`, **When** the operator deploys it in Arcane,
+   **Then** the server starts, connects to Arcane, and reports healthy.
+2. **Given** HTTP mode, **When** a request arrives without the configured client credential,
+   **Then** it is rejected and logged.
+
+### Edge Cases
+
+- Arcane unreachable, or TLS certificate self-signed: clear error, no retries on non-idempotent
+  writes, optional operator-level TLS override.
+- API key expired, revoked or lacking a permission: the tool names the cause (Arcane's 401/403 detail).
+- Deploy stream cut off before a final line: reported as "outcome unknown" with the activity ID, not
+  success.
+- Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
+  message is returned verbatim.
+- IDs or names containing `/`, `..`, `?` or encoded separators: rejected before any request.
+- Very large outputs (long container lists, big compose files, logs): truncated with a note and a
+  way to fetch more.
+- Arcane returns a field the spec marks optional as absent: rendered as "unknown", never "undefined".
+- Multiple environments with the same name: the tool asks for the ID.
+- Operator changes tool configuration while running: the tool list updates for new sessions without
+  a restart (or the documentation says a restart is needed).
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Source of truth & coverage**
+
+- **FR-001**: The server MUST target Arcane v3.4.0 and state the pinned version in its version output
+  and documentation. It MUST warn at startup if the connected Arcane reports a different version.
+- **FR-002**: Every tool MUST be defined against named operations in Arcane's official API
+  description for the pinned version; requests and responses MUST conform to it.
+- **FR-003**: Where Arcane's behaviour is not fully described by its API description (multipart
+  project creation, streamed deploy output), the behaviour MUST be confirmed against Arcane's source
+  at the pinned release and the finding documented with the tool.
+
+**Read tools (default)**
+
+- **FR-010**: Provide read tools for: environments; Arcane version and health; containers (list,
+  details, counts, processes, recent logs); projects (list, details, compose and `.env`, runtime
+  service state, counts, available image updates); images (list, details, update summary); volumes
+  (list, details, usage); networks (list, details); Docker info and disk usage; activities (list,
+  details) and recent events; vulnerability summary per environment.
+- **FR-011**: List tools MUST support search, sort, page size and offset, and MUST report shown vs
+  total counts.
+- **FR-012**: Tools MUST accept an environment by ID or name and default to the only environment
+  when there is exactly one.
+
+**Write tools (opt-in)**
+
+- **FR-020**: Provide project write tools: create (name, compose content, optional `.env`, optional
+  tags), update compose/`.env`, deploy (up), redeploy, pull images, down, restart (optionally
+  specific services), and destroy (destructive, separately enabled).
+- **FR-021**: Deploy, redeploy and pull MUST read Arcane's streamed progress to completion and
+  return success only when Arcane signals completion; an error signalled in the stream MUST be
+  returned as a failure with Arcane's message; an incomplete stream MUST be reported as unknown
+  outcome with the activity ID.
+- **FR-022**: Provide container write tools: start, stop, restart, redeploy, create (common options
+  only), delete (destructive).
+- **FR-023**: After any write, the tool MUST read back the resulting state from Arcane and report it.
+- **FR-024**: Write requests MUST NOT be retried automatically unless Arcane documents them as
+  idempotent.
+
+**Access control**
+
+- **FR-030**: With no configuration the server MUST expose read tools only.
+- **FR-031**: The operator MUST be able to choose a preset (`read-only`, `operator` = read + project
+  and container lifecycle without destructive tools, `full`) and add allow/deny lists of tool names
+  or groups. Deny wins. Configuration comes from environment variables or a config file only.
+- **FR-032**: Disabled tools MUST NOT be listed and MUST be refused if called.
+- **FR-033**: Every tool MUST declare the Arcane permissions it needs. The server MUST be able to
+  print the combined permission list for the current configuration, suitable for creating a scoped
+  Arcane API key.
+- **FR-034**: Tool metadata MUST mark read-only, destructive, idempotent and external-access hints
+  accurately. Tool names MUST be `<resource>_<action>` without an `arcane` prefix (clients and
+  portals add their own namespace), unique, and at most 30 characters. An optional operator setting
+  MAY add a prefix for clients that do not namespace tools.
+- **FR-035**: An automated test MUST compose the longest tool name with the expected prefixes
+  (Claude `mcp__<connector>__`, Cloudflare portal `<serverId>_`, optional server prefix) and fail if
+  any result exceeds 64 characters, or if any bare name exceeds the portal's 40-character alias
+  limit.
+
+**Errors & honesty**
+
+- **FR-040**: Arcane errors MUST be returned with Arcane's title and detail (and field errors), and
+  the HTTP status; permission refusals MUST name the permission where Arcane provides it.
+- **FR-041**: Tools MUST NOT report success unless Arcane confirmed it.
+- **FR-042**: Missing optional fields MUST render as "unknown" or be omitted, never as "undefined".
+
+**Security**
+
+- **FR-050**: Secrets (Arcane API key, client credentials, `.env` values, registry passwords) MUST
+  never appear in logs, tool output or audit records.
+- **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
+- **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
+  explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.
+- **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
+  redacted arguments, outcome, duration, Arcane activity ID when present) written to stdout and,
+  optionally, a file.
+
+**Quality & distribution**
+
+- **FR-060**: Automated tests MUST verify, for every tool, that its requests match the pinned API
+  description and that example responses built from it render completely.
+- **FR-065**: Every tool and every requirement above MUST have at least one automated test, and
+  every tool MUST have at least one security test (refused when disabled, permission error
+  surfaced, bad input rejected, or secret redacted).
+- **FR-061**: CI MUST fail on any mismatch between tools, generated types and the pinned API
+  description, and MUST build the container image for amd64 and arm64.
+- **FR-062**: A scheduled job MUST compare the latest Arcane release's API description with the
+  pinned one and open or update a single issue when operations used by tools change.
+- **FR-063**: The project MUST publish a multi-arch container image and an example Arcane project
+  (compose file + `.env` example) with no published ports, plus stdio support for local clients.
+- **FR-064**: Documentation MUST include setup of a scoped Arcane API key, the permission table,
+  presets, the Cloudflare MCP portal setup, and the audit log format.
+
+### Key Entities
+
+- **Environment**: an Arcane-managed Docker host (ID, name, status). Most tools act within one.
+- **Project**: a Compose deployment in Arcane (ID, name, status, compose content, `.env`, services,
+  running count, tags).
+- **Container, Image, Volume, Network**: Docker resources within an environment.
+- **Activity**: Arcane's record of a long-running action (ID, type, status, messages); returned by
+  write tools so outcomes can be checked later.
+- **Tool definition**: name, group, read/write/destructive class, Arcane operations used, Arcane
+  permissions required.
+- **Preset / tool configuration**: the operator's chosen preset plus allow/deny lists.
+- **Audit record**: one per tool call.
+- **Pinned API description**: Arcane's official API description for the pinned release, vendored.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: 100% of tools map to operations in the pinned Arcane API description, verified on every
+  CI run.
+- **SC-002**: On the operator's live Arcane, every read tool returns complete data (no "undefined" or
+  missing names) for all resources visible in the Arcane UI.
+- **SC-003**: The project lifecycle (create, deploy, verify running, down, destroy) succeeds end to
+  end on the live instance in under 2 minutes for a single-service project, and a deliberately broken
+  deploy is reported as a failure 100% of the time.
+- **SC-004**: A default install exposes zero tools that can change state; enabling writes takes one
+  configuration change.
+- **SC-005**: An operator can create a correctly scoped Arcane API key from the generated permission
+  list in under 5 minutes, and with it no enabled tool fails for lack of permission.
+- **SC-006**: 100% of tool calls appear in the audit log; 0 secret values appear in it in tests that
+  seed secrets.
+- **SC-007**: A change in a newer Arcane release to any operation a tool uses is reported within 7
+  days of the release.
+- **SC-008**: The server image deploys as an Arcane project on the arm64 Mac mini with no local
+  build or install.
+
+## Assumptions
+
+- Arcane v3.4.0 (release commit 576a007) is the only supported version for v1; other versions may
+  work but are unsupported.
+- One operator, single-tenant. Multi-user OAuth inside the server is out of scope; the Cloudflare MCP
+  portal (or a bearer token) handles client access.
+- Out of scope for v1: Swarm, Podman, GitOps syncs, templates, registries, users/roles/API-key
+  management, backups, settings changes, system prune/upgrade, image build, volume file browsing,
+  webhooks, notifications. They can be added later with their own spec.
+- Container logs come from Arcane's log download operation (last N lines); live log streaming is
+  out of scope.
+- The operator creates the Arcane API key manually in the Arcane UI; the server never creates keys.
+- Repository will be `BenBtg/arcane-mcp`; visibility to be confirmed before creation.
