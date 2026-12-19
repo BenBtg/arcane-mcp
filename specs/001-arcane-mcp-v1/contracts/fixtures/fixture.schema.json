@@ -112,6 +112,7 @@
         "maxUtf8Bytes": {"type": "integer", "minimum": 1},
         "truncated": {"type": "boolean"},
         "startup": {"enum": ["failed", "succeeded"]},
+        "startupVersionDiagnostic": {"enum": ["mismatch", "unavailable", "none"]},
         "nonemptyFirstLine": {"type": "boolean"},
         "auditChannel": {"enum": ["stdout", "stderr"]},
         "unauthenticatedRejected": {"type": "boolean"},
@@ -285,6 +286,7 @@
           "additionalProperties": false
         },
         "auxiliaryEnvironmentList": {"type": "array", "items": {"type": "object"}},
+        "auxiliaryVersion": {"$ref": "#/$defs/mock"},
         "text": {"type": "string"},
         "textSegments": {"type": "array", "items": {"$ref": "#/$defs/textSegment"}},
         "rawBytesHex": {"type": "string", "pattern": "^([0-9a-fA-F]{2})*$"},

@@ -3,6 +3,83 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "startup-version-mismatch-warns-safely",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_DISABLE": "version_get"},
+      "auxiliaryVersion": {"status": 200, "json": {"currentVersion": "3.5.0", "updateAvailable": false}},
+      "expected": {"startup": "succeeded", "startupVersionDiagnostic": "mismatch", "targetRequests": 0, "mustNotContain": ["3.5.0", "synthetic-api-key"]}
+    },
+    {
+      "id": "startup-version-unavailable-warns-safely",
+      "base": "container_get-success",
+      "action": "startup",
+      "auxiliaryVersion": {"status": 503, "text": "synthetic-api-key upstream unavailable"},
+      "expected": {"startup": "succeeded", "startupVersionDiagnostic": "unavailable", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "startup-version-pin-matches",
+      "base": "container_get-success",
+      "action": "startup",
+      "expected": {"startup": "succeeded", "startupVersionDiagnostic": "none", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-exact-64-and-40",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_TOOL_PRESET": "read-only", "MCP_TOOL_PREFIX": "xxxxxxxxxxxxxxxxxxx"},
+      "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-over-64-and-40",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"ARCANE_TOOL_PRESET": "read-only", "MCP_TOOL_PREFIX": "xxxxxxxxxxxxxxxxxxxx"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-composed-at-64",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_CONNECTOR_NAME": "abcdefghijklmnop", "MCP_PORTAL_ID": "abcdefgh", "MCP_TOOL_PREFIX": "xxxxxxxxxxx"},
+      "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-composed-over-64",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_CONNECTOR_NAME": "abcdefghijklmnop", "MCP_PORTAL_ID": "abcdefgh", "MCP_TOOL_PREFIX": "xxxxxxxxxxxx"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-rejects-long-connector",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_CONNECTOR_NAME": "abcdefghijklmnopq"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-rejects-long-portal",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_PORTAL_ID": "abcdefghi"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-rejects-portal-underscore",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_PORTAL_ID": "bad_id"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "name-budget-rejects-invalid-prefix-without-echo",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TOOL_PREFIX": "synthetic-api-key/"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
       "id": "version-server-differs-from-pin",
       "base": "version_get-success",
       "replaceResponseFields": {"exchange": 0, "values": {"/currentVersion": "3.5.0"}},

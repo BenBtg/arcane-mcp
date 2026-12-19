@@ -80,6 +80,10 @@ consumer must enforce the limit while reading. A run with `splitAtEveryByteBound
 encoded body into two chunks, including inside UTF-8 characters.
 The report counts the unsplit case and all interior splits separately as described in
 [conformance-report.md](conformance-report.md).
+`auxiliaryVersion` replaces the startup `getVersion` auxiliary mock, including each retry.
+For `startupVersionDiagnostic`, inspect startup diagnostics before readiness: `mismatch` and
+`unavailable` require the corresponding exact fixed diagnostic in [config.md](../config.md),
+while `none` requires neither. Do not copy upstream version strings or errors into diagnostics.
 
 The harness maps `@fixture/audit.jsonl` to a new writable file path in a private temporary
 directory, `@fixture/existing-directory` to an existing directory path, and

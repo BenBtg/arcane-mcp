@@ -245,8 +245,8 @@ health check passes; the portal lists the tools.
 - **FR-011**: List tools MUST expose search, sort, page size and offset where their pinned Arcane
   operation supports the corresponding parameters. They MUST report how many items are shown and
   the total where Arcane provides it; an unavailable total MUST NOT be invented.
-- **FR-012**: Tools MUST accept an environment by ID or name and default to the only environment
-  when there is exactly one.
+- **FR-012**: Environment-scoped tools MUST accept an environment by ID or name and default to the
+  only environment when there is exactly one.
 
 **Write tools (opt-in)**
 
@@ -259,7 +259,7 @@ health check passes; the portal lists the tools.
   with the activity ID when available. Do not expose arbitrary progress or error text.
 - **FR-022**: Provide container write tools: start, stop, restart, redeploy, create (common options
   only), delete (destructive).
-- **FR-023**: After any write, the tool MUST read back the resulting state from Arcane and report it.
+- **FR-023**: After any confirmed write, the tool MUST read back the resulting state from Arcane and report it.
   If Arcane confirmed the write but read-back fails, the tool MUST report the confirmed write and
   warn that the resulting state is unknown; it MUST NOT retry the write merely because read-back
   failed.

@@ -68,6 +68,24 @@ within a nonempty value and reject unknown tool or group names.
 Before publishing discovery metadata, reject a nonempty `MCP_TOOL_PREFIX` containing any nonempty
 configured Arcane API key or MCP bearer token as an exact substring. Emit only a fixed safe startup
 error, never the prefix or credential. This check does not scan fixed catalogue names.
+Validate name budgets at startup against every enabled tool. The connector is 1–16 ASCII
+letters, digits, underscores or hyphens; the portal ID is 1–8 ASCII letters, digits or hyphens.
+The optional tool prefix contains only ASCII letters, digits, underscores or hyphens. The
+published tool name is the prefix immediately followed by the bare catalogue name. It must be
+at most 40 characters, and `mcp__<connector>__<portal>_<published tool name>` must be at most
+64 characters. Fail startup with a fixed safe error on invalid characters or a budget violation,
+without echoing the configured values. These ASCII lengths are character counts and byte counts.
+Configuration changes require a restart; running servers do not reload their tool set.
+
+After configuration validation and before accepting calls, attempt the non-mutating `getVersion`
+request using the normal GET timeout and retry rules, even if `version_get` is disabled. Compare
+its `currentVersion` with the pin. A mismatch emits the fixed diagnostic
+`Arcane server version differs from the pin.`; a failed, malformed or unavailable version response
+emits `Arcane server version could not be checked.`. Neither condition prevents serving. Do not
+include upstream version strings, response bodies, credentials or exception text in these
+diagnostics; emit the warning regardless of `LOG_LEVEL`. This startup check is not a tool
+invocation and does not produce a tool-call audit.
+`version_get` and the CLI `check` command still perform their own documented diagnostics.
 
 CLI:
 
