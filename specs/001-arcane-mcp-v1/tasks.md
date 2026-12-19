@@ -34,12 +34,15 @@ resolved.
   [contracts/acceptance.md](contracts/acceptance.md); fixture payloads and exact outcomes remain open.
 - [x] T069 Define comparison defaults, variant isolation and artifact naming, shared harness
   invocation, and an optional reproducible benchmark method without choosing a winner in advance.
-  See [contracts/comparison.md](contracts/comparison.md). Implementing the harness remains T068.
+  See [contracts/comparison.md](contracts/comparison.md). Harness implementation is later work
+  under T072.
 
 ---
 
-## Phase 1: Setup (per variant)
+## Phase 1: Setup (after specification gates)
 
+- [ ] T072 Implement the shared conformance harness and materialize the fixtures defined in T068;
+  verify its invocation with a stub, then run each variant independently under T020.
 - [ ] T001 Establish a variant-specific project layout, runtime and build configuration, MIT license and independent-project notice.
 - [ ] T002 [P] Configure the variant's static checks, formatting and test runner.
 - [ ] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.0.json` and `spec/PIN` (`version=v3.4.0`, `commit=576a007`).
