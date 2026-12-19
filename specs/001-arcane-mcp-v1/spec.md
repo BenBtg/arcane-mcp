@@ -207,8 +207,8 @@ health check passes; the portal lists the tools.
 - Arcane unreachable, or TLS certificate self-signed: clear error, no retries on non-idempotent
   writes, optional operator-level TLS override.
 - API key expired, revoked or lacking a permission: the tool names the cause (Arcane's 401/403 detail).
-- Deploy stream cut off before a final line: reported as "outcome unknown" with the activity ID, not
-  success.
+- Deploy stream cut off before a final line: reported as "outcome unknown" with the activity ID
+  when available, not success.
 - Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
   message is returned after secret redaction.
 - IDs or names containing `/`, `..`, `?` or encoded separators: rejected before any request.
@@ -254,7 +254,7 @@ health check passes; the portal lists the tools.
 - **FR-021**: Deploy, redeploy and pull MUST read Arcane's streamed progress to completion and
   return success only when Arcane signals completion; an error signalled in the stream MUST be
   returned as a failure with Arcane's message; an incomplete stream MUST be reported as unknown
-  outcome with the activity ID.
+  outcome with the activity ID when available.
 - **FR-022**: Provide container write tools: start, stop, restart, redeploy, create (common options
   only), delete (destructive).
 - **FR-023**: After any write, the tool MUST read back the resulting state from Arcane and report it.

@@ -71,6 +71,7 @@ specs/001-arcane-mcp-v1/
 │   ├── read-inputs.md   # Environment selection and other read inputs (draft)
 │   ├── read-outputs.md  # Minimum read-result information (draft)
 │   ├── write-inputs.md  # Project and container write inputs (draft)
+│   ├── write-outputs.md # Minimum write-result information (draft)
 │   ├── config.md        # Environment variables, presets, CLI
 │   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
 └── tasks.md             # Phase 2 (/speckit-tasks)

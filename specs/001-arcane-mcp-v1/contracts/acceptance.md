@@ -16,6 +16,8 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
   pinned API. Check authentication without exposing synthetic credential values in test reports.
 - For read tools, check the minimum result information in [read-outputs.md](read-outputs.md),
   subject to redaction and disclosed truncation.
+- For write tools, check the minimum result information in [write-outputs.md](write-outputs.md),
+  distinguishing confirmed writes from state read-back.
 - Compare all specified outcome fields and required information. Normalize only explicitly
   identified nondeterministic timestamps, durations and generated identifiers; preserve their
   relationships across related requests and records. Exact strings and formats required by a
