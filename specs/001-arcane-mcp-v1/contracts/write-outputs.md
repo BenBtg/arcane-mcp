@@ -16,9 +16,15 @@ limits apply. Never echo secret-bearing request content into a result or diagnos
 | `container_create` | Created container ID and name; report the observed read-back state when available. |
 | `container_delete` | Container ID, effective `force` and `volumes` flags, ownership warning when applicable, confirmation and deletion verification result. |
 
-Streamed deploy actions succeed only on a terminal `done` event. A terminal `error` is a failure.
-EOF or timeout without either is an unknown outcome, not a confirmed write; include an activity
-ID if one was received. A successful write followed by a failed read-back reports the confirmed
+Read each newline-delimited JSON stream until the first terminal event. A `done: true` event
+confirms success; a nonempty string `error` confirms failure. If both appear in one event, error
+takes precedence. Ignore malformed or nonterminal lines; never report success solely from HTTP
+200. EOF or timeout without a terminal event is an unknown outcome, not a confirmed write; include
+the first received activity ID if available. Ignore lines after the first terminal event.
+
+Summarize at most `ARCANE_DEPLOY_PROGRESS_LIMIT` distinct progress messages, default 20. Retain
+the most recent occurrence of each message, ordered by that occurrence; a zero limit suppresses
+the summary. A successful write followed by a failed read-back reports the confirmed
 write and warns that the resulting state is unknown. A post-delete 404 reports that Arcane no longer
 finds the ID in the selected environment; a successful post-delete read reports that the resource
 is still visible. Do not equate any of these cases.
@@ -34,7 +40,4 @@ appropriate warning. The response must not claim that the resulting state is con
 distinguishes a confirmed action from a failed action while preventing a missing read from being
 mistaken for a reason to repeat the write.
 
-## Remaining contract work
-
-Define deterministic fixtures and expected results for every write. Confirm progress summarization
-and stream parsing edge cases against the pinned source.
+Define deterministic fixtures and expected results for every write under T068.

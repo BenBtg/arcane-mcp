@@ -18,6 +18,14 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `ARCANE_SHOW_ENV_VALUES` | `false` | Deprecated; `.env` values remain redacted even when set to `true` |
 | `ARCANE_TLS_INSECURE` | `false` | Skip TLS verification to Arcane (logged as a warning) |
 | `ARCANE_DEPLOY_TIMEOUT_S` | `600` | Max wait for deploy/redeploy/pull streams |
+| `ARCANE_DEPLOY_PROGRESS_LIMIT` | `20` | Maximum distinct progress messages returned; zero disables progress summaries |
+| `ARCANE_REQUEST_TIMEOUT_S` | `30` | Timeout for each non-stream Arcane request attempt |
+| `ARCANE_GET_RETRIES` | `2` | Maximum additional attempts for a retryable GET |
+| `ARCANE_RETRY_BASE_MS` | `200` | Initial GET retry delay in milliseconds |
+| `ARCANE_RETRY_MAX_MS` | `2000` | Maximum GET retry delay in milliseconds |
+| `ARCANE_LIST_MAX_LIMIT` | `1000` | Maximum caller-requested list page size or per-filter event limit |
+| `ARCANE_LIST_MAX_START` | `1000000` | Maximum caller-requested list offset |
+| `ARCANE_ACTIVITY_MAX_MESSAGES` | `1000` | Maximum requested activity-message count |
 | `ARCANE_LOG_DEFAULT_LINES` | `200` | Default number of recent container-log lines |
 | `ARCANE_LOG_MAX_LINES` | `2000` | Configurable upper bound on requested container-log lines |
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
@@ -39,6 +47,10 @@ Byte and line limits must be positive finite integers; the two per-response limi
 There is no unlimited setting. The upper bounds are themselves configurable, not immutable
 product limits. Reject invalid configurations at startup, including limits too small to contain
 the mandatory notices. These controls do not disable redaction or alter Arcane's stored logs.
+Request timeouts, list limits and activity-message limits are positive finite integers;
+`ARCANE_LIST_MAX_START`, `ARCANE_GET_RETRIES`, `ARCANE_DEPLOY_PROGRESS_LIMIT` and retry delays may
+also be zero. The retry maximum delay cannot be less than the base delay. Reject integers outside the interoperable JSON
+safe-integer range. All defaults and upper bounds in this table are operator-configurable.
 
 CLI:
 

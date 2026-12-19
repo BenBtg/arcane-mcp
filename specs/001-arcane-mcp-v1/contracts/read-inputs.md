@@ -26,7 +26,7 @@ are omitted from the Arcane request when omitted by the caller.
 | Tool | Required input | Optional inputs besides `environment` |
 |---|---|---|
 | `environment_get` | none | none |
-| `version_get` | none | none; how `getVersion`'s optional `current` query is used remains open |
+| `version_get` | none | none; omit the optional `getVersion.current` query and compare the returned version with the pin |
 | `container_get` | `containerId` | none |
 | `container_counts` | none | `includeInternal`, `includeHidden` (booleans; Arcane defaults each to false) |
 | `container_processes` | `containerId` | none |
@@ -48,7 +48,8 @@ are omitted from the Arcane request when omitted by the caller.
 
 `container_logs` rejects a `lines` value below one or above the configured maximum, without
 requesting logs. The download operation has no `lines` query parameter; selection is performed
-by the server. Other numeric bounds and the exact error text remain open.
+by the server. Other numeric bounds are in [behavior.md](behavior.md); exact error text is not
+prescribed.
 
 ## Planned contract checks
 

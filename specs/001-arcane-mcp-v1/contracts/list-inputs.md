@@ -6,15 +6,15 @@ types, descriptions and defaults is the pinned `spec/arcane-openapi.v3.4.0.json`
 
 All parameters below are optional MCP inputs with the same spelling and JSON type as the named
 Arcane query parameter. A supplied non-null parameter is forwarded to the corresponding Arcane
-operation; an omitted parameter is omitted from the query, allowing Arcane's documented default to
-apply. The treatment of an explicitly null event filter is unresolved. Environment-scoped tools
-also accept the common `environment` selector. `environment_list` is global and has no environment
-selector.
+operation; an omitted parameter is omitted except when the configured maximum requires a lower
+page-size default as described in [behavior.md](behavior.md). A null event filter is omitted.
+Environment-scoped tools also accept the common `environment` selector. `environment_list` is
+global and has no environment selector.
 
 `start` and `limit` are integers; `search`, `sort` and `order` are strings. Filters listed as
 strings remain strings even when they describe boolean-like values. Do not silently convert them
-to JSON booleans. Numeric bounds, permitted sort columns and handling of unexpected input remain
-open under T067; the OpenAPI defaults below do not establish maximum values.
+to JSON booleans. Bounds and unexpected-input handling are specified in
+[behavior.md](behavior.md); the OpenAPI defaults below do not establish maximum values.
 
 | Tool | Arcane operation | Optional query inputs | Documented defaults when omitted |
 |---|---|---|---|

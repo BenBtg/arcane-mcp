@@ -31,6 +31,11 @@ specified below. Do not retry a write solely because read-back failed.
 uses `env` entries in `KEY=VALUE` form. Never copy those values into server diagnostics or audit
 records; `.env` field values are always redacted in structured output.
 
+For deploy and redeploy, send supplied options as an `application/json` object. When no options
+are supplied, and for `project_pull`, omit the body. `project_restart.services` uses repeated query
+parameters in the input order. If the current compose hash cannot be obtained before an update,
+return an error without sending the update.
+
 ## State read-back and deletion
 
 After a confirmed `project_create` or `project_update`, call `get-project` using the created or
@@ -49,15 +54,7 @@ ID in the selected environment; a successful read means the resource is still vi
 failure reports that the confirmed delete's resulting state is unknown. A post-delete 404 is an
 expected verification result, not a failed write.
 
-## Remaining contract work
-
-- Specify value bounds, allowed `pullPolicy` and `restartPolicy` values, port formats and treatment
-  of empty, null, duplicate or unrecognized input. Confirm against Arcane source where the pinned
-  API is not sufficiently precise.
-- Specify the JSON-stream request and response behavior, including the shape of an omitted
-  options body and query serialization of `services`.
-- Complete per-tool success, failure, unknown and confirmed-write/read-back-failure output
-  details. Verify all operation and action-specific permissions against the pinned source.
+Verify all operation and action-specific permissions against the pinned source.
 
 ## Planned contract checks
 

@@ -34,7 +34,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Refusal | Call a disabled tool directly. | Call is refused and audited; no Arcane request is sent. |
 | Environment | Use a single environment, an explicit or configured ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows [read-inputs.md](read-inputs.md); ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid path inputs are rejected before the target Arcane operation; valid path segments are encoded. Environment discovery requests are distinct. |
-| Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. Numeric bounds and response details remain open. |
+| Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, configured bounds and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. |
 | Output limits | Use default and non-default byte limits, upper bounds and truncation directions; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and first-line result, retains content from the selected direction and discloses truncation; invalid configurations fail startup. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | The failure is surfaced with status and available, secret-redacted details; no success is reported. |
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
@@ -129,13 +129,10 @@ is produced for the tool call; no credential value appears in the response or au
 
 ## Unresolved before executable conformance
 
-- Complete per-tool input names, schemas, defaults, bounds, filter support, response content,
-  failure formats and exact request/read-back sequences. The catalogue does not yet provide these.
+- Complete any remaining per-tool schema and response details, and verify request/read-back
+  sequences against the pinned source.
 - Verify every operation and action-specific permission, including secondary reads, against the
   pinned source and the permission command.
-- Complete list numeric bounds, query serialization and response details in addition to the
-  parameters and upstream defaults in [list-inputs.md](list-inputs.md).
-- Complete list-item truncation and continuation rules, log truncation edge cases and
-  configuration-error details.
+- Complete any remaining response details and configuration-error details.
 - Supply actual deterministic mock payloads and expected outputs and choose how the shared suite
   is distributed and invoked. Until then, these scenarios cannot establish parity.

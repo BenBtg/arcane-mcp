@@ -44,10 +44,11 @@ permission?: string, operationId: string }`. `permission` is parsed from
 | `activityId` | optional string (from first `{"type":"activity"}` line) |
 | `result` | `success` (saw `{"done":true}`) \| `failed` (saw `{"error":...}`) \| `unknown` (EOF/timeout without either) |
 | `error` | optional string |
-| `progress` | string[] (last 20 distinct progress messages) |
+| `progress` | string[] (most recent distinct progress messages, bounded by `ARCANE_DEPLOY_PROGRESS_LIMIT`) |
 | `durationMs` | number |
 
-State transitions: `started → (progress)* → success | failed`; any state → `unknown` on EOF/timeout.
+State transitions: `started → (progress)* → success | failed` on the first terminal event; before
+a terminal event, EOF/timeout → `unknown`.
 
 ## AuditRecord (one JSON line per tool call)
 

@@ -75,6 +75,7 @@ specs/001-arcane-mcp-v1/
 │   ├── write-outputs.md # Minimum write-result information (draft)
 │   ├── config.md        # Environment variables, presets, CLI
 │   ├── comparison.md    # Variant isolation, harness and optional benchmark plan
+│   ├── behavior.md      # Shared validation, retries, redaction and truncation
 │   └── acceptance.md    # Shared black-box acceptance scenarios (draft)
 └── tasks.md             # Phase 2 (/speckit-tasks)
 ```

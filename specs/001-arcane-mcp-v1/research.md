@@ -51,10 +51,9 @@ the operator's running build).
   - progress lines from the activity writer
   - `{"error":"<message>"}` on failure, then the stream ends
   - `{"done":true}` on success
-- **Decision**: read the stream to EOF with a timeout. Outcome = success only on `done`;
-  failure on `error`; "unknown" (with activity ID when available) if the stream ends or times out
-  without either.
-  Progress lines are summarised (last N, de-duplicated).
+- **Decision**: read the stream to the first terminal event or timeout. Outcome = success only on
+  `done`; failure on `error`; "unknown" (with activity ID when available) if the stream ends or
+  times out without either. Progress lines are summarised with a configurable bound.
 - `POST /agents/{id}/projects/{projectId}?action=down|restart|archive|unarchive|updateservices`
   (`project-action`), `services[]` query for restart/updateservices. Returns JSON (not a stream).
 - `DELETE /agents/{id}/projects/{projectId}` (`destroy-project`) body `ProjectDestroy`
