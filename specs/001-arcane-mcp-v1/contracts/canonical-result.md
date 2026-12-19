@@ -90,6 +90,14 @@ otherwise. Treat an absent or null optional upstream field as unavailable and om
 Nested data is restricted to the listed fields; it must not include arbitrary upstream object
 properties.
 
+For `container_processes`, `processCount` is the number of returned process rows, not an inferred
+system-wide total. Read PID and PPID only from columns whose title is exactly `PID` or `PPID`;
+if a title is absent or duplicated, omit that field for all rows. Parse a cell only when it is a
+nonempty ASCII decimal string representing a JSON safe integer, permitting leading zeros; otherwise
+omit that field for that row. Preserve row order, but omit a row from `processes` if neither
+numeric field is available. Never expose the cell text or other columns. For `activity_get`,
+`messageCount` is the number of messages in the returned response, not an inferred total.
+
 | Tool | Canonical `data` fields |
 |---|---|
 | `environment_list` | List items: `id`, `name`, `status`. |

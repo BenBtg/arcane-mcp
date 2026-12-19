@@ -13045,6 +13045,68 @@
       }
     },
     {
+      "id": "process-columns-ambiguous-and-unparseable",
+      "base": "container_processes-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/titles": [
+            "COMMAND",
+            "PPID",
+            "PID",
+            "PID"
+          ],
+          "/data/processes": [
+            [
+              "fixture-private-process",
+              "001",
+              "42",
+              "43"
+            ],
+            [
+              "fixture-private-process",
+              "-",
+              "12",
+              "13"
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "isError": false,
+        "mustNotContain": [
+          "fixture-private-process"
+        ],
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "processCount": 2,
+            "processes": [
+              {
+                "ppid": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "tool-prefix-contains-configured-secret",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_API_KEY": "abc",
+        "MCP_TOOL_PREFIX": "abc_"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "abc"
+        ]
+      }
+    },
+    {
       "id": "audit-startup-exception-secret-path",
       "base": "container_get-success",
       "action": "startup",
@@ -13083,18 +13145,13 @@
     {
       "id": "input-unpaired-surrogate",
       "base": "container_get-success",
-      "input": {
-        "containerId": "\ud800"
-      },
+      "rawToolArgumentsJson": "{\"containerId\":\"\\ud800\"}",
       "expected": {
-        "isError": true,
+        "inputUnicodeRejected": true,
         "targetRequests": 0,
-        "structuredSubset": {
-          "outcome": "error",
-          "data": {
-            "errorKind": "validation"
-          }
-        }
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
       }
     },
     {
@@ -14863,6 +14920,365 @@
       "expected": {
         "startup": "failed",
         "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-read-only",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_get",
+          "project_list",
+          "project_runtime",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-operator",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "operator"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_create",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "container_redeploy",
+          "container_restart",
+          "container_start",
+          "container_stop",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_create",
+          "project_deploy",
+          "project_down",
+          "project_get",
+          "project_list",
+          "project_pull",
+          "project_redeploy",
+          "project_restart",
+          "project_runtime",
+          "project_update",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-full",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "full"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_create",
+          "container_delete",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "container_redeploy",
+          "container_restart",
+          "container_start",
+          "container_stop",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_create",
+          "project_deploy",
+          "project_destroy",
+          "project_down",
+          "project_get",
+          "project_list",
+          "project_pull",
+          "project_redeploy",
+          "project_restart",
+          "project_runtime",
+          "project_update",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-enable-deny",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_ENABLE": "container_start",
+        "ARCANE_DISABLE": "container_get"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "container_start",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_get",
+          "project_list",
+          "project_runtime",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-deny-wins",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_ENABLE": "container_start",
+        "ARCANE_DISABLE": "container_start"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_get",
+          "project_list",
+          "project_runtime",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-enable-group",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_ENABLE": "containers-write"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_create",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "container_redeploy",
+          "container_restart",
+          "container_start",
+          "container_stop",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_get",
+          "project_list",
+          "project_runtime",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "discovery-prefixed",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "MCP_TOOL_PREFIX": "lab_"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "lab_activity_get",
+          "lab_activity_list",
+          "lab_container_counts",
+          "lab_container_get",
+          "lab_container_list",
+          "lab_container_logs",
+          "lab_container_processes",
+          "lab_environment_get",
+          "lab_environment_list",
+          "lab_event_list",
+          "lab_image_get",
+          "lab_image_list",
+          "lab_image_update_summary",
+          "lab_network_get",
+          "lab_network_list",
+          "lab_project_compose",
+          "lab_project_counts",
+          "lab_project_get",
+          "lab_project_list",
+          "lab_project_runtime",
+          "lab_project_updates",
+          "lab_system_disk_usage",
+          "lab_system_docker_info",
+          "lab_version_get",
+          "lab_volume_get",
+          "lab_volume_list",
+          "lab_volume_usage",
+          "lab_vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
         "mustNotContain": [
           "synthetic-api-key"
         ]

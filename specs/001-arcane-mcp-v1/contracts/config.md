@@ -57,6 +57,9 @@ Numeric configuration values are nonempty ASCII decimal digits only, with leadin
 reject signs, whitespace, fractions and exponent notation. Reject integers outside the interoperable
 JSON safe-integer range. `MCP_HTTP_PORT` must be between 1 and 65535 inclusive. All defaults and
 other upper bounds in this table are operator-configurable.
+Before publishing discovery metadata, reject a nonempty `MCP_TOOL_PREFIX` containing any nonempty
+configured Arcane API key or MCP bearer token as an exact substring. Emit only a fixed safe startup
+error, never the prefix or credential. This check does not scan fixed catalogue names.
 
 CLI:
 

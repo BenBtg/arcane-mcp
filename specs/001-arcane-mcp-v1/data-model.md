@@ -14,7 +14,7 @@ The server is stateless; these are the in-memory and on-disk shapes it works wit
 | `operations` | `{ operationId, fixedQuery? }[]` | each `operationId` exists in pinned spec; `fixedQuery` values (e.g. `action=up`) are in the param's enum |
 | `permissions` | string[] | each exists in `arcane-permissions` for those operations |
 | `input` | JSON Schema-compatible input contract | fields have descriptions; path IDs are validated and encoded |
-| `annotations` | derived | `readOnlyHint = class==read`, `destructiveHint = class==destructive`, `idempotentHint` set per tool, `openWorldHint = false` |
+| `annotations` | derived | `readOnlyHint = class==read`, `destructiveHint = class==destructive`, `idempotentHint = class==read` conservatively, `openWorldHint = false` |
 | `handler` | implementation-defined | returns a `ToolResult`; failures must not escape the tool boundary |
 
 Validation: each implementation checks its catalogue against the shared contracts and pinned API.

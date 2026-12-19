@@ -42,7 +42,9 @@ mutating-request expectations to every scenario; never include synthetic secrets
 and server. Merge `config` and `input` into the baseline settings and input respectively; values
 replace existing properties. A null configuration override unsets that key; a null input remains
 an explicit JSON null. `replaceInput`, when present instead of `input`, replaces the entire
-argument object. Unless explicitly replaced, the
+argument object. `rawToolArgumentsJson`, when present instead of either input override, is
+inserted verbatim as the JSON value of the MCP call's `arguments`, without decoding or
+reserializing it. Unless explicitly replaced, the
 baseline exchange's request and response apply. `replaceExchange` is the zero-based target
 exchange to modify; `responses` provides successive attempt responses for that request in order,
 with `fromBaselineExchange` referencing an original response by index.
@@ -100,8 +102,16 @@ For `discover-and-call`, first inspect tool
 discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured
 synthetic token, except `http-authentication`, which sends one request without a token and one
 with `synthetic-invalid-token`; both target the MCP endpoint without invoking a tool.
+For `action: discover`, initialize MCP and list tools without invoking any. Compare `listedTools`
+as an unordered exact set of published names. When `discoveryAnnotations` is true, compare all four
+explicit annotation booleans against the catalogue's class rules for every listed tool. When
+`inputSchemasMatch` is true, compare each input schema structurally with its materialized template,
+ignoring object-key and set-like `required` array order.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
+`inputUnicodeRejected` accepts either a canonical tool validation error or a JSON-RPC error code
+`-32700` or `-32602` before dispatch; in all cases no target request is allowed. A pre-dispatch
+protocol error is not an invoked tool call and does not require a tool-call audit record.
 
 The future shared harness must implement the result mapping and conformance report and extend
 this draft with all remaining required cases before T068 can be closed.

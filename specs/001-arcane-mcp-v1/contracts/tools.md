@@ -24,6 +24,11 @@ Names carry **no `arcane_` prefix**. Behind the Cloudflare portal (server ID `ar
 
 Classes: **R** read-only · **W** write (reversible) · **D** destructive (separate enable).
 Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
+For discovery, every R tool publishes `readOnlyHint: true`, `destructiveHint: false`,
+`idempotentHint: true` and `openWorldHint: false`. W tools publish all four as false. D tools
+publish `readOnlyHint: false`, `destructiveHint: true`, `idempotentHint: false` and
+`openWorldHint: false`. An idempotent hint of false is conservative; it does not assert that every
+repetition has a different effect.
 
 ## Read tools (28) — group in brackets
 
@@ -84,7 +89,8 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 
 ## Output contract (all tools)
 
-- Plain text, first line states the result (e.g. `Deployed project "demo": 2/2 services running`).
+- Plain text uses the deterministic first-line outcome and layout in
+  [human-rendering.md](human-rendering.md), alongside the canonical structured result.
 - Container logs and Compose content use best-effort redaction and warn that unknown secrets may
   remain; Arcane's own logs are not modified.
 - Lists report the number shown and the total when Arcane provides it; do not invent unavailable
