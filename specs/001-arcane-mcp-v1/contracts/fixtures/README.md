@@ -28,7 +28,8 @@ mutating-request expectations to every scenario; never include synthetic secrets
 
 `edges.json` identifies a baseline by `base`. Each scenario runs independently with a fresh mock
 and server. Merge `config` and `input` into the baseline settings and input respectively; values
-replace existing properties and explicit null is retained. Unless explicitly replaced, the
+replace existing properties. A null configuration override unsets that key; a null input remains
+an explicit JSON null. Unless explicitly replaced, the
 baseline exchange's request and response apply. `replaceExchange` is the zero-based target
 exchange to modify; `responses` provides successive attempt responses for that request in order,
 with `fromBaselineExchange` referencing an original response by index.
@@ -38,9 +39,11 @@ corresponding request expectation of `replaceExchange`, or exchange zero when it
 empty query means no query parameters. `responseFromBaseline` keeps the original response.
 `removeFromExchangeResponse` deletes the JSON Pointer from that exchange's mock JSON.
 `replaceResponseFields` overwrites the specified JSON Pointers in that exchange's mock JSON.
+`repeatResponseText` replaces one JSON Pointer with `text` repeated `count` times.
 `auxiliaryEnvironmentList` replaces the discovery response's data array and its pagination
-counts consistently. `text`, `textSegments`, and `streamLines` replace the selected response
-body; text segments are concatenated, and each stream line ends with a newline. A `repeatText`
+counts consistently. `text`, `textSegments`, `rawBytesHex`, and `streamLines` replace the selected response
+body; text segments are concatenated, hexadecimal represents raw bytes, and each stream line ends
+with a newline. A `repeatText`
 segment repeats its text exactly `count` times. `keepStreamOpen` withholds EOF until the
 configured stream timeout; a response with `timeout: true` sends no response until the configured
 request timeout. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
@@ -56,8 +59,10 @@ diagnostics and audit. `sanitizedText` is the expected returned content before n
 complete MCP text including notices, not on raw mock data. Retry-delay assertions use a
 controllable or measured clock and allow scheduling tolerance without changing the configured
 delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool
-discovery, then directly call the disabled name. `auditOutcome` denotes the semantic outcome,
-not a mandatory literal spelling.
+discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured
+synthetic token, except `http-authentication`, which sends one request without a token and one
+with `synthetic-invalid-token`; both target the MCP endpoint without invoking a tool.
+`auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 
 The future shared harness must define a machine-readable result mapping and conformance report,
 and must extend this draft with all remaining required cases before T068 can be closed.

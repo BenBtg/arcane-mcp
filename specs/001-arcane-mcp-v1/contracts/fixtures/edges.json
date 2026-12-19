@@ -16,6 +16,12 @@
       "expected": {"isError": true, "targetRequests": 0, "auditRecords": 1}
     },
     {
+      "id": "invalid-path-does-not-echo-credential",
+      "base": "container_get-success",
+      "input": {"containerId": "../synthetic-api-key"},
+      "expected": {"isError": true, "targetRequests": 0, "auditRecords": 1, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
       "id": "invalid-encoded-separator",
       "base": "container_get-success",
       "input": {"containerId": "one%2Ftwo"},
@@ -38,9 +44,8 @@
       "id": "list-default-clamped-to-configured-maximum",
       "base": "container_list-success",
       "config": {"ARCANE_LIST_MAX_LIMIT": "5"},
-      "replaceExchange": 0,
       "expectedRequestQuery": {"limit": 5},
-      "responseFromBaseline": true,
+      "replaceResponseFields": {"exchange": 0, "values": {"/pagination/itemsPerPage": 5}},
       "expected": {"isError": false}
     },
     {
@@ -60,7 +65,7 @@
     {
       "id": "environment-duplicate-name",
       "base": "container_get-success",
-      "config": {"ARCANE_DEFAULT_ENVIRONMENT": ""},
+      "config": {"ARCANE_DEFAULT_ENVIRONMENT": null},
       "input": {"environment": "duplicate", "containerId": "container-1"},
       "auxiliaryEnvironmentList": [
         {"apiUrl": "https://one.invalid/", "id": "env-1", "name": "duplicate", "status": "online"},
@@ -199,6 +204,27 @@
       "expected": {"isError": true, "mutatingRequests": 0}
     },
     {
+      "id": "update-conflict-is-not-retried",
+      "base": "project_update-success",
+      "replaceExchange": 1,
+      "responses": [{"status": 409, "json": {"status": 409, "detail": "fixture-private-conflict"}}],
+      "expected": {"isError": true, "status": 409, "mutatingRequests": 1, "readBackRequests": 0, "mustNotContain": ["fixture-private-conflict"]}
+    },
+    {
+      "id": "restart-selected-services",
+      "base": "project_restart-success",
+      "input": {"services": ["web", "worker"]},
+      "expectedRequestQuery": {"action": "restart", "services": ["web", "worker"]},
+      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "readBackRequests": 1}
+    },
+    {
+      "id": "restart-empty-services",
+      "base": "project_restart-success",
+      "input": {"services": []},
+      "expectedRequestQuery": {"action": "restart"},
+      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "readBackRequests": 1}
+    },
+    {
       "id": "create-project-env-secret-not-audited",
       "base": "project_create-success",
       "input": {"envContent": "SECRET=synthetic-fixture-secret\n"},
@@ -285,6 +311,37 @@
       }
     },
     {
+      "id": "logs-recent-line-selection",
+      "base": "container_logs-success",
+      "input": {"lines": 2},
+      "replaceExchange": 0,
+      "text": "first-line\nsecond-line\nthird-line\n",
+      "expected": {"isError": false, "containsText": ["second-line", "third-line"], "mustNotContain": ["first-line"], "requiresBestEffortWarning": true}
+    },
+    {
+      "id": "logs-invalid-utf8",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "rawBytesHex": "61ff620a",
+      "expected": {"isError": false, "containsText": ["a\ufffdb"], "validUtf8": true, "requiresBestEffortWarning": true}
+    },
+    {
+      "id": "logs-unknown-transformation-warning",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "c3ludGhldGljLWNvbmZpZGVudGlhbA==\n",
+      "expected": {"isError": false, "requiresBestEffortWarning": true}
+    },
+    {
+      "id": "logs-masking-before-truncation",
+      "base": "container_logs-success",
+      "config": {"MCP_LOG_OUTPUT_BYTES": "1024", "MCP_LOG_TRUNCATION": "newest"},
+      "replaceExchange": 0,
+      "textSegments": [{"repeatText": "old-", "count": 400}, {"text": "token=synthetic-fixture-secret\n"}],
+      "splitAtEveryByteBoundary": true,
+      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "containsText": ["[REDACTED]"], "mustNotContain": ["synthetic-fixture-secret"], "validUtf8": true, "requiresBestEffortWarning": true}
+    },
+    {
       "id": "returned-env-secret-repeated-in-compose",
       "base": "project_compose-success",
       "replaceResponseFields": {
@@ -295,6 +352,18 @@
         }
       },
       "expected": {"isError": false, "requiresBestEffortWarning": true, "mustNotContain": ["synthetic-fixture-secret"]}
+    },
+    {
+      "id": "quoted-env-secret-repeated-in-compose",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/composeContent": "services:\n  web:\n    image: example/fixture-quoted-value\n",
+          "/data/envContent": "SECRET='fixture-quoted-value'\n"
+        }
+      },
+      "expected": {"isError": false, "requiresBestEffortWarning": true, "mustNotContain": ["fixture-quoted-value"]}
     },
     {
       "id": "logs-newest-byte-truncation",
@@ -320,10 +389,24 @@
       "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
     },
     {
+      "id": "tool-output-limit-long-first-line",
+      "base": "container_get-success",
+      "config": {"MCP_TOOL_OUTPUT_BYTES": "1024"},
+      "repeatResponseText": {"exchange": 0, "pointer": "/data/name", "text": "long-name-", "count": 200},
+      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "validUtf8": true, "nonemptyFirstLine": true}
+    },
+    {
       "id": "http-audit-token-not-exposed",
       "base": "container_get-success",
       "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": "synthetic-http-bearer"},
       "expected": {"isError": false, "targetRequests": 1, "auditRecords": 1, "auditChannel": "stdout", "mustNotContain": ["synthetic-http-bearer"]}
+    },
+    {
+      "id": "http-unauthorized-requests",
+      "base": "container_get-success",
+      "action": "http-authentication",
+      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": "synthetic-http-bearer"},
+      "expected": {"unauthenticatedRejected": true, "invalidTokenRejected": true, "targetRequests": 0, "mustNotContain": ["synthetic-http-bearer", "synthetic-invalid-token"]}
     }
   ]
 }
