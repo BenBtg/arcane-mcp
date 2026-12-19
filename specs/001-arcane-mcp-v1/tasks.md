@@ -50,7 +50,8 @@ resolved.
   (TypeScript variant on `main`: `package.json`, `tsconfig*.json`, `src/` layout; license and notice already present.)
 - [x] T002 [P] Configure the variant's static checks, formatting and test runner.
   (ESLint, Prettier and Vitest; `npm run lint`, `format`, `test`.)
-- [ ] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.0.json` and `spec/PIN` (`version=v3.4.0`, `commit=576a007`).
+- [x] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.0.json` and `spec/PIN` (`version=v3.4.0`, `commit=576a007`).
+  (`src/spec/pin.ts` loads and validates the pin and all vendored artefacts; `check-spec` covers CI.)
 - [x] T004 [P] Configure CI for static checks, tests, production dependency and secret scans, and timeouts.
   (`.github/workflows/ci.yml`: typecheck, lint, format, tests, spec check, `npm audit`, gitleaks, job timeout.)
 
@@ -58,12 +59,15 @@ resolved.
 
 ## Phase 2: Foundational (per variant; blocks all stories)
 
-- [ ] T005 Test the pin and vendored specification agree.
+- [x] T005 Test the pin and vendored specification agree. (`tests/spec/pin.test.ts`.)
 - [ ] T006 Check requests and responses against the pinned API; generated bindings are optional.
 - [ ] T007 [P] Verify the shared operation and action-specific permission maps against pinned Arcane source, with extraction fixtures.
-- [ ] T008 [P] Test and implement validation and encoding of path segments, including traversal and malformed inputs.
-- [ ] T009 [P] Test and implement RFC 9457 and non-JSON error handling with fixed safe summaries and allowlisted permissions; suppress freeform upstream text.
-- [ ] T010 Test and implement the Arcane client: authentication, envelope and pagination, GET-only retry, timeout and TLS-insecure warning.
+- [x] T008 [P] Test and implement validation and encoding of path segments, including traversal and malformed inputs.
+  (`src/arcane/paths.ts` + `tests/arcane/paths.test.ts`.)
+- [x] T009 [P] Test and implement RFC 9457 and non-JSON error handling with fixed safe summaries and allowlisted permissions; suppress freeform upstream text.
+  (`src/arcane/errors.ts` + `tests/arcane/errors.test.ts`.)
+- [x] T010 Test and implement the Arcane client: authentication, envelope and pagination, GET-only retry, timeout and TLS-insecure warning.
+  (`src/arcane/client.ts` + `tests/arcane/client.test.ts`.)
 - [ ] T011 [P] Test and implement structured secret redaction, including nested fields and `.env` values.
 - [ ] T012 Define the variant's catalogue using the shared tool contracts.
 - [ ] T013 Check operation IDs, parameters, enum values, permissions, names and uniqueness against the pinned spec.
