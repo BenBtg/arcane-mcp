@@ -1,0 +1,7 @@
+# Vendored and generated specification artifacts are not formatted by this repo.
+spec/
+specs/
+dist/
+coverage/
+node_modules/
+package-lock.json

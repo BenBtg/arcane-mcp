@@ -43,22 +43,27 @@ async function* walkJson(dir) {
 // 1. Pin.
 const pinText = await readFile(path.join(root, 'spec/PIN'), 'utf8');
 const pin = Object.fromEntries(
-    pinText.split('\n').filter(Boolean).map((line) => {
-        const index = line.indexOf('=');
-        return [line.slice(0, index), line.slice(index + 1)];
-    }),
+    pinText
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => {
+            const index = line.indexOf('=');
+            return [line.slice(0, index), line.slice(index + 1)];
+        }),
 );
 check(/^v\d+\.\d+\.\d+$/.test(pin.version ?? ''), `spec/PIN: malformed version "${pin.version}"`);
 check(/^[0-9a-f]{7,40}$/.test(pin.commit ?? ''), `spec/PIN: malformed commit "${pin.commit}"`);
-check(/^\d{4}-\d{2}-\d{2}$/.test(pin.generated ?? ''), `spec/PIN: malformed generated date "${pin.generated}"`);
+check(
+    /^\d{4}-\d{2}-\d{2}$/.test(pin.generated ?? ''),
+    `spec/PIN: malformed generated date "${pin.generated}"`,
+);
 
 // 2. All JSON artifacts parse.
 for await (const relative of walkJson('spec')) {
     try {
         await readJson(relative);
         checks++;
-    }
-    catch (error) {
+    } catch (error) {
         check(false, `${relative}: invalid JSON (${error.message})`);
     }
 }
@@ -66,8 +71,7 @@ for await (const relative of walkJson('specs')) {
     try {
         await readJson(relative);
         checks++;
-    }
-    catch (error) {
+    } catch (error) {
         check(false, `${relative}: invalid JSON (${error.message})`);
     }
 }
@@ -109,50 +113,82 @@ for (const relative of required) {
 
 // 4. Vendored OpenAPI document agrees with the pin.
 const openapi = await readJson(`spec/arcane-openapi.${pin.version}.json`);
-check(openapi.info?.version === pin.version.replace(/^v/, ''),
-    `OpenAPI info.version "${openapi.info?.version}" does not match PIN version "${pin.version}"`);
+check(
+    openapi.info?.version === pin.version.replace(/^v/, ''),
+    `OpenAPI info.version "${openapi.info?.version}" does not match PIN version "${pin.version}"`,
+);
 check(Object.keys(openapi.paths ?? {}).length > 0, 'OpenAPI document declares no paths');
 
 // 5. Permissions documents have the expected shapes.
 const permissions = await readJson(`spec/arcane-permissions.${pin.version}.json`);
-check(permissions !== null && typeof permissions === 'object' && !Array.isArray(permissions),
-    'permissions document must be a JSON object');
+check(
+    permissions !== null && typeof permissions === 'object' && !Array.isArray(permissions),
+    'permissions document must be a JSON object',
+);
 for (const [operationId, value] of Object.entries(permissions)) {
-    check(Array.isArray(value) && value.every((item) => typeof item === 'string'),
-        `permissions: "${operationId}" must map to an array of strings`);
+    check(
+        Array.isArray(value) && value.every((item) => typeof item === 'string'),
+        `permissions: "${operationId}" must map to an array of strings`,
+    );
 }
 const actions = await readJson(`spec/arcane-action-permissions.${pin.version}.json`);
 for (const [operationId, value] of Object.entries(actions)) {
-    check(typeof value?.parameter === 'string'
-        && value.actions !== null && typeof value.actions === 'object' && !Array.isArray(value.actions),
-        `action-permissions: "${operationId}" must declare a parameter and an actions map`);
+    check(
+        typeof value?.parameter === 'string' &&
+            value.actions !== null &&
+            typeof value.actions === 'object' &&
+            !Array.isArray(value.actions),
+        `action-permissions: "${operationId}" must declare a parameter and an actions map`,
+    );
     for (const [action, permission] of Object.entries(value.actions ?? {})) {
-        check(typeof permission === 'string',
-            `action-permissions: "${operationId}" action "${action}" must map to a permission string`);
+        check(
+            typeof permission === 'string',
+            `action-permissions: "${operationId}" action "${action}" must map to a permission string`,
+        );
     }
 }
 
 // 6. Conformance fixtures are internally consistent.
 const baseline = await readJson('specs/001-arcane-mcp-v1/contracts/fixtures/baseline.json');
-check(baseline.format === 'arcane-mcp-spec-fixtures-v1',
-    `baseline fixtures: unexpected format "${baseline.format}"`);
-check(baseline.pinnedArcane === pin.version,
-    `baseline fixtures: pinnedArcane "${baseline.pinnedArcane}" does not match PIN "${pin.version}"`);
-check(Array.isArray(baseline.scenarios) && baseline.scenarios.length > 0,
-    'baseline fixtures: no scenarios');
+check(
+    baseline.format === 'arcane-mcp-spec-fixtures-v1',
+    `baseline fixtures: unexpected format "${baseline.format}"`,
+);
+check(
+    baseline.pinnedArcane === pin.version,
+    `baseline fixtures: pinnedArcane "${baseline.pinnedArcane}" does not match PIN "${pin.version}"`,
+);
+check(
+    Array.isArray(baseline.scenarios) && baseline.scenarios.length > 0,
+    'baseline fixtures: no scenarios',
+);
 const baselineIds = new Set();
 const baselineTools = new Set();
 for (const scenario of baseline.scenarios ?? []) {
-    check(!baselineIds.has(scenario.id), `baseline fixtures: duplicate scenario id "${scenario.id}"`);
+    check(
+        !baselineIds.has(scenario.id),
+        `baseline fixtures: duplicate scenario id "${scenario.id}"`,
+    );
     baselineIds.add(scenario.id);
-    check(!baselineTools.has(scenario.tool), `baseline fixtures: multiple scenarios for tool "${scenario.tool}"`);
+    check(
+        !baselineTools.has(scenario.tool),
+        `baseline fixtures: multiple scenarios for tool "${scenario.tool}"`,
+    );
     baselineTools.add(scenario.tool);
-    check(typeof scenario.tool === 'string' && scenario.tool.length > 0,
-        `baseline fixtures: scenario "${scenario.id}" has no tool name`);
+    check(
+        typeof scenario.tool === 'string' && scenario.tool.length > 0,
+        `baseline fixtures: scenario "${scenario.id}" has no tool name`,
+    );
 }
 const edges = await readJson('specs/001-arcane-mcp-v1/contracts/fixtures/edges.json');
-check(edges.format === 'arcane-mcp-spec-edges-v1', `edges fixtures: unexpected format "${edges.format}"`);
-check(edges.baseline === 'baseline.json', `edges fixtures: baseline reference "${edges.baseline}" should be "baseline.json"`);
+check(
+    edges.format === 'arcane-mcp-spec-edges-v1',
+    `edges fixtures: unexpected format "${edges.format}"`,
+);
+check(
+    edges.baseline === 'baseline.json',
+    `edges fixtures: baseline reference "${edges.baseline}" should be "baseline.json"`,
+);
 check(Array.isArray(edges.scenarios) && edges.scenarios.length > 0, 'edges fixtures: no scenarios');
 const edgeIds = new Set();
 for (const scenario of edges.scenarios ?? []) {
@@ -168,10 +204,14 @@ for (const relative of [
     'specs/001-arcane-mcp-v1/contracts/fixtures/conformance-report.schema.json',
 ]) {
     const schema = await readJson(relative);
-    check(typeof schema.$schema === 'string' && schema.$schema.includes('2020-12'),
-        `${relative}: expected a draft 2020-12 $schema`);
-    check(schema.type === 'object' || schema.oneOf !== undefined || schema.$defs !== undefined,
-        `${relative}: schema has neither type/oneOf nor $defs`);
+    check(
+        typeof schema.$schema === 'string' && schema.$schema.includes('2020-12'),
+        `${relative}: expected a draft 2020-12 $schema`,
+    );
+    check(
+        schema.type === 'object' || schema.oneOf !== undefined || schema.$defs !== undefined,
+        `${relative}: schema has neither type/oneOf nor $defs`,
+    );
 }
 
 // Report.

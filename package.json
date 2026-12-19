@@ -1,0 +1,35 @@
+{
+    "name": "arcane-mcp",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Independent MCP server for the Arcane Docker management platform (specification-first; see specs/001-arcane-mcp-v1)",
+    "license": "MIT",
+    "engines": {
+        "node": ">=22.18"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "test": "vitest run",
+        "check-spec": "node scripts/check-spec.mjs",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^22.20.8",
+        "ajv": "^8.20.0",
+        "eslint": "^10.17.0",
+        "prettier": "^3.10.3",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.76.0",
+        "vitest": "^4.1.12"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.32.3",
+        "undici": "^7.30.5",
+        "zod": "^4.6.7"
+    }
+}
