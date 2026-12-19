@@ -26,6 +26,27 @@ and schema keys, fixed allowlisted codes and numeric or boolean values are not s
 a credential can coincidentally equal a required constant or a public count, and changing those
 constants would make the protocol unparsable. Never insert an actual credential into a fixed label.
 
+## Conservative `.env` parsing
+
+The shared parser recognizes blank lines and lines whose first non-whitespace character is `#`.
+An assignment starts with optional horizontal whitespace, optional `export` followed by horizontal
+whitespace, an ASCII name matching `[A-Za-z_][A-Za-z0-9_]*`, optional horizontal whitespace, `=`,
+and optional horizontal whitespace. Preserve the names in source order, including duplicates.
+Do not interpolate variables or execute shell syntax.
+
+An unquoted value ends at the line ending or at a `#` preceded by horizontal whitespace; strip
+trailing horizontal whitespace. A single- or double-quoted value ends at the matching unescaped
+quote and may span lines. In single quotes, only `\\` and `\'` are supported escapes. In double
+quotes, only `\\`, `\"`, `\n`, `\r` and `\t` are supported escapes. After a closing quote,
+only horizontal whitespace and an optional `#` comment are allowed before the line ending.
+Treat CRLF as a line ending and normalize it to LF within a multiline parsed value.
+
+Recognize both the decoded nonempty value and its nonempty lexical content between quotes, when
+different, as known secrets for the call. If any nonblank line, escape or quoted value is not
+recognized, fail the entire parse, suppress the entire `.env` field, omit `envKeys`, and emit
+`env-unparsed`. This conservative subset may reject otherwise valid dotenv dialects. It must not
+guess at unknown syntax or claim to detect the rejected values elsewhere.
+
 ## Minimum best-effort recognition
 
 Before truncating allowed unstructured text, replace every recognized sensitive value with
@@ -44,7 +65,10 @@ Before truncating allowed unstructured text, replace every recognized sensitive 
    that line.
 
 Recognizers apply to text across input chunk boundaries before line selection and byte truncation.
-Do not emit a partial recognized value merely because the stream was chunked or truncated.
+Find all recognized value spans in the original decoded input, merge overlapping spans, and replace
+each merged span once. Do not first mutate the text and then search it, since one replacement
+could conceal an overlapping known secret. Adjacent spans that do not overlap are replaced
+separately. Do not emit a partial recognized value merely because the stream was chunked or truncated.
 Exact known-secret matching also applies across line boundaries. Unsupported transformations,
 including base64, URL encoding, arbitrary partial values, multiline YAML blocks that do not match a
 known value, and control-sequence obfuscation, may remain visible; warnings and documentation must

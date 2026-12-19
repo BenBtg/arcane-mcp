@@ -59,6 +59,14 @@ configured stream timeout; a response with `timeout: true` sends no response unt
 request timeout. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
 encoded body into two chunks, including inside UTF-8 characters.
 
+The harness maps `@fixture/audit.jsonl` to a new writable file path in a private temporary
+directory, and `@fixture/existing-directory` to an existing directory path, not a file.
+`faults.auditFile: fail-before-mutation` causes the post-startup preflight to fail before the
+target mutation. `fail-record-append` allows startup, preflight and target exchanges, then fails the
+single audit-file append. The harness must use deterministic platform or test-runtime fault
+injection and record the technique; it must not inject a failure into the primary sink for these
+cases.
+
 Each edge `expected` replaces the baseline `expected` object; global expectations still apply.
 When an error, refusal or
 unknown stream prevents later target exchanges, do not serve those exchanges. Counts distinguish
@@ -69,14 +77,16 @@ diagnostics and audit. `sanitizedText` is the expected returned content before n
 complete MCP text including notices and the canonical structured representation separately, not
 on raw mock data. `structuredSubset` recursively compares the specified object properties and
 array values against canonical `structuredContent`; unspecified properties are checked against the
-canonical contract, not ignored as permitted extensions. The other expectation fields remain
-mandatory. Retry-delay assertions use a
+canonical contract, not ignored as permitted extensions. `structuredAbsentPaths` contains JSON
+Pointers that must not exist in `structuredContent`. The other expectation fields remain mandatory.
+Retry-delay assertions use a
 controllable or measured clock and allow scheduling tolerance without changing the configured
 delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool
 discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured
 synthetic token, except `http-authentication`, which sends one request without a token and one
 with `synthetic-invalid-token`; both target the MCP endpoint without invoking a tool.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
+`auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 
 The future shared harness must define a machine-readable result mapping and conformance report,
 and must extend this draft with all remaining required cases before T068 can be closed.

@@ -1288,6 +1288,671 @@
           "synthetic-invalid-token"
         ]
       }
+    },
+    {
+      "id": "logs-mask-password",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "password=fixture-password-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "password=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-password-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "password=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-passwd",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "passwd=fixture-passwd-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "passwd=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-passwd-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "passwd=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-secret",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "secret=fixture-secret-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "secret=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-secret-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "secret=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-token",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "token=fixture-token-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "token=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-token-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "token=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-api_key",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "api_key=fixture-api_key-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "api_key=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-api_key-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "api_key=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-api-key",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "api-key=fixture-api-key-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "api-key=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-api-key-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "api-key=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-apikey",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "apikey=fixture-apikey-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "apikey=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-apikey-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "apikey=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-basic-header",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "aUtHoRiZaTiOn:\tBaSiC c3ludGhldGlj\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "aUtHoRiZaTiOn:\tBaSiC [REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "c3ludGhldGlj"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "aUtHoRiZaTiOn:\tBaSiC [REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-json-assignment",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "{\"ToKeN\": \"fixture-json-value\", \"ok\": true}\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "{\"ToKeN\": \"[REDACTED]\", \"ok\": true}\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-json-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "{\"ToKeN\": \"[REDACTED]\", \"ok\": true}\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-escaped-quoted",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "password=\"fixture-escaped-\\\"-value\"\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "password=\"[REDACTED]\"\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-escaped-\\\"-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "password=\"[REDACTED]\"\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-missing-quote",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "secret=\"fixture-unclosed-value\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "secret=\"[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-unclosed-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "secret=\"[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-userinfo",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "pull https://alice:fixture-registry-password@registry.invalid/repo\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "pull https://[REDACTED]@registry.invalid/repo\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "alice:fixture-registry-password"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "pull https://[REDACTED]@registry.invalid/repo\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-known-secret-repeat",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "synthetic-api-key|synthetic-api-key\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "[REDACTED]|[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "[REDACTED]|[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "logs-mask-utf8-boundaries",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "début token=fixture-unicode-secret\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "début token=[REDACTED]\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-unicode-secret"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "début token=[REDACTED]\n"
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "env-values-suppressed-show-false",
+      "base": "project_compose-success",
+      "config": {
+        "ARCANE_SHOW_ENV_VALUES": "false"
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/envContent": "FIRST=fixture-first-value\nSECOND='fixture-quoted-value'\nEMPTY=\n",
+          "/data/composeContent": "services:\n  web:\n    image: example/fixture-first-value\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-first-value",
+          "fixture-quoted-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {
+            "composeContent": "services:\n  web:\n    image: example/[REDACTED]\n",
+            "envKeys": [
+              "FIRST",
+              "SECOND",
+              "EMPTY"
+            ]
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "env-values-suppressed-show-true",
+      "base": "project_compose-success",
+      "config": {
+        "ARCANE_SHOW_ENV_VALUES": "true"
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/envContent": "FIRST=fixture-first-value\nSECOND='fixture-quoted-value'\nEMPTY=\n",
+          "/data/composeContent": "services:\n  web:\n    image: example/fixture-first-value\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-first-value",
+          "fixture-quoted-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {
+            "composeContent": "services:\n  web:\n    image: example/[REDACTED]\n",
+            "envKeys": [
+              "FIRST",
+              "SECOND",
+              "EMPTY"
+            ]
+          },
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "env-malformed-suppressed",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/envContent": "SECRET='fixture-malformed-value\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-malformed-value"
+        ],
+        "structuredAbsentPaths": ["/data/envKeys"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "warnings": [
+            "best-effort",
+            "env-unparsed"
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "multiline-env-secret-masked-in-compose",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/composeContent": "label: 'fixture-first\nfixture-second'\n",
+          "/data/envContent": "PRIVATE='fixture-first\nfixture-second'\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": ["fixture-first\nfixture-second"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {"composeContent": "label: '[REDACTED]'\n", "envKeys": ["PRIVATE"]},
+          "warnings": ["best-effort"],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "overlapping-env-secrets",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/composeContent": "image: fixture-abcdef\n",
+          "/data/envContent": "FIRST=fixture-abcdef\nSECOND=abcdef\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": ["fixture-abcdef", "abcdef"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {"composeContent": "image: [REDACTED]\n", "envKeys": ["FIRST", "SECOND"]},
+          "warnings": ["best-effort"],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "returned-env-array-is-invalid",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {"/data/envContent": ["synthetic-fixture-secret"]}
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "mustNotContain": ["synthetic-fixture-secret"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "error",
+          "data": {"errorKind": "invalid-response"}
+        }
+      }
+    },
+    {
+      "id": "returned-env-object-is-invalid",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {"/data/envContent": {"nested": "synthetic-fixture-secret"}}
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "mustNotContain": ["synthetic-fixture-secret"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "error",
+          "data": {"errorKind": "invalid-response"}
+        }
+      }
+    },
+    {
+      "id": "input-env-array-is-invalid",
+      "base": "project_update-success",
+      "input": {"envContent": ["synthetic-fixture-secret"]},
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-fixture-secret"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {"errorKind": "validation"}
+        }
+      }
+    },
+    {
+      "id": "input-env-object-is-invalid",
+      "base": "project_update-success",
+      "input": {"envContent": {"nested": "synthetic-fixture-secret"}},
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "mustNotContain": ["synthetic-fixture-secret"],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {"errorKind": "validation"}
+        }
+      }
+    },
+    {
+      "id": "update-env-value-not-audited",
+      "base": "project_update-success",
+      "input": {
+        "envContent": "SECRET=synthetic-fixture-secret\n"
+      },
+      "replaceExchange": 1,
+      "expectedRequestBody": {
+        "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+        "envContent": "SECRET=synthetic-fixture-secret\n",
+        "expectedComposeHash": "fixture-compose-hash"
+      },
+      "responseFromBaseline": true,
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "success"
+        }
+      }
+    },
+    {
+      "id": "audit-file-unopenable-at-startup",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"AUDIT_LOG_FILE": "@fixture/existing-directory"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "audit-file-success",
+      "base": "container_get-success",
+      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "auditFileRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "audit-file-preflight-prevents-write",
+      "base": "container_start-success",
+      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
+      "faults": {"auditFile": "fail-before-mutation"},
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 0,
+        "auditRecords": 1,
+        "auditFailureFlag": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {"errorKind": "audit"},
+          "warnings": ["audit-failure"]
+        }
+      }
+    },
+    {
+      "id": "audit-file-failure-after-confirmed-write",
+      "base": "container_start-success",
+      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
+      "faults": {"auditFile": "fail-record-append"},
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 1,
+        "auditRecords": 1,
+        "auditFailureFlag": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "success",
+          "data": {"resourceId": "container-1", "action": "container_start", "confirmed": true},
+          "warnings": ["audit-failure"]
+        }
+      }
+    },
+    {
+      "id": "audit-file-failure-after-read",
+      "base": "container_get-success",
+      "config": {"AUDIT_LOG_FILE": "@fixture/audit.jsonl"},
+      "faults": {"auditFile": "fail-record-append"},
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "auditFailureFlag": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {"errorKind": "audit"},
+          "warnings": ["audit-failure"]
+        }
+      }
     }
   ]
 }

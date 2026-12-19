@@ -4,8 +4,9 @@ The following is the minimum useful information for each read-tool response. Fie
 to Arcane v3.4.0 response models, not to an internal data structure. Text wording and layout may
 differ between variants; the information must agree. Common formatting, secret redaction, warnings
 and configurable output limits are specified in [tools.md](tools.md) and [config.md](config.md).
-An absent optional field is omitted or shown as `unknown`; an available field may be omitted only
-when the result discloses truncation. Never invent absent counts or state.
+An absent optional field is omitted or shown as `unknown` in human text; the canonical structured
+result omits it as specified in [canonical-result.md](canonical-result.md). An available field may
+be omitted only when the result discloses truncation. Never invent absent counts or state.
 
 Lists report the number of items shown and the total when available, subject to the same
 truncation disclosure. For each item actually shown, report the fields below when available.

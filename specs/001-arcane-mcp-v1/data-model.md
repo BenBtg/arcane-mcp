@@ -59,9 +59,11 @@ a terminal event, EOF/timeout → `unknown`.
  "status":200,"activityId":"...","durationMs":8123}
 ```
 
-Rules: arguments pass through `redact()` (keys matching secret patterns, all `envContent` values,
-`Authorization`, `X-API-Key`); `composeContent` is replaced by its length and hash; refused calls
-(disabled tool, auth failure) are recorded with `outcome:"refused"`.
+Rules: arguments are redacted; `envContent`, container environment entries, credentials and
+authorization headers are never copied. `composeContent` is replaced by its length and hash;
+refused calls (disabled tool, auth failure) are recorded with `outcome:"refused"`. Audit sink
+failure behavior is specified in [audit.md](contracts/audit.md); the primary record includes
+`auditFailure: true` when a configured audit-file check or append failed.
 
 ## Pinned spec artefacts
 

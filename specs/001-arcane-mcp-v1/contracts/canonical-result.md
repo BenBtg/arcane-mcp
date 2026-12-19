@@ -41,11 +41,13 @@ same outcome, available data and warnings as the structured result.
 | `state-unknown` | A confirmed write's read-back failed. |
 | `still-visible` | A confirmed delete's verification still found the resource. |
 | `write-outcome-unknown` | A deploy stream ended, timed out or exceeded the line cap before a terminal result. |
+| `audit-failure` | An audit sink could not be written; any confirmed write remains confirmed. |
 | `truncated` | Data was shortened or omitted to fit the configured limit. |
 
-`warnings` contains `truncated` exactly when `truncated` is true. Unstructured logs and Compose
-always include `best-effort`, even if empty or truncated. No untrusted error, progress, process
-command, activity message, event title or update error text becomes a warning or other field.
+`warnings` contains `truncated` exactly when `truncated` is true. A successful result containing
+log or Compose data always includes `best-effort`, even if that content is empty or truncated.
+No untrusted error, progress, process command, activity message, event title or update error text
+becomes a warning or other field.
 
 ## Shared shape and bounds
 
@@ -76,8 +78,10 @@ warnings instead of returning an invalid or success-shaped fallback.
 ## Read data
 
 Fields have the same JSON types and spellings as the pinned API unless this table specifies
-otherwise. For a list, the listed fields are per item. Nested data is restricted to the listed
-fields; it must not include arbitrary upstream object properties.
+otherwise. Treat an absent or null optional upstream field as unavailable and omit it; only list
+`total` explicitly uses null for an unavailable value. For a list, the listed fields are per item.
+Nested data is restricted to the listed fields; it must not include arbitrary upstream object
+properties.
 
 | Tool | Canonical `data` fields |
 |---|---|
@@ -112,8 +116,8 @@ fields; it must not include arbitrary upstream object properties.
 
 ## Write and error data
 
-For each confirmed write, `data` contains `resourceId`, `action` (the unprefixed tool name), and
-`confirmed: true`. Creation also contains `name`; deletion contains `effectiveFlags` with both
+For each confirmed write, `data` contains `resourceId`, `action` (the unprefixed tool name),
+`confirmed: true`, and `activityId` when supplied. Creation also contains `name`; deletion contains `effectiveFlags` with both
 documented booleans and `deletionReadBack` (`not-found`, `still-visible` or `unknown`). Available
 post-write state is `observedState`: container state contains `status` and `running`; project
 state contains `status`, `runningCount`, and `serviceCount` when available. A confirmed write with
@@ -129,7 +133,7 @@ error strings are included.
 
 For validation, refusal, transport, invalid-response and HTTP errors, use outcome `error` and
 `isError: true`. `data` contains `errorKind`, one of `validation`, `disabled`, `transport`,
-`invalid-response`, `http`, or `stream`. Add integer `status` only when an HTTP status was
+`invalid-response`, `http`, `stream`, or `audit`. Add integer `status` only when an HTTP status was
 received, and add `permission` only when the pinned allowlist identifies it. Do not copy upstream
 text, input values or exceptions into error data. The human text uses a fixed safe summary.
 

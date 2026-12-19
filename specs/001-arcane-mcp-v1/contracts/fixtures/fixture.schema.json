@@ -113,8 +113,11 @@
         "auditChannel": {"enum": ["stdout", "stderr"]},
         "unauthenticatedRejected": {"type": "boolean"},
         "invalidTokenRejected": {"type": "boolean"},
+        "auditFileRecords": {"$ref": "#/$defs/count"},
+        "auditFailureFlag": {"type": "boolean"},
         "structuredContent": {"type": "object"},
-        "structuredSubset": {"type": "object"}
+        "structuredSubset": {"type": "object"},
+        "structuredAbsentPaths": {"$ref": "#/$defs/stringArray"}
       },
       "additionalProperties": false
     },
@@ -251,6 +254,14 @@
         "streamLines": {"type": "array", "items": {"$ref": "#/$defs/streamLine"}},
         "keepStreamOpen": {"type": "boolean"},
         "splitAtEveryByteBoundary": {"type": "boolean"},
+        "faults": {
+          "type": "object",
+          "required": ["auditFile"],
+          "properties": {
+            "auditFile": {"enum": ["fail-before-mutation", "fail-record-append"]}
+          },
+          "additionalProperties": false
+        },
         "expected": {"$ref": "#/$defs/expectation"}
       },
       "additionalProperties": false

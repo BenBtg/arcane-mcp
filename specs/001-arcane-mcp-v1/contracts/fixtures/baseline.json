@@ -2771,6 +2771,7 @@
             "resourceId": "project-1",
             "action": "project_create",
             "confirmed": true,
+            "activityId": "activity-1",
             "name": "fixture-name",
             "observedState": {
               "status": "fixture",
@@ -2981,6 +2982,7 @@
             "resourceId": "project-1",
             "action": "project_update",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "fixture",
               "runningCount": 1,
@@ -3484,6 +3486,7 @@
             "resourceId": "project-1",
             "action": "project_down",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "stopped",
               "runningCount": 0,
@@ -3600,6 +3603,7 @@
             "resourceId": "project-1",
             "action": "project_restart",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "running",
               "runningCount": 1,
@@ -3675,6 +3679,7 @@
             "resourceId": "project-1",
             "action": "project_destroy",
             "confirmed": true,
+            "activityId": "activity-1",
             "effectiveFlags": {
               "removeFiles": false,
               "removeVolumes": false
@@ -3793,6 +3798,7 @@
             "resourceId": "container-1",
             "action": "container_start",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "running",
               "running": true
@@ -3910,6 +3916,7 @@
             "resourceId": "container-1",
             "action": "container_stop",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "exited",
               "running": false
@@ -4027,6 +4034,7 @@
             "resourceId": "container-1",
             "action": "container_restart",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "running",
               "running": true
@@ -4184,6 +4192,7 @@
             "resourceId": "container-1",
             "action": "container_redeploy",
             "confirmed": true,
+            "activityId": "activity-1",
             "observedState": {
               "status": "running",
               "running": true
@@ -4446,6 +4455,7 @@
             "resourceId": "container-1",
             "action": "container_delete",
             "confirmed": true,
+            "activityId": "activity-1",
             "effectiveFlags": {
               "force": false,
               "volumes": false

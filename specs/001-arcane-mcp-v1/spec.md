@@ -303,9 +303,11 @@ health check passes; the portal lists the tools.
 - **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
 - **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
   explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.
-- **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
-  redacted arguments, outcome, duration, Arcane activity ID when present) written to stderr in
-  stdio mode or stdout in HTTP mode and, optionally, a file. Stdio stdout is reserved for MCP.
+- **FR-053**: Every tool call MUST attempt one structured audit record (time, client, tool,
+  redacted arguments, outcome, duration, Arcane activity ID when present) on the primary sink:
+  stderr in stdio mode or stdout in HTTP mode, and optionally a file. Sink failures MUST be
+  surfaced and MUST NOT misreport an already-confirmed write, as specified in
+  [audit.md](contracts/audit.md). Stdio stdout is reserved for MCP.
 - **FR-054**: Every tool result MUST respect its configured finite limit separately for UTF-8 MCP
   text and the canonical UTF-8 JSON representation of `structuredContent`, including mandatory
   warnings and truncation notices, after redaction. Both representations reflect the same bounded
@@ -373,8 +375,8 @@ health check passes; the portal lists the tools.
   configuration change.
 - **SC-005**: An operator can create a correctly scoped Arcane API key from the generated permission
   list in under 5 minutes, and with it no enabled tool fails for lack of permission.
-- **SC-006**: 100% of tool calls appear in the audit log; 0 secret values appear in it in tests that
-  seed secrets.
+- **SC-006**: With a functioning primary sink, 100% of tool calls appear in its audit log; 0 secret
+  values appear in seeded-secret tests. Sink failures are surfaced as specified in the audit contract.
 - **SC-007**: A change in a newer Arcane release to any operation a tool uses is reported within 7
   days of the release.
 - **SC-008**: The server image deploys as an Arcane project on the arm64 Mac mini with no local
