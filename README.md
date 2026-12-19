@@ -9,15 +9,15 @@ Context Protocol.
 
 ## Status: specification-first
 
-`main` contains the **shared behavioral specification**, not a runnable server.
-The specification is implementation-independent so that multiple implementations
-("variants") can be built against it and compared for conformance. Implementation
-has not started on `main` yet; the specification gates in
-[`tasks.md`](specs/001-arcane-mcp-v1/tasks.md) must be resolved first.
+`main` contains the **shared behavioral specification** and the TypeScript
+implementation being built up phase by phase against it. The specification is
+implementation-independent; the Phase 1 setup is complete and the specification
+gates in [`tasks.md`](specs/001-arcane-mcp-v1/tasks.md) are resolved. There is
+no runnable server yet.
 
-| Branch | Contents |
-| --- | --- |
-| `main` | Shared specification: contracts, fixtures, task list. No implementation. |
+| Branch                 | Contents                                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `main`                 | Shared specification (contracts, fixtures, task list) plus the TypeScript implementation. No runnable server yet.             |
 | `typescript-prototype` | An early TypeScript prototype. Historical reference only — its behavior is **not** normative and must not be treated as fact. |
 
 ## Pinned Arcane release
@@ -66,17 +66,25 @@ full specification and
 [`specs/001-arcane-mcp-v1/contracts/`](specs/001-arcane-mcp-v1/contracts/) for the
 per-tool contracts.
 
-## Checking the specification
+## Development
 
-The spec-integrity check is dependency-free (Node.js 20+):
+The TypeScript implementation lives on `main` (Phase 1 setup is complete; see
+[`tasks.md`](specs/001-arcane-mcp-v1/tasks.md)). Requires Node.js 22.13+:
 
 ```sh
-node scripts/check-spec.mjs
+npm ci
+npm run typecheck # tsc --noEmit
+npm run lint # eslint
+npm run format:check # prettier
+npm test # vitest
+npm run check-spec # spec-integrity check (dependency-free)
 ```
 
-It verifies that the pin matches the vendored OpenAPI document and fixtures, that
-all JSON artifacts parse, that required contract files exist, and that the
-conformance fixtures are internally consistent.
+The spec-integrity check verifies that the pin matches the vendored OpenAPI
+document and fixtures, that all JSON artifacts parse, that required contract
+files exist, and that the conformance fixtures are internally consistent. CI
+runs all of the above on every push and pull request, plus a production
+dependency audit and secret scan.
 
 ## License
 

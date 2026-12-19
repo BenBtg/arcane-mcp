@@ -45,10 +45,14 @@ resolved.
 
 - [ ] T072 Implement the shared conformance harness to execute the fixtures defined in T068;
   verify its invocation with a stub, then run each variant independently under T020.
-- [ ] T001 Establish a variant-specific project layout, runtime and build configuration, MIT license and independent-project notice.
-- [ ] T002 [P] Configure the variant's static checks, formatting and test runner.
+  (Deprioritised 2026-12-19: focus is the TypeScript variant; revisit if a second variant starts.)
+- [x] T001 Establish a variant-specific project layout, runtime and build configuration, MIT license and independent-project notice.
+  (TypeScript variant on `main`: `package.json`, `tsconfig*.json`, `src/` layout; license and notice already present.)
+- [x] T002 [P] Configure the variant's static checks, formatting and test runner.
+  (ESLint, Prettier and Vitest; `npm run lint`, `format`, `test`.)
 - [ ] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.0.json` and `spec/PIN` (`version=v3.4.0`, `commit=576a007`).
-- [ ] T004 [P] Configure CI for static checks, tests, production dependency and secret scans, and timeouts.
+- [x] T004 [P] Configure CI for static checks, tests, production dependency and secret scans, and timeouts.
+  (`.github/workflows/ci.yml`: typecheck, lint, format, tests, spec check, `npm audit`, gitleaks, job timeout.)
 
 ---
 
