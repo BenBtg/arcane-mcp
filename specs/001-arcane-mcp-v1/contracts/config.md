@@ -53,8 +53,10 @@ or alter Arcane's stored logs.
 Request timeouts, list limits and activity-message limits are positive finite integers;
 `ARCANE_LIST_MAX_START`, `ARCANE_GET_RETRIES` and retry delays may also be zero. The stream-line
 limit is a positive finite integer. The retry maximum delay cannot be less than the base delay.
-Reject integers outside the interoperable JSON
-safe-integer range. All defaults and upper bounds in this table are operator-configurable.
+Numeric configuration values are nonempty ASCII decimal digits only, with leading zeros permitted;
+reject signs, whitespace, fractions and exponent notation. Reject integers outside the interoperable
+JSON safe-integer range. `MCP_HTTP_PORT` must be between 1 and 65535 inclusive. All defaults and
+other upper bounds in this table are operator-configurable.
 
 CLI:
 

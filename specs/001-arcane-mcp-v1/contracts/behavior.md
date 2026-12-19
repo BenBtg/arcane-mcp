@@ -8,7 +8,8 @@ every variant. Operator-configurable limits and their defaults are in [config.md
 - Reject unknown tool input properties, wrong types, malformed path segments and out-of-range
   numbers as MCP errors before the target operation. Do not silently coerce strings, booleans or
   numbers. Preserve valid input values and array order. An omitted optional argument is distinct
-  from an explicit empty string, false, zero or empty array.
+  from an explicit empty string, false, zero or empty array. Reject unpaired UTF-16 surrogates
+  anywhere in input strings or object keys before the target operation.
 - Reject null for every input except `event_list.type`, where null is equivalent to omission.
   Resource IDs and project/container names must be nonempty and contain non-whitespace content.
   Empty `envContent` and `composeContent` are permitted for an update, so they can clear content.

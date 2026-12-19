@@ -72,6 +72,9 @@ whitespace, preserves non-ASCII scalar values, and does not escape `/`. Escape `
 backslashes, use `\b`, `\f`, `\n`, `\r`, and `\t` for those controls, and encode other U+0000
 through U+001F controls as lowercase `\u00xx`. Integers use ordinary base-10 notation without
 leading zeros, exponent notation, or a negative zero; only JSON safe integers are allowed.
+If an upstream value needed for a canonical numeric field is fractional or outside that range,
+do not round, saturate or silently omit it. Handle it as an `invalid-response`; for a read-back
+after a confirmed write, preserve the confirmed write under the state-unknown rule.
 Select or shorten the shared data until **both** representations fit; do not
 give the structured representation extra untruncated data. Warnings and the nonempty first-line
 result marker survive in text; `contractVersion`, `tool`, `outcome`, `warnings` and `truncated`

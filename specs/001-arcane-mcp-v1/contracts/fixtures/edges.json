@@ -13045,6 +13045,84 @@
       }
     },
     {
+      "id": "audit-startup-exception-secret-path",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "AUDIT_LOG_FILE": "@fixture/secret-directory"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key",
+          "fixture-private-path"
+        ]
+      }
+    },
+    {
+      "id": "unsafe-integer-upstream-response",
+      "base": "container_counts-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/totalContainers": 9007199254740992
+        }
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "invalid-response"
+          }
+        }
+      }
+    },
+    {
+      "id": "input-unpaired-surrogate",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "\ud800"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "logs-assignment-key-boundaries",
+      "base": "container_logs-success",
+      "replaceExchange": 0,
+      "text": "mytoken=ordinary\n\"token\" : \"fixture-spaced-value\"\n",
+      "splitAtEveryByteBoundary": true,
+      "expected": {
+        "isError": false,
+        "sanitizedText": "mytoken=ordinary\n\"token\" : \"[REDACTED]\"\n",
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-spaced-value"
+        ],
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "text": "mytoken=ordinary\n\"token\" : \"[REDACTED]\"\n"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
       "id": "single-character-env-secret",
       "base": "project_compose-success",
       "replaceResponseFields": {
@@ -13061,9 +13139,14 @@
           "outcome": "success",
           "data": {
             "composeContent": "[REDACTED]|[REDACTED]",
-            "envKeys": ["SECRET", "EMPTY"]
+            "envKeys": [
+              "SECRET",
+              "EMPTY"
+            ]
           },
-          "warnings": ["best-effort"],
+          "warnings": [
+            "best-effort"
+          ],
           "truncated": false
         }
       }
@@ -13087,7 +13170,9 @@
           "data": {
             "errorKind": "audit"
           },
-          "warnings": ["audit-failure"]
+          "warnings": [
+            "audit-failure"
+          ]
         }
       }
     },
@@ -13112,7 +13197,9 @@
             "confirmed": true,
             "resourceId": "container-1"
           },
-          "warnings": ["audit-failure"]
+          "warnings": [
+            "audit-failure"
+          ]
         }
       }
     },
@@ -13184,6 +13271,1601 @@
           "truncated": true
         },
         "expectedText": "OK project_compose\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nCompose:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nEnvironment keys: unavailable\n"
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-deploy-timeout-s-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-stream-line-max-bytes-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-request-timeout-s-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-limit-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-activity-max-messages-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_DEFAULT_LINES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-default-lines-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "9007199254740991",
+        "ARCANE_LOG_DEFAULT_LINES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-log-max-lines-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-output-max-bytes-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-log-output-bytes-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "9007199254740991",
+        "MCP_LOG_OUTPUT_BYTES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-tool-output-bytes-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "9007199254740991",
+        "MCP_TOOL_OUTPUT_BYTES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "65535"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "0"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-get-retries-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "0"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-base-ms-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "9007199254740991",
+        "ARCANE_RETRY_BASE_MS": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "0",
+        "ARCANE_RETRY_MAX_MS": "0"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-retry-max-ms-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-negative",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-fractional",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-whitespace",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": " 1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-exponent",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "1e2"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "0"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-arcane-list-max-start-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LIST_MAX_START": "9007199254740991"
+      },
+      "expected": {
+        "startup": "succeeded",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-mcp-http-port-above-port-maximum",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_HTTP_PORT": "65536"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
       }
     }
   ]

@@ -33,6 +33,8 @@ An assignment starts with optional horizontal whitespace, optional `export` foll
 whitespace, an ASCII name matching `[A-Za-z_][A-Za-z0-9_]*`, optional horizontal whitespace, `=`,
 and optional horizontal whitespace. Preserve the names in source order, including duplicates.
 Do not interpolate variables or execute shell syntax.
+Horizontal whitespace means U+0009 or U+0020 throughout this contract. A quote is escaped when
+immediately preceded by an odd number of consecutive backslashes.
 
 An unquoted value ends at the line ending or at a `#` preceded by horizontal whitespace; strip
 trailing horizontal whitespace. A single- or double-quoted value ends at the matching unescaped
@@ -50,7 +52,8 @@ guess at unknown syntax or claim to detect the rejected values elsewhere.
 ## Minimum best-effort recognition
 
 Before truncating allowed unstructured text, replace every recognized sensitive value with
-`[REDACTED]`. Recognition applies case-insensitively to keys and authentication scheme names:
+`[REDACTED]`. Recognition folds ASCII A–Z to a–z for keys and authentication scheme names;
+it does not apply locale-specific or Unicode case folding:
 
 1. Exact nonempty known secrets as defined above, including repeated occurrences.
 2. Credentials following `Authorization:` with a `Bearer` or `Basic` scheme, allowing horizontal
@@ -58,8 +61,10 @@ Before truncating allowed unstructured text, replace every recognized sensitive 
 3. User information before `@` in an absolute `http://` or `https://` URL. Mask the entire
    user-info component; retain the scheme and host.
 4. Single-line assignments whose key is `password`, `passwd`, `secret`, `token`, `api_key`,
-   `api-key` or `apikey`, optionally surrounded by single or double quotes, followed by `=` or
-   `:` and optional horizontal whitespace. Mask an unquoted value through the next whitespace,
+   `api-key` or `apikey`, optionally surrounded by matching single or double quotes, followed by
+   optional horizontal whitespace, `=` or `:`, and optional horizontal whitespace. The key,
+   including any opening quote, must not be immediately preceded by an ASCII letter, digit,
+   underscore or hyphen. Mask an unquoted value through the next Unicode 15.1 `White_Space` character,
    comma, semicolon, `}` or `]`; mask a single- or double-quoted value through its matching
    unescaped quote. If the closing quote is missing before the line ending, mask the remainder of
    that line.

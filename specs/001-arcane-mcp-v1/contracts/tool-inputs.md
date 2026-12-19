@@ -15,7 +15,8 @@ the tool input.
 The templates cover types, required and unknown fields, nullability, Unicode whitespace, and
 interoperable integer bounds. Enforce the additional path-segment decoding and encoding rules in
 [read-inputs.md](read-inputs.md) at runtime, before any target request; standard JSON Schema alone
-cannot express their repeated decoding. Apply environment resolution, conditional writes,
+cannot express their repeated decoding. Reject unpaired surrogate code points in all input strings
+and keys at runtime as specified in [behavior.md](behavior.md). Apply environment resolution, conditional writes,
 redaction and error contracts as well. Case-specific path rejection fixtures supplement schema
 validation. Schema validation must never coerce caller values.
 

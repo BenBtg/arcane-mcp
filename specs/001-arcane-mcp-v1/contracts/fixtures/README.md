@@ -66,7 +66,10 @@ The report counts the unsplit case and all interior splits separately as describ
 [conformance-report.md](conformance-report.md).
 
 The harness maps `@fixture/audit.jsonl` to a new writable file path in a private temporary
-directory, and `@fixture/existing-directory` to an existing directory path, not a file.
+directory, `@fixture/existing-directory` to an existing directory path, and
+`@fixture/secret-directory` to an existing directory whose final component is
+`synthetic-api-key-fixture-private-path`. Both directory aliases must name directories, not files;
+the last fixture ensures that operating-system errors containing a sensitive path are suppressed.
 `faults.auditFile: fail-before-mutation` causes the post-startup preflight to fail before the
 target mutation. `fail-record-append` allows startup, preflight and target exchanges, then fails the
 single audit-file append. The harness must use deterministic platform or test-runtime fault
@@ -91,7 +94,9 @@ When no fixed `expectedText` is supplied, independently render the actual struct
 [human-rendering.md](../human-rendering.md) and require exact text equality.
 Retry-delay assertions use a
 controllable or measured clock and allow scheduling tolerance without changing the configured
-delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool
+delay. For `action: startup`, no tool call is made. For `startup: succeeded`, establish readiness
+using MCP initialization in stdio mode or `/healthz` in HTTP mode, then terminate the fresh server.
+For `discover-and-call`, first inspect tool
 discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured
 synthetic token, except `http-authentication`, which sends one request without a token and one
 with `synthetic-invalid-token`; both target the MCP endpoint without invoking a tool.

@@ -108,7 +108,7 @@
         "validUtf8": {"type": "boolean"},
         "maxUtf8Bytes": {"type": "integer", "minimum": 1},
         "truncated": {"type": "boolean"},
-        "startup": {"const": "failed"},
+        "startup": {"enum": ["failed", "succeeded"]},
         "nonemptyFirstLine": {"type": "boolean"},
         "auditChannel": {"enum": ["stdout", "stderr"]},
         "unauthenticatedRejected": {"type": "boolean"},
