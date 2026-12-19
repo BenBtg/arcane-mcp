@@ -144,7 +144,9 @@ For deploy, redeploy and pull, `data` also contains `streamOutcome` (`success`, 
 `unknown`), `activityId` when available, and `progressEvents` when enabled. An incomplete stream
 has outcome `write-outcome-unknown`, warning `write-outcome-unknown`, and `isError: true`; it is not
 a confirmed write. A terminal stream error uses `error` and `isError: true`. No raw progress or
-error strings are included.
+error strings are included. Both terminal stream errors and incomplete streams use
+`errorKind: stream`; a non-GET transport failure before a stream response is received instead
+uses `errorKind: transport`.
 
 For validation, refusal, transport, invalid-response and HTTP errors, use outcome `error` and
 `isError: true`. `data` contains `errorKind`, one of `validation`, `disabled`, `transport`,

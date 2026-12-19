@@ -50,7 +50,8 @@ fitting retained result as follows. Byte sizes are measured using the exact rend
 above and canonical JSON for the complete structured object.
 
 1. Retain the envelope, all non-truncation warnings, and the truncation warning. Retain `errorKind`,
-   any received HTTP `status` and identified allowlisted `permission` for errors; `action` and
+   any received HTTP `status` and identified allowlisted `permission` for both `error` and
+   `write-outcome-unknown` outcomes; `action` and
    `confirmed` for confirmed writes; any `effectiveFlags` and `deletionReadBack`; and
    `streamOutcome` when known. For a list retain its original `total`, an empty `items` array and
    `shown: 0`. Keep `data.text` as an empty string for logs and `data.composeContent` as an empty

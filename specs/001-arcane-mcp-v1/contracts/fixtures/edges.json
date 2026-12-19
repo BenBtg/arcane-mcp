@@ -1054,6 +1054,7 @@
           "tool": "project_deploy",
           "outcome": "error",
           "data": {
+            "errorKind": "stream",
             "streamOutcome": "failed",
             "activityId": "activity-1"
           }
@@ -1084,6 +1085,7 @@
           "tool": "project_deploy",
           "outcome": "error",
           "data": {
+            "errorKind": "stream",
             "streamOutcome": "failed"
           }
         }
@@ -1112,6 +1114,7 @@
           "tool": "project_deploy",
           "outcome": "write-outcome-unknown",
           "data": {
+            "errorKind": "stream",
             "streamOutcome": "unknown",
             "activityId": "activity-1"
           }
@@ -1145,6 +1148,7 @@
           "tool": "project_deploy",
           "outcome": "write-outcome-unknown",
           "data": {
+            "errorKind": "stream",
             "streamOutcome": "unknown",
             "activityId": "activity-1"
           }
@@ -1174,6 +1178,7 @@
           "tool": "project_deploy",
           "outcome": "write-outcome-unknown",
           "data": {
+            "errorKind": "stream",
             "streamOutcome": "unknown"
           }
         }
