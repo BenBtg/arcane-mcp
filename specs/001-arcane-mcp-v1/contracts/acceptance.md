@@ -30,7 +30,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Refusal | Call a disabled tool directly. | Call is refused and audited; no Arcane request is sent. |
 | Environment | Use a single environment, an explicit ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows the agreed contract; ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid inputs are rejected before an Arcane request; valid path segments are encoded. |
-| Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, and absent optional fields. | Expose the corresponding native Arcane parameters; return shown/total information when available without inventing totals. Defaults and per-tool filters remain open. |
+| Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. Numeric bounds and response details remain open. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | The failure is surfaced with status and available, secret-redacted details; no success is reported. |
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
 | Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with a warning that resulting state is unknown; do not repeat the write. |
@@ -71,8 +71,8 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
   failure formats and exact request/read-back sequences. The catalogue does not yet provide these.
 - Define how deletion is verified. Include permissions required for every secondary read in the
   catalogue and permission command.
-- Specify the supported list parameters and defaults for each tool, consistent with Arcane's
-  corresponding operation.
+- Complete list numeric bounds, query serialization and response details in addition to the
+  parameters and upstream defaults in [list-inputs.md](list-inputs.md).
 - Decide other output size limits and exact truncation/continuation rules, including truncation
   ordering for the approved 256 KiB log-text cap.
 - Supply actual deterministic mock payloads and expected outputs and choose how the shared suite
