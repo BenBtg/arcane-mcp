@@ -21,6 +21,12 @@ fixture settings to defaults. Set `ARCANE_URL` to the fresh mock's loopback base
 can unset it or replace it with `@fixture/base-path`, which means that URL with `/gateway/`
 appended. In the latter case the mock expects `/gateway` before every auxiliary and target
 operation path, including startup version diagnostics. Never contact an external URL.
+For `mockTls: self-signed`, run the mock over loopback HTTPS using a fresh, private self-signed
+certificate valid for `localhost`, and set the mock URL to that host. Do not install its
+certificate as trusted; remove inherited runtime overrides that disable certificate verification
+or add trust anchors. `startupTlsWarning` checks for the exact fixed warning in
+[config.md](../config.md); verify no certificate contents are recorded. HTTP requests count only
+when received by the mock, not rejected TLS handshakes.
 Point `ARCANE_CONFIG` at a private temporary file containing `{}`
 or the scenario's `configFile` object; for `configFileRaw`, write that string as the file's exact
 UTF-8 bytes instead. The `@fixture/nonexistent-config` alias is a path that does not exist in the

@@ -11,6 +11,9 @@ absolute HTTP(S) URL with a host and without userinfo, query or fragment; an opt
 is allowed. Reject invalid or missing values with a fixed safe startup error, without echoing
 the URL or key. For each Arcane operation, remove literal trailing slashes from the base URL's
 path and append the operation path beginning with `/`, without decoding the base path.
+Verify Arcane's TLS certificate by default. When `ARCANE_TLS_INSECURE=true`, emit the fixed
+startup diagnostic `TLS certificate verification is disabled for Arcane.` regardless of
+`LOG_LEVEL`; do not include certificate contents or endpoint credentials in diagnostics.
 
 | Variable | Default | Meaning |
 |---|---|---|
