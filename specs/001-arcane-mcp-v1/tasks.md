@@ -61,6 +61,8 @@ resolved.
 - [ ] T014 Test the composed connector, portal and optional prefix name budgets against FR-035.
 - [ ] T015 Test and implement presets and allow/deny lists, with deny winning and destructive access opt-in.
 - [ ] T016 Test and implement configuration precedence, validation, unknown-key handling and secret-safe representation.
+- [ ] T071 Test configured output limits and their defaults and upper bounds for every tool result,
+  including required notices, UTF-8 boundaries and startup rejection of invalid configurations.
 - [ ] T017 Test and implement one redacted JSON audit record per call, including compose length and hash.
 - [ ] T018 Register enabled tools with annotations and prefix; convert failures to MCP errors and audit them.
 - [ ] T019 Test that disabled tools are hidden, refused on direct calls and audited as refused.
@@ -77,7 +79,7 @@ The read-only stage is incomplete; review any existing partial implementation be
 
 - [ ] T021 [P] [US1] Tests for environment resolution: by ID, by name, default when only one, choices when several, and duplicate names.
 - [ ] T022 [US1] Implement environment resolution and `environment_list`, `environment_get`, `version_get` (warns when Arcane differs from the pin).
-- [ ] T023 [P] [US1] Container read tools `container_list|get|counts|processes|logs` (logs: last N lines, 262,144-byte MCP text cap including notices) with behavior tests.
+- [ ] T023 [P] [US1] Container read tools `container_list|get|counts|processes|logs` with tests for configurable line and byte limits, truncation direction and notices.
 - [ ] T024 [P] [US1] Project read tools `project_list|get|compose|runtime|counts|updates`; `project_compose` always redacts `.env` values; test for redaction.
 - [ ] T025 [P] [US1] Image, volume and network read tools with tests.
 - [ ] T026 [P] [US1] `system_docker_info`, `system_disk_usage`, `activity_list|get`, `event_list`, `vulnerability_summary` with tests

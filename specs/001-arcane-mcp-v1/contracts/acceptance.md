@@ -31,6 +31,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Environment | Use a single environment, an explicit ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows the agreed contract; ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid inputs are rejected before an Arcane request; valid path segments are encoded. |
 | Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. Numeric bounds and response details remain open. |
+| Output limits | Use default and non-default byte limits and upper bounds; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and discloses truncation; invalid configurations fail startup. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | The failure is surfaced with status and available, secret-redacted details; no success is reported. |
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
 | Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with a warning that resulting state is unknown; do not repeat the write. |
@@ -48,7 +49,7 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 |---|---|
 | `environment_list`, `environment_get`, `version_get` | List and resolve environments; report the connected version and warn on a mismatch with the pin. |
 | `container_list`, `container_get`, `container_counts`, `container_processes` | Return representative state, counts and process data, including empty and missing optional fields. |
-| `container_logs` | Retain the requested recent lines, exercise chunk and line boundaries, disclose truncation and the best-effort warning. Verify all MCP text including notices is at most 262,144 UTF-8 bytes after redaction; exact truncation ordering remains unresolved. |
+| `container_logs` | Exercise default and non-default line counts, byte limits and newest/oldest truncation, including chunk and UTF-8 boundaries. Verify MCP text including notices stays within the configured limit after redaction, and always disclose truncation and the best-effort warning. |
 | `project_list`, `project_get`, `project_runtime`, `project_counts`, `project_updates` | Return representative project state, service counts and update information; exercise empty results. |
 | `project_compose` | Return Compose content with its warning and redact every `.env` field value, including on error and diagnostic paths. |
 | `image_list`, `image_get`, `image_update_summary` | Return representative image data and update counts, including empty results. |
@@ -73,7 +74,7 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
   catalogue and permission command.
 - Complete list numeric bounds, query serialization and response details in addition to the
   parameters and upstream defaults in [list-inputs.md](list-inputs.md).
-- Decide other output size limits and exact truncation/continuation rules, including truncation
-  ordering for the approved 256 KiB log-text cap.
+- Complete exact non-log truncation and continuation rules, log truncation edge cases and
+  configuration-error details.
 - Supply actual deterministic mock payloads and expected outputs and choose how the shared suite
   is distributed and invoked. Until then, these scenarios cannot establish parity.

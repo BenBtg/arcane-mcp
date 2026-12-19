@@ -285,8 +285,9 @@ health check passes; the portal lists the tools.
 
 **Errors & honesty**
 
-- **FR-040**: Arcane errors MUST be returned with Arcane's title and detail (and field errors), and
-  the HTTP status; permission refusals MUST name the permission where Arcane provides it.
+- **FR-040**: Arcane errors MUST be returned with Arcane's available title, detail and field
+  errors after secret redaction, and the HTTP status; permission refusals MUST name the permission
+  where Arcane provides it. Client-side and transport errors MUST NOT invent an Arcane status.
 - **FR-041**: Tools MUST NOT report success unless Arcane confirmed it.
 - **FR-042**: Missing optional fields MUST render as "unknown" or be omitted, never as "undefined".
 
@@ -303,9 +304,15 @@ health check passes; the portal lists the tools.
 - **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
   redacted arguments, outcome, duration, Arcane activity ID when present) written to stderr in
   stdio mode or stdout in HTTP mode and, optionally, a file. Stdio stdout is reserved for MCP.
-- **FR-054**: A `container_logs` result MUST contain at most 262,144 UTF-8 bytes of MCP text,
-  including its warnings and truncation notice, after redaction. If the limit truncates the result,
-  it MUST say so. This limit does not modify Arcane's stored logs.
+- **FR-054**: Every tool result MUST respect its configured finite limit on UTF-8 bytes of MCP text,
+  including mandatory warnings and truncation notices, after redaction. The default limit is
+  262,144 bytes for log results and for other tool results. The operator can configure each limit
+  and their upper bound; the upper bound defaults to 1,048,576 bytes. Truncation MUST be disclosed
+  and MUST NOT modify Arcane's stored logs.
+- **FR-055**: Container-log line defaults and maximum, and whether byte truncation retains the
+  newest or oldest selected text, MUST be configurable. Defaults are 200 lines, a maximum of
+  2,000 lines and the newest text. Limits are finite and positive; invalid configuration fails
+  startup. Redaction and its warnings cannot be disabled by these settings.
 
 **Quality & distribution**
 

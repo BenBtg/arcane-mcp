@@ -18,14 +18,26 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `ARCANE_SHOW_ENV_VALUES` | `false` | Deprecated; `.env` values remain redacted even when set to `true` |
 | `ARCANE_TLS_INSECURE` | `false` | Skip TLS verification to Arcane (logged as a warning) |
 | `ARCANE_DEPLOY_TIMEOUT_S` | `600` | Max wait for deploy/redeploy/pull streams |
+| `ARCANE_LOG_DEFAULT_LINES` | `200` | Default number of recent container-log lines |
+| `ARCANE_LOG_MAX_LINES` | `2000` | Configurable upper bound on requested container-log lines |
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
 | `MCP_HTTP_HOST` | `0.0.0.0` | HTTP bind address; must be `127.0.0.1` when authentication is disabled |
 | `MCP_HTTP_PORT` | `8080` | HTTP listen port (container-internal) |
 | `MCP_AUTH_TOKEN` | (required for http) | Bearer token clients must send |
 | `MCP_AUTH_DISABLED` | `false` | Only honoured when bound to 127.0.0.1; logs a warning |
 | `MCP_ALLOWED_ORIGINS` | (empty) | Origin allow-list for browser clients |
+| `MCP_OUTPUT_MAX_BYTES` | `1048576` | Configurable upper bound on per-response MCP text limits |
+| `MCP_LOG_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in a container-log result, including notices |
+| `MCP_TOOL_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in any other tool result, including notices |
+| `MCP_LOG_TRUNCATION` | `newest` | Log text retained when the byte limit truncates it: `newest` \| `oldest` |
 | `AUDIT_LOG_FILE` | (none) | Also write audit JSON lines to this file |
 | `LOG_LEVEL` | `info` | `debug` never prints secrets either |
+
+Byte and line limits must be positive finite integers; the two per-response limits cannot exceed
+`MCP_OUTPUT_MAX_BYTES`, and `ARCANE_LOG_DEFAULT_LINES` cannot exceed `ARCANE_LOG_MAX_LINES`.
+There is no unlimited setting. The upper bounds are themselves configurable, not immutable
+product limits. Reject invalid configurations at startup, including limits too small to contain
+the mandatory notices. These controls do not disable redaction or alter Arcane's stored logs.
 
 CLI:
 

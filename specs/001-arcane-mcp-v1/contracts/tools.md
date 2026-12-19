@@ -84,16 +84,24 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 - Lists report the number shown and the total when Arcane provides it; do not invent unavailable
   totals or pagination parameters.
 - Absent optional fields render as `unknown` or are omitted.
-- Failures return `isError: true` with `Arcane <status> <title>: <detail>` and field errors.
+- Arcane HTTP failures return `isError: true` with `Arcane <status> <title>: <detail>` and available
+  field errors, after secret redaction. Client-side, transport and non-JSON failures also return an
+  error but must not invent an Arcane status, title or detail.
 - Write tools append `Activity: <id>` when Arcane returns one.
 - A confirmed write followed by failed read-back reports the confirmed write and warns that the
   resulting state is unknown; the write is not retried solely because read-back failed.
 
-## Container log limit
+## Configurable output limits
 
-The tool returns recent lines (default 200, maximum 2,000) from Arcane's log download. Its returned
-MCP text, including warnings and a truncation notice, is limited to 262,144 UTF-8 bytes after
-best-effort redaction; JSON serialization and protocol framing are not included in this measurement.
-The response states when content was truncated and warns that unknown secrets may remain. The
-underlying download has no tail or offset parameter, so truncation does not imply a way to fetch an
-earlier portion. Exact input schema, limit edge cases and truncation ordering remain part of T067.
+The tool returns recent lines from Arcane's log download. The default line count is 200 and the
+default maximum is 2,000, both configurable. MCP text in each tool result, including mandatory
+notices, is limited after redaction to a configurable number of UTF-8 bytes; the default is 262,144
+bytes for log results and 262,144 bytes for other results. JSON serialization and protocol framing
+are excluded from this measurement. The configurable upper bound for both limits defaults to
+1,048,576 bytes. See [config.md](config.md) for validation.
+
+A truncated response states that it was truncated. Log responses warn that unknown secrets may
+remain; the default is to retain the newest selected log text when the byte limit is exceeded, but
+the operator may instead select the oldest. Do not split UTF-8 characters. The underlying log
+download has no tail or offset parameter, so truncation does not imply a way to fetch an earlier
+portion. Exact input schema and remaining truncation edge cases remain part of T067.
