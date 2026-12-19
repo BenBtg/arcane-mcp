@@ -33,9 +33,9 @@ explicit `enable` naming the tool or its `*-destroy` group.
 
 ## ArcaneError
 
-`{ status: number, title: string, detail?: string, fieldErrors?: {location, message}[],
-permission?: string, operationId: string }`. `permission` is parsed from
-`permission denied: <perm>` in `detail` when present.
+`{ status?: number, category: string, permission?: string, operationId: string }`. The optional
+permission is included only when the upstream refusal identifies an exact pinned allowlisted
+permission. Do not persist, log or return arbitrary upstream error strings.
 
 ## StreamOutcome (deploy/redeploy/pull)
 
@@ -43,8 +43,8 @@ permission?: string, operationId: string }`. `permission` is parsed from
 |---|---|
 | `activityId` | optional string (from first `{"type":"activity"}` line) |
 | `result` | `success` (saw `{"done":true}`) \| `failed` (saw `{"error":...}`) \| `unknown` (EOF/timeout without either) |
-| `error` | optional string |
-| `progress` | string[] (most recent distinct progress messages, bounded by `ARCANE_DEPLOY_PROGRESS_LIMIT`) |
+| `error` | optional fixed category, never upstream error text |
+| `progressEvents` | nonnegative integer count; arbitrary progress text is not retained |
 | `durationMs` | number |
 
 State transitions: `started → (progress)* → success | failed` on the first terminal event; before

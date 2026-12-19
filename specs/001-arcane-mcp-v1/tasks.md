@@ -56,7 +56,7 @@ resolved.
 - [ ] T006 Check requests and responses against the pinned API; generated bindings are optional.
 - [ ] T007 [P] Verify the shared operation and action-specific permission maps against pinned Arcane source, with extraction fixtures.
 - [ ] T008 [P] Test and implement validation and encoding of path segments, including traversal and malformed inputs.
-- [ ] T009 [P] Test and implement RFC 9457 and non-JSON error handling, including permissions and field errors.
+- [ ] T009 [P] Test and implement RFC 9457 and non-JSON error handling with fixed safe summaries and allowlisted permissions; suppress freeform upstream text.
 - [ ] T010 Test and implement the Arcane client: authentication, envelope and pagination, GET-only retry, timeout and TLS-insecure warning.
 - [ ] T011 [P] Test and implement structured secret redaction, including nested fields and `.env` values.
 - [ ] T012 Define the variant's catalogue using the shared tool contracts.
@@ -87,7 +87,7 @@ The read-only stage is incomplete; review any existing partial implementation be
 - [ ] T025 [P] [US1] Image, volume and network read tools with tests.
 - [ ] T026 [P] [US1] `system_docker_info`, `system_disk_usage`, `activity_list|get`, `event_list`, `vulnerability_summary` with tests
 - [ ] T027 [US1] Shared formatting (sizes, dates, "unknown", shown and available total counts) with tests.
-- [ ] T028 [US1] Security test: a 403 from Arcane on a read tool surfaces status, title, detail and permission.
+- [ ] T028 [US1] Security test: a 403 surfaces status and an identified allowlisted permission, but not arbitrary title or detail.
 - [ ] T029 [US1] CLI `serve --stdio`, `tools`; stdio smoke test listing 28 tools under the default preset.
 - [ ] T065 [US1] Test the unstructured log and Compose redaction cases in the secret-leak matrix below, including warning and truncation behavior.
 
@@ -106,7 +106,7 @@ The read-only stage is incomplete; review any existing partial implementation be
 
 ## Phase 5: US2 Manage Compose projects end to end (P1)
 
-- [ ] T034 [P] [US2] Test stream fixtures — activity, progress, `{"done":true}` → success; `{"error":"..."}` → failure; EOF or timeout without either → unknown; malformed line tolerated.
+- [ ] T034 [P] [US2] Test stream fixtures — activity, raw progress, `{"done":true}` → success; `{"error":"..."}` → safe failure; EOF, oversized line or timeout without a terminal event → unknown.
 - [ ] T035 [US2] Implement the `application/x-json-stream` reader with configurable timeout.
 - [ ] T036 [P] [US2] Test `project` and `manifest` multipart JSON parts against research R3; omit `envContent` when absent.
 - [ ] T037 [US2] Implement multipart `project_create` and read back with `get-project`.
@@ -203,6 +203,9 @@ than claim arbitrary unknown secrets can always be detected.
   errors, failed deploy progress, retry and timeout messages, exception text, tool names or
   metadata, startup/config errors and audit write failures. Inspect server diagnostics and audit
   records across success, refusal and failure, without recording the seeded values in test logs.
+  Verify arbitrary upstream error details, progress text, process command lines, activity messages,
+  event titles and project update error messages are not returned or logged, including benign
+  markers that do not match secret patterns.
 - **Transport and access**: inspect structured audit records on stderr in stdio mode and the
   configured HTTP/file channels separately from MCP response payloads. Verify unauthorized calls
   cannot retrieve log content, warnings accompany unstructured output, and Arcane's own log data

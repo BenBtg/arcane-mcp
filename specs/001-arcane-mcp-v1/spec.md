@@ -68,8 +68,8 @@ for a rewrite. It is how the operator deploys everything (projects are Arcane's 
 
 **Independent Test**: on a test environment, create a throwaway project (single `alpine`/`nginx`
 service), deploy it, confirm it is running, take it down, confirm containers are gone, destroy it.
-Then deploy a project with a deliberately broken image tag and confirm the tool reports failure with
-Arcane's error text.
+Then deploy a project with a deliberately broken image tag and confirm the tool reports failure
+without exposing arbitrary Arcane error text.
 
 **Acceptance Scenarios**:
 
@@ -77,11 +77,10 @@ Arcane's error text.
    AI creates a project named `demo` with a compose file, **Then** the project appears in Arcane with
    that compose content and `.env`, and the tool returns its ID and status.
 2. **Given** a created project, **When** the AI deploys it, **Then** the tool waits for Arcane to
-   finish and returns success only if Arcane reported completion, along with a short progress
-   summary and the Arcane activity ID.
+   finish and returns success only if Arcane reported completion, along with a safe progress-event
+   count and the Arcane activity ID when available.
 3. **Given** a compose file referencing an image that does not exist, **When** the AI deploys,
-   **Then** the tool returns a failure containing Arcane's error message, even though the request
-   itself was accepted.
+   **Then** the tool returns a safe failure summary, even though the request itself was accepted.
 4. **Given** a running project, **When** the AI takes it down, **Then** its containers are stopped
    and removed and the project still exists; **When** it restarts specific services, **Then** only
    those services restart.
@@ -206,11 +205,12 @@ health check passes; the portal lists the tools.
 
 - Arcane unreachable, or TLS certificate self-signed: clear error, no retries on non-idempotent
   writes, optional operator-level TLS override.
-- API key expired, revoked or lacking a permission: the tool names the cause (Arcane's 401/403 detail).
+- API key expired, revoked or lacking a permission: report the actual 401/403 status and an
+  allowlisted permission name when it can be identified, without echoing Arcane's freeform detail.
 - Deploy stream cut off before a final line: reported as "outcome unknown" with the activity ID
   when available, not success.
-- Project name already exists, invalid compose YAML, or project managed by GitOps: Arcane's validation
-  message is returned after secret redaction.
+- Project name already exists, invalid compose YAML, or project managed by GitOps: report a safe
+  failure summary without echoing Arcane's freeform validation message.
 - IDs or names used as path segments containing `/`, `..`, `?` or encoded separators: rejected
   before the target operation request.
 - Very large outputs (long container lists, big compose files, logs): truncated with a note. A way
@@ -254,8 +254,8 @@ health check passes; the portal lists the tools.
   specific services), and destroy (destructive, separately enabled).
 - **FR-021**: Deploy, redeploy and pull MUST read Arcane's streamed progress to completion and
   return success only when Arcane signals completion; an error signalled in the stream MUST be
-  returned as a failure with Arcane's message; an incomplete stream MUST be reported as unknown
-  outcome with the activity ID when available.
+  returned as a safe failure summary; an incomplete stream MUST be reported as unknown outcome
+  with the activity ID when available. Do not expose arbitrary progress or error text.
 - **FR-022**: Provide container write tools: start, stop, restart, redeploy, create (common options
   only), delete (destructive).
 - **FR-023**: After any write, the tool MUST read back the resulting state from Arcane and report it.
@@ -286,9 +286,10 @@ health check passes; the portal lists the tools.
 
 **Errors & honesty**
 
-- **FR-040**: Arcane errors MUST be returned with Arcane's available title, detail and field
-  errors after secret redaction, and the HTTP status; permission refusals MUST name the permission
-  where Arcane provides it. Client-side and transport errors MUST NOT invent an Arcane status.
+- **FR-040**: Arcane errors MUST report the actual HTTP status and a safe fixed summary without
+  echoing arbitrary upstream title, detail or field-error text. Permission refusals MUST name an
+  identified permission only when it exactly matches a pinned, allowlisted permission. Client-side
+  and transport errors MUST NOT invent an Arcane status.
 - **FR-041**: Tools MUST NOT report success unless Arcane confirmed it.
 - **FR-042**: Missing optional fields MUST render as "unknown" or be omitted, never as "undefined".
 

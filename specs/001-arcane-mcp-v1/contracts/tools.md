@@ -87,9 +87,10 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 - Lists report the number shown and the total when Arcane provides it; do not invent unavailable
   totals or pagination parameters.
 - Absent optional fields render as `unknown` or are omitted.
-- Arcane HTTP failures return `isError: true` with the HTTP status and available title, detail and
-  field errors, after secret redaction. Client-side, transport and non-JSON failures also return an
-  error but must not invent an Arcane status, title or detail.
+- Arcane HTTP failures return `isError: true` with the HTTP status and a safe fixed summary;
+  upstream freeform title, detail and field-error text are not returned or logged. A matched
+  permission is shown only if it is in the pinned allowlist. Client-side, transport and non-JSON
+  failures use safe summaries and must not invent an Arcane status.
 - Write tools append `Activity: <id>` when Arcane returns one.
 - A confirmed write followed by failed read-back reports the confirmed write and warns that the
   resulting state is unknown; the write is not retried solely because read-back failed.

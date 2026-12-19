@@ -53,7 +53,8 @@ the operator's running build).
   - `{"done":true}` on success
 - **Decision**: read the stream to the first terminal event or timeout. Outcome = success only on
   `done`; failure on `error`; "unknown" (with activity ID when available) if the stream ends or
-  times out without either. Progress lines are summarised with a configurable bound.
+  times out without either. Report a configurable safe progress-event count, not arbitrary progress
+  text. The pinned activity writer forwards raw nonterminal bytes, which may not be JSON.
 - `POST /agents/{id}/projects/{projectId}?action=down|restart|archive|unarchive|updateservices`
   (`project-action`), `services[]` query for restart/updateservices. Returns JSON (not a stream).
 - `DELETE /agents/{id}/projects/{projectId}` (`destroy-project`) body `ProjectDestroy`

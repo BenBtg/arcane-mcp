@@ -19,14 +19,14 @@ truncation disclosure. For each item actually shown, report the fields below whe
 | `container_list` | Each container's `id`, `names`, `image`, `state` and `status`. |
 | `container_get` | Container `id`, `name`, `image` and `state`; redact secret-bearing configuration. |
 | `container_counts` | `totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`. |
-| `container_processes` | Process column `titles` and `processes`, after secret redaction. |
+| `container_processes` | Process count and available numeric PID and PPID values. Never return process command lines or other arbitrary process text. |
 | `container_logs` | Selected log text with the mandatory best-effort warning and truncation disclosure when applicable. |
 | `project_list` | Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`. |
 | `project_get` | Project `id`, `name`, `status`, `runningCount` and `serviceCount`; do not expose `.env` field values. |
 | `project_compose` | `composeContent` after best-effort redaction, redacted `envContent` values and the mandatory warning. |
 | `project_runtime` | Project `id`, `name`, `status`, running and service counts, and each runtime service's `name`, `image` and `status`. |
 | `project_counts` | `totalProjects`, `runningProjects`, `stoppedProjects`, `archivedProjects` and `updatesAvailable`. |
-| `project_updates` | Project identity and available `updateInfo`; distinguish no update information from a confirmed absence of updates. |
+| `project_updates` | Project identity and available `updateInfo` status, image counts, error count and `hasUpdate`; distinguish no update information from a confirmed absence of updates. Do not return `errorMessage`. |
 | `image_list` | Each image's `id`, `repo`, `tag`, `size` and `inUse`. |
 | `image_get` | Image `id`, `repoTags`, `size`, `os` and `architecture`. |
 | `image_update_summary` | `totalImages`, `imagesWithUpdates`, `digestUpdates` and `errorsCount`. |
@@ -38,8 +38,8 @@ truncation disclosure. For each item actually shown, report the fields below whe
 | `system_docker_info` | Docker `ServerVersion`, `OperatingSystem`, `Architecture`, `NCPU` and `MemTotal`. |
 | `system_disk_usage` | `unusedImagesBytes`, `buildCacheBytes`, `unusedVolumesBytes` and `stoppedContainersBytes`. |
 | `activity_list` | Each activity's `id`, `type`, `status` and `startedAt`. |
-| `activity_get` | Activity `id`, `type`, `status`, `startedAt` and available `messages`, after secret redaction. |
-| `event_list` | Each event's `id`, `type`, `severity`, `title` and `timestamp`. |
+| `activity_get` | Activity `id`, `type`, `status`, `startedAt` and message count; never return arbitrary message text. |
+| `event_list` | Each event's `id`, `type`, `severity` and `timestamp`; never return arbitrary event titles or descriptions. |
 | `vulnerability_summary` | `totalImages`, `scannedImages`, `actionableCount` and available severity `summary`. |
 
 ## Remaining contract work

@@ -18,7 +18,8 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `ARCANE_SHOW_ENV_VALUES` | `false` | Deprecated; `.env` values remain redacted even when set to `true` |
 | `ARCANE_TLS_INSECURE` | `false` | Skip TLS verification to Arcane (logged as a warning) |
 | `ARCANE_DEPLOY_TIMEOUT_S` | `600` | Max wait for deploy/redeploy/pull streams |
-| `ARCANE_DEPLOY_PROGRESS_LIMIT` | `20` | Maximum distinct progress messages returned; zero disables progress summaries |
+| `ARCANE_DEPLOY_PROGRESS_ENABLED` | `true` | Include the number of nonterminal progress events, never their arbitrary text |
+| `ARCANE_STREAM_LINE_MAX_BYTES` | `65536` | Maximum bytes in one deploy-stream line before reporting an unknown outcome |
 | `ARCANE_REQUEST_TIMEOUT_S` | `30` | Timeout for each non-stream Arcane request attempt |
 | `ARCANE_GET_RETRIES` | `2` | Maximum additional attempts for a retryable GET |
 | `ARCANE_RETRY_BASE_MS` | `200` | Initial GET retry delay in milliseconds |
@@ -48,8 +49,9 @@ There is no unlimited setting. The upper bounds are themselves configurable, not
 product limits. Reject invalid configurations at startup, including limits too small to contain
 the mandatory notices. These controls do not disable redaction or alter Arcane's stored logs.
 Request timeouts, list limits and activity-message limits are positive finite integers;
-`ARCANE_LIST_MAX_START`, `ARCANE_GET_RETRIES`, `ARCANE_DEPLOY_PROGRESS_LIMIT` and retry delays may
-also be zero. The retry maximum delay cannot be less than the base delay. Reject integers outside the interoperable JSON
+`ARCANE_LIST_MAX_START`, `ARCANE_GET_RETRIES` and retry delays may also be zero. The stream-line
+limit is a positive finite integer. The retry maximum delay cannot be less than the base delay.
+Reject integers outside the interoperable JSON
 safe-integer range. All defaults and upper bounds in this table are operator-configurable.
 
 CLI:

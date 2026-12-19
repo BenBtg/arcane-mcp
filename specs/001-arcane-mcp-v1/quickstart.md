@@ -35,7 +35,7 @@ unspecified or production environment.
 Scenario (throwaway project `mcp-lifecycle-<random>`, single `nginx:alpine` service):
 create → deploy (expect `success`, activity ID) → runtime shows 1/1 running → down (0 running,
 project still listed) → destroy (`removeFiles=true`, `removeVolumes=true`, gone).
-Negative: deploy a project with image `does-not-exist:never` → expect `failed` with Arcane's error.
+Negative: deploy a project with image `does-not-exist:never` → expect a safe failure summary.
 Permission: with a key lacking `projects:deploy`, deploy → expect refusal naming the permission.
 
 ## 4. Container lifecycle

@@ -38,11 +38,18 @@ every variant. Operator-configurable limits and their defaults are in [config.md
 ## Errors and retries
 
 Client validation and disabled-tool calls return `isError: true` and do not send the target
-operation. Arcane HTTP errors include their actual status and available problem title, detail and
-field errors, after redaction. Non-JSON errors and transport failures provide a useful redacted
-message without fabricated status or detail. HTTP 200 with `success: false`, an invalid response
-body, or an unexpected schema is an error, not success. Streamed write outcomes and read-back
-exceptions follow [write-outputs.md](write-outputs.md).
+operation. Arcane HTTP errors include their actual status and a fixed safe summary; never return
+or log upstream freeform title, detail, field errors or exception text. If upstream details
+identify a permission that exactly matches the pinned permission allowlist, the fixed allowlisted
+name may be included. Non-JSON errors and transport failures use fixed safe summaries without
+fabricated status or detail. HTTP 200 with `success: false`, an invalid response body, or an
+unexpected schema is an error, not success. Streamed write outcomes and read-back exceptions
+follow [write-outputs.md](write-outputs.md).
+
+Never return or log process command lines, activity message bodies, event titles or descriptions,
+or project update error messages. Process output may include a count and numeric PID/PPID values;
+activity output may include a message count. These restrictions do not grant best-effort exposure
+for those channels: only container logs and Compose content have that accepted exception.
 
 For GET requests only, retry connection failures, request timeouts and HTTP 429, 502, 503 and 504.
 The default two retries mean at most three attempts. Wait `ARCANE_RETRY_BASE_MS` before the first

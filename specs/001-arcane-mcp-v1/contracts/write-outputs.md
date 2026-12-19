@@ -9,29 +9,31 @@ limits apply. Never echo secret-bearing request content into a result or diagnos
 |---|---|
 | `project_create` | Created project ID and name; report the read-back status when available. |
 | `project_update` | Project ID and update confirmation; report the read-back status when available. |
-| `project_deploy`, `project_redeploy`, `project_pull` | Action, project ID, stream outcome, available activity ID and bounded redacted progress; after stream success report available running and service counts from read-back. |
+| `project_deploy`, `project_redeploy`, `project_pull` | Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back. |
 | `project_down`, `project_restart` | Action and project ID; report available runtime state from read-back. |
 | `project_destroy` | Project ID, the effective `removeFiles` and `removeVolumes` flags, confirmation and deletion verification result. |
 | `container_start`, `container_stop`, `container_restart`, `container_redeploy` | Action and container ID; report the observed read-back state when available. |
 | `container_create` | Created container ID and name; report the observed read-back state when available. |
 | `container_delete` | Container ID, effective `force` and `volumes` flags, ownership warning when applicable, confirmation and deletion verification result. |
 
-Read each newline-delimited JSON stream until the first terminal event. A `done: true` event
+Read each newline-delimited stream until the first terminal event. A JSON `done: true` event
 confirms success; a nonempty string `error` confirms failure. If both appear in one event, error
-takes precedence. Ignore malformed or nonterminal lines; never report success solely from HTTP
-200. EOF or timeout without a terminal event is an unknown outcome, not a confirmed write; include
-the first received activity ID if available. Ignore lines after the first terminal event.
+takes precedence. Nonterminal lines can be plain text or JSON: count them but never return or log
+their arbitrary content. Exclude activity-start and terminal events from the count. If a line
+exceeds `ARCANE_STREAM_LINE_MAX_BYTES`, stop reading and report unknown outcome. Never report
+success solely from HTTP 200. EOF or timeout without a terminal event is an unknown outcome, not
+a confirmed write; include the first received activity ID if available. Ignore lines after the
+first terminal event.
 
-Summarize at most `ARCANE_DEPLOY_PROGRESS_LIMIT` distinct progress messages, default 20. Retain
-the most recent occurrence of each message, ordered by that occurrence; a zero limit suppresses
-the summary. A successful write followed by a failed read-back reports the confirmed
+When `ARCANE_DEPLOY_PROGRESS_ENABLED` is true, report the count of nonterminal progress events;
+otherwise omit the count. A successful write followed by a failed read-back reports the confirmed
 write and warns that the resulting state is unknown. A post-delete 404 reports that Arcane no longer
 finds the ID in the selected environment; a successful post-delete read reports that the resource
 is still visible. Do not equate any of these cases.
 
 Write outputs reflect observed state rather than assuming a requested state was achieved.
-Progress and Arcane error details are redacted before being returned or logged. A truncated result
-must preserve mandatory warnings and disclose truncation within the configured byte limit.
+Arbitrary progress and Arcane error text are never returned or logged. A truncated result must
+preserve mandatory warnings and disclose truncation within the configured byte limit.
 
 For an unknown stream outcome, set MCP `isError: true` and state that the write outcome is unknown;
 do not suggest that the write is safe to repeat. For a confirmed write followed by a failed read-back
