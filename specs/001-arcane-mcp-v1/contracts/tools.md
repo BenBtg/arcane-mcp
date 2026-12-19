@@ -4,7 +4,8 @@
 Specification gate T067 in [tasks.md](../tasks.md) remains open; do not use this catalogue alone
 as an implementation-ready contract. Inputs are specified separately in
 [list-inputs.md](list-inputs.md), [read-inputs.md](read-inputs.md) and
-[write-inputs.md](write-inputs.md); minimum result information is in
+[write-inputs.md](write-inputs.md); [tool-inputs.md](tool-inputs.md) defines their shared input
+schema templates. Minimum result information is in
 [read-outputs.md](read-outputs.md) and [write-outputs.md](write-outputs.md). The machine-readable
 result is defined in [canonical-result.md](canonical-result.md); redaction rules are in
 [redaction.md](redaction.md).
@@ -93,7 +94,7 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
   upstream freeform title, detail and field-error text are not returned or logged. A matched
   permission is shown only if it is in the pinned allowlist. Client-side, transport and non-JSON
   failures use safe summaries; report an HTTP status when one was received, and never invent one.
-- Write tools append `Activity: <id>` when Arcane returns one.
+- Write tools report the available activity ID in the canonical result.
 - A confirmed write followed by failed read-back reports the confirmed write and warns that the
   resulting state is unknown; the write is not retried solely because read-back failed.
 

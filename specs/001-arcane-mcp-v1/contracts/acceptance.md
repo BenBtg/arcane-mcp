@@ -19,7 +19,8 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 - For write tools, check the minimum result information in [write-outputs.md](write-outputs.md),
   distinguishing confirmed writes from state read-back.
 - Assert the canonical machine-readable result in [canonical-result.md](canonical-result.md),
-  including agreement with the human text, redaction and configured limits.
+  including exact agreement with [human-rendering.md](human-rendering.md), redaction and
+  configured limits.
 - Compare all specified outcome fields and required information. Normalize only nondeterministic
   run-generated timestamps, durations and identifiers in audit or harness metadata; preserve their
   relationships across related requests and records. Fixture-supplied values, including timestamps
@@ -109,7 +110,7 @@ With the selected environment resolved to ID `env-1`, call `project_runtime` wit
 ```
 
 The MCP response is not an error and identifies `project-1`, `demo`, `running`, one running
-service of one, and service `web` with its image and status. Exact wording is not prescribed.
+service of one, and service `web` with its image and status. Its text follows the deterministic renderer.
 Any environment-discovery requests are accounted for separately from the target request.
 
 ### Confirmed container start with failed read-back

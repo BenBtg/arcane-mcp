@@ -27,11 +27,11 @@ JSON-string parts as JSON before comparing their values.
 
 `semanticValues` identifies data that the result must communicate: `source` is the zero-based
 exchange index followed by a colon and dot-separated path inside the mock JSON, and `value` is the
-expected semantic value. A compliant result may use different prose, field order or an equivalent
-human-readable representation, but must not substitute a different value. `minimumResult` is the
-applicable output-contract excerpt, not an exact text assertion. Compare `shown`, `total`, flags
+expected semantic value. A compliant result must not substitute a different value. `minimumResult`
+is the applicable output-contract excerpt, not an additional exact text assertion. Compare `shown`, `total`, flags
 and outcome fields semantically. `structuredContent` is the exact canonical expected object;
 compare JSON objects without regard to key order, but preserve array order and exact values.
+`expectedText` is the exact UTF-8 human-text rendering, including all newlines.
 Normalize a missing MCP `isError` to false. Unknown or absent totals must not be invented. Do not equate
 MCP protocol stdout with diagnostics in stdio mode. Apply the global forbidden-marker and
 mutating-request expectations to every scenario; never include synthetic secrets in test reports.
@@ -47,7 +47,7 @@ baseline exchange's request and response apply. `replaceExchange` is the zero-ba
 exchange to modify; `responses` provides successive attempt responses for that request in order,
 with `fromBaselineExchange` referencing an original response by index.
 
-`expectedRequestQuery`, `expectedRequestBody` and `expectedRequestMultipart` replace the
+`expectedRequestPath`, `expectedRequestQuery`, `expectedRequestBody` and `expectedRequestMultipart` replace the
 corresponding request expectation of `replaceExchange`, or exchange zero when it is omitted; an
 empty query means no query parameters. `responseFromBaseline` keeps the original response.
 `removeFromExchangeResponse` deletes the JSON Pointer from that exchange's mock JSON.
@@ -71,7 +71,9 @@ directory, and `@fixture/existing-directory` to an existing directory path, not 
 target mutation. `fail-record-append` allows startup, preflight and target exchanges, then fails the
 single audit-file append. The harness must use deterministic platform or test-runtime fault
 injection and record the technique; it must not inject a failure into the primary sink for these
-cases.
+file-failure cases. `faults.primaryAudit: fail-record-append` instead fails the primary record
+write after target exchanges while leaving the HTTP response channel usable; verify the process
+subsequently stops. No successful primary audit record is asserted in that case.
 
 Each edge `expected` replaces the baseline `expected` object; global expectations still apply.
 When an error, refusal or
@@ -85,6 +87,8 @@ on raw mock data. `structuredSubset` recursively compares the specified object p
 array values against canonical `structuredContent`; unspecified properties are checked against the
 canonical contract, not ignored as permitted extensions. `structuredAbsentPaths` contains JSON
 Pointers that must not exist in `structuredContent`. The other expectation fields remain mandatory.
+When no fixed `expectedText` is supplied, independently render the actual structured result using
+[human-rendering.md](../human-rendering.md) and require exact text equality.
 Retry-delay assertions use a
 controllable or measured clock and allow scheduling tolerance without changing the configured
 delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool

@@ -15,7 +15,13 @@ than choosing arbitrarily. `environment_list` is global and has no environment s
 
 Resolve a name to its ID before using it as a path segment. Validate and encode every resulting
 path segment; reject traversal, separators, encoded separators and malformed IDs before sending
-the operation request.
+the operation request. A selector, resource ID or project/container name must contain at least
+one character outside Unicode 15.1's `White_Space` set. A path segment must not contain `/`, `\`,
+C0/C1 control characters, or be exactly `.` or `..`. Also reject any segment that acquires one of
+those forbidden forms after repeatedly decoding valid `%HH` byte escapes until no further escape
+changes it. Interpret decoded bytes as UTF-8 and reject invalid UTF-8. Do not decode the accepted
+input when forwarding: percent-encode it once as a path segment. Bare or malformed percent
+sequences are treated as literal characters and encoded.
 
 ## Non-list inputs
 

@@ -29,8 +29,8 @@ contract.
 the tool-specific fields below. `warnings` is an array of unique codes, ordered as they appear
 below; `truncated` is a boolean. Unknown properties are not added to this envelope. Optional data
 fields that Arcane did not provide are omitted, not fabricated; explicit null is used only where
-this contract permits it. The human text may use different wording, but must communicate the
-same outcome, available data and warnings as the structured result.
+this contract permits it. Human text uses the exact renderer in
+[human-rendering.md](human-rendering.md) and communicates the same retained outcome, data and warnings.
 
 | Warning code | Meaning |
 |---|---|
@@ -68,8 +68,11 @@ tool truncation direction. Never expose a partial recognized secret at a boundar
 The configured byte limit applies separately to the concatenated MCP text content and to the
 UTF-8 encoding of the compact canonical JSON serialization of `structuredContent`. Canonical
 serialization sorts object keys lexicographically by Unicode code point, uses no insignificant
-whitespace, preserves non-ASCII characters, escapes JSON-required characters, and uses JSON
-safe-integer values. Select or shorten the shared data until **both** representations fit; do not
+whitespace, preserves non-ASCII scalar values, and does not escape `/`. Escape `"` and `\` with
+backslashes, use `\b`, `\f`, `\n`, `\r`, and `\t` for those controls, and encode other U+0000
+through U+001F controls as lowercase `\u00xx`. Integers use ordinary base-10 notation without
+leading zeros, exponent notation, or a negative zero; only JSON safe integers are allowed.
+Select or shorten the shared data until **both** representations fit; do not
 give the structured representation extra untruncated data. Warnings and the nonempty first-line
 result marker survive in text; `contractVersion`, `tool`, `outcome`, `warnings` and `truncated`
 survive in structured content. For a list, retain its empty `items`, `shown` and `total` metadata

@@ -1298,7 +1298,21 @@
           "tool": "container_logs",
           "outcome": "success",
           "truncated": true
-        }
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-token=[REDACTED]\n"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nLog:\nold-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-token=[REDACTED]\n"
       }
     },
     {
@@ -1377,7 +1391,21 @@
           "tool": "container_logs",
           "outcome": "success",
           "truncated": true
-        }
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "d-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-newest-end\n"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nLog:\nd-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-old-newest-end\n"
       }
     },
     {
@@ -1410,7 +1438,21 @@
           "tool": "container_logs",
           "outcome": "success",
           "truncated": true
-        }
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "oldest-start-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-n"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nLog:\noldest-start-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-new-n"
       }
     },
     {
@@ -6751,7 +6793,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -6800,7 +6843,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -6849,7 +6893,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -6898,7 +6943,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -6947,7 +6993,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -7002,7 +7049,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK environment_list\nData: {\"items\":[{\"id\":\"env-1\",\"name\":\"fixture-environment\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7065,7 +7113,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7128,7 +7177,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7191,7 +7241,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7254,7 +7305,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7317,7 +7369,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -7386,7 +7439,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7449,7 +7503,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7512,7 +7567,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7575,7 +7631,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7638,7 +7695,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7701,7 +7759,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7764,7 +7823,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7823,7 +7883,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7882,7 +7943,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -7941,7 +8003,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8000,7 +8063,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8059,7 +8123,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -8124,7 +8189,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8183,7 +8249,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8242,7 +8309,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8301,7 +8369,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8360,7 +8429,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8419,7 +8489,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_list\nData: {\"items\":[{\"id\":\"project-1\",\"name\":\"fixture-name\",\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8478,7 +8549,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8537,7 +8609,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8596,7 +8669,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8655,7 +8729,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8714,7 +8789,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -8779,7 +8855,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8838,7 +8915,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8897,7 +8975,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -8956,7 +9035,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK image_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"inUse\":false,\"repo\":\"fixture\",\"size\":1,\"tag\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9015,7 +9095,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9074,7 +9155,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9133,7 +9215,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9192,7 +9275,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9251,7 +9335,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -9316,7 +9401,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9375,7 +9461,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9434,7 +9521,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9493,7 +9581,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9552,7 +9641,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9611,7 +9701,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9670,7 +9761,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9729,7 +9821,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -9794,7 +9887,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9853,7 +9947,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"scope\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -9907,7 +10002,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -9961,7 +10057,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10015,7 +10112,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10069,7 +10167,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10123,7 +10222,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -10183,7 +10283,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10237,7 +10338,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10291,7 +10393,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10345,7 +10448,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       },
       "replaceResponseFields": {
         "exchange": 0,
@@ -10415,7 +10519,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK event_list\nData: {\"items\":[{\"id\":\"env-1\",\"severity\":\"fixture\",\"timestamp\":\"2026-01-01T00:00:00Z\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10472,7 +10577,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK event_list\nData: {\"items\":[{\"id\":\"env-1\",\"severity\":\"fixture\",\"timestamp\":\"2026-01-01T00:00:00Z\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -10523,7 +10629,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_counts\nData: {\"runningContainers\":1,\"stoppedContainers\":1,\"totalContainers\":1,\"unhealthyContainers\":1,\"updatesAvailable\":1}\n"
       }
     },
     {
@@ -10574,7 +10681,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_counts\nData: {\"runningContainers\":1,\"stoppedContainers\":1,\"totalContainers\":1,\"unhealthyContainers\":1,\"updatesAvailable\":1}\n"
       }
     },
     {
@@ -10625,7 +10733,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_get\nData: {\"id\":\"activity-1\",\"messageCount\":1,\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}\n"
       }
     },
     {
@@ -10694,7 +10803,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_get\nData: {\"containersList\":[{\"endpointId\":\"fixture\",\"id\":\"fixture\",\"ipv4Address\":\"fixture\",\"ipv6Address\":\"fixture\",\"macAddress\":\"fixture\",\"name\":\"fixture\"}],\"driver\":\"fixture\",\"id\":\"network-1\",\"name\":\"fixture-name\",\"scope\":\"fixture\"}\n"
       }
     },
     {
@@ -10763,7 +10873,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK network_get\nData: {\"containersList\":[{\"endpointId\":\"fixture\",\"id\":\"fixture\",\"ipv4Address\":\"fixture\",\"ipv6Address\":\"fixture\",\"macAddress\":\"fixture\",\"name\":\"fixture\"}],\"driver\":\"fixture\",\"id\":\"network-1\",\"name\":\"fixture-name\",\"scope\":\"fixture\"}\n"
       }
     },
     {
@@ -10813,7 +10924,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_deploy\nData: {\"action\":\"project_deploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -10863,7 +10975,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_deploy\nData: {\"action\":\"project_deploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -10913,7 +11026,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_deploy\nData: {\"action\":\"project_deploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -10963,7 +11077,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_redeploy\nData: {\"action\":\"project_redeploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -11013,7 +11128,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_redeploy\nData: {\"action\":\"project_redeploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -11063,7 +11179,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_redeploy\nData: {\"action\":\"project_redeploy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"running\"},\"progressEvents\":1,\"resourceId\":\"project-1\",\"streamOutcome\":\"success\"}\n"
       }
     },
     {
@@ -11110,7 +11227,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_create\nData: {\"action\":\"container_create\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"running\":true,\"status\":\"running\"},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11157,7 +11275,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_create\nData: {\"action\":\"container_create\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"running\":true,\"status\":\"running\"},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11202,7 +11321,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_create\nData: {\"action\":\"container_create\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"running\":true,\"status\":\"running\"},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11247,7 +11367,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_create\nData: {\"action\":\"container_create\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"running\":true,\"status\":\"running\"},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11288,7 +11409,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_create\nData: {\"action\":\"container_create\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"running\":true,\"status\":\"running\"},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11346,7 +11468,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_create\nData: {\"action\":\"project_create\",\"activityId\":\"activity-1\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11398,7 +11521,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_create\nData: {\"action\":\"project_create\",\"activityId\":\"activity-1\",\"confirmed\":true,\"name\":\"fixture-name\",\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11440,7 +11564,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_destroy\nData: {\"action\":\"project_destroy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"deletionReadBack\":\"not-found\",\"effectiveFlags\":{\"removeFiles\":true,\"removeVolumes\":false},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11482,7 +11607,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_destroy\nData: {\"action\":\"project_destroy\",\"activityId\":\"activity-1\",\"confirmed\":true,\"deletionReadBack\":\"not-found\",\"effectiveFlags\":{\"removeFiles\":false,\"removeVolumes\":true},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11529,7 +11655,8 @@
             "project-managed"
           ],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_delete\nWARNING: The container is managed by a project.\nData: {\"action\":\"container_delete\",\"activityId\":\"activity-1\",\"confirmed\":true,\"deletionReadBack\":\"not-found\",\"effectiveFlags\":{\"force\":true,\"volumes\":false},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11576,7 +11703,8 @@
             "project-managed"
           ],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_delete\nWARNING: The container is managed by a project.\nData: {\"action\":\"container_delete\",\"activityId\":\"activity-1\",\"confirmed\":true,\"deletionReadBack\":\"not-found\",\"effectiveFlags\":{\"force\":false,\"volumes\":true},\"resourceId\":\"container-1\"}\n"
       }
     },
     {
@@ -11624,7 +11752,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_update\nData: {\"action\":\"project_update\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11672,7 +11801,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK project_update\nData: {\"action\":\"project_update\",\"activityId\":\"activity-1\",\"confirmed\":true,\"observedState\":{\"runningCount\":1,\"serviceCount\":1,\"status\":\"fixture\"},\"resourceId\":\"project-1\"}\n"
       }
     },
     {
@@ -11704,7 +11834,8 @@
         },
         "mustNotContain": [
           "fixture log line one"
-        ]
+        ],
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\nfixture log line two\n"
       }
     },
     {
@@ -11767,7 +11898,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -11830,7 +11962,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -11889,7 +12022,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK volume_list\nData: {\"items\":[{\"driver\":\"fixture\",\"id\":\"fixture-id\",\"inUse\":false,\"name\":\"fixture-name\",\"size\":1}],\"shown\":1,\"total\":1}\n"
       }
     },
     {
@@ -11943,7 +12077,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK activity_list\nData: {\"items\":[{\"id\":\"fixture-id\",\"startedAt\":\"2026-01-01T00:00:00Z\",\"status\":\"fixture\",\"type\":\"fixture\"}],\"shown\":1,\"total\":null}\n"
       }
     },
     {
@@ -11994,7 +12129,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_counts\nData: {\"runningContainers\":1,\"stoppedContainers\":1,\"totalContainers\":1,\"unhealthyContainers\":1,\"updatesAvailable\":1}\n"
       }
     },
     {
@@ -12045,7 +12181,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_counts\nData: {\"runningContainers\":1,\"stoppedContainers\":1,\"totalContainers\":1,\"unhealthyContainers\":1,\"updatesAvailable\":1}\n"
       }
     },
     {
@@ -12299,7 +12436,8 @@
           },
           "warnings": [],
           "truncated": false
-        }
+        },
+        "expectedText": "OK container_list\nData: {\"items\":[{\"id\":\"container-1\",\"image\":\"fixture\",\"names\":[\"fixture\"],\"state\":\"fixture\",\"status\":\"fixture\"}],\"shown\":1,\"total\":6}\n"
       }
     },
     {
@@ -12460,6 +12598,592 @@
           "outcome": "success",
           "truncated": false
         }
+      }
+    },
+    {
+      "id": "path-double-encoded-separator",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "one%252Ftwo"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "path-encoded-traversal",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "%2e%2e"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "path-invalid-utf8-escape",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "%FF"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "path-control-character",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "part\u0000part"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "path-unicode-blank",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "  "
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "path-valid-space",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "container name"
+      },
+      "expectedRequestPath": "/agents/env-1/containers/container%20name",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/id": "container name"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container `id`, `name`, `image` and `state`; redact secret-bearing configuration.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "container name"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.state",
+            "value": {
+              "running": false,
+              "status": "fixture"
+            }
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container name",
+            "name": "fixture-name",
+            "image": "fixture",
+            "state": {
+              "running": false,
+              "status": "fixture"
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_get\nData: {\"id\":\"container name\",\"image\":\"fixture\",\"name\":\"fixture-name\",\"state\":{\"running\":false,\"status\":\"fixture\"}}\n"
+      }
+    },
+    {
+      "id": "path-valid-literal-percent",
+      "base": "container_get-success",
+      "input": {
+        "containerId": "container%2g"
+      },
+      "expectedRequestPath": "/agents/env-1/containers/container%252g",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/id": "container%2g"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container `id`, `name`, `image` and `state`; redact secret-bearing configuration.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "container%2g"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.state",
+            "value": {
+              "running": false,
+              "status": "fixture"
+            }
+          }
+        ],
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container%2g",
+            "name": "fixture-name",
+            "image": "fixture",
+            "state": {
+              "running": false,
+              "status": "fixture"
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        },
+        "expectedText": "OK container_get\nData: {\"id\":\"container%2g\",\"image\":\"fixture\",\"name\":\"fixture-name\",\"state\":{\"running\":false,\"status\":\"fixture\"}}\n"
+      }
+    },
+    {
+      "id": "config-negative-lines",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "-1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-fractional-lines",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "1.5"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-unsafe-integer",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_GET_RETRIES": "9007199254740992"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-line-default-exceeds-max",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_LOG_MAX_LINES": "1"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-retry-max-below-base",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_RETRY_BASE_MS": "1000",
+        "ARCANE_RETRY_MAX_MS": "500"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-stream-line-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-timeout-zero",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_REQUEST_TIMEOUT_S": "0"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-output-exceeds-bound",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "MCP_OUTPUT_MAX_BYTES": "1024",
+        "MCP_TOOL_OUTPUT_BYTES": "1024",
+        "MCP_LOG_OUTPUT_BYTES": "1025"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "config-unknown-setting",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_UNKNOWN_FIXTURE": "synthetic-api-key"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
+      "id": "logs-exact-byte-limit",
+      "base": "container_logs-success",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "newest"
+      },
+      "replaceExchange": 0,
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": false,
+        "validUtf8": true,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "id": "logs-one-byte-over-limit",
+      "base": "container_logs-success",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "newest"
+      },
+      "replaceExchange": 0,
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "validUtf8": true,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nLog:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "id": "logs-multibyte-byte-boundary",
+      "base": "container_logs-success",
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "newest"
+      },
+      "replaceExchange": 0,
+      "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé終\n",
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "validUtf8": true,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé終\n"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nLog:\néééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé終\n"
+      }
+    },
+    {
+      "id": "single-character-env-secret",
+      "base": "project_compose-success",
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/data/composeContent": "x|x",
+          "/data/envContent": "SECRET=x\nEMPTY=\n"
+        }
+      },
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "composeContent": "[REDACTED]|[REDACTED]",
+            "envKeys": ["SECRET", "EMPTY"]
+          },
+          "warnings": ["best-effort"],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "http-primary-audit-failure-read",
+      "base": "container_list-success",
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_TOKEN": "synthetic-http-token"
+      },
+      "faults": {
+        "primaryAudit": "fail-record-append"
+      },
+      "expected": {
+        "isError": true,
+        "processStopped": true,
+        "targetRequests": 1,
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "audit"
+          },
+          "warnings": ["audit-failure"]
+        }
+      }
+    },
+    {
+      "id": "http-primary-audit-failure-confirmed-write",
+      "base": "container_start-success",
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_TOKEN": "synthetic-http-token"
+      },
+      "faults": {
+        "primaryAudit": "fail-record-append"
+      },
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "processStopped": true,
+        "targetRequests": 2,
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "confirmed": true,
+            "resourceId": "container-1"
+          },
+          "warnings": ["audit-failure"]
+        }
+      }
+    },
+    {
+      "id": "list-whole-item-over-limit",
+      "base": "container_list-success",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1024",
+        "MCP_TOOL_TRUNCATION": "oldest"
+      },
+      "repeatResponseText": {
+        "exchange": 0,
+        "pointer": "/data/0/names/0",
+        "text": "n",
+        "count": 2000
+      },
+      "expected": {
+        "isError": false,
+        "shown": 0,
+        "total": 1,
+        "truncated": true,
+        "maxUtf8Bytes": 1024,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [],
+            "shown": 0,
+            "total": 1
+          },
+          "warnings": [
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK container_list\nWARNING: The result was truncated.\nData: {\"items\":[],\"shown\":0,\"total\":1}\n"
+      }
+    },
+    {
+      "id": "compose-oldest-exact-truncation",
+      "base": "project_compose-success",
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1024",
+        "MCP_TOOL_TRUNCATION": "oldest"
+      },
+      "repeatResponseText": {
+        "exchange": 0,
+        "pointer": "/data/composeContent",
+        "text": "x",
+        "count": 2000
+      },
+      "expected": {
+        "isError": false,
+        "truncated": true,
+        "maxUtf8Bytes": 1024,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {
+            "composeContent": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "warnings": [
+            "best-effort",
+            "truncated"
+          ],
+          "truncated": true
+        },
+        "expectedText": "OK project_compose\nWARNING: Unknown or transformed secrets may remain.\nWARNING: The result was truncated.\nCompose:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nEnvironment keys: unavailable\n"
       }
     }
   ]

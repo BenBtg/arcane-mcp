@@ -26,5 +26,8 @@ already unknown, also adding `audit-failure`.
 The primary sink itself can fail, so durable emission cannot be guaranteed in that circumstance.
 Do not silently continue after detecting its failure: attempt a fixed safe diagnostic and an
 `audit-failure` result if the response channel is still usable, refuse subsequent mutations, and
-stop the process. A failure to write a diagnostic cannot be treated as proof that one was emitted.
+stop the process. When that channel is usable, deliver the result before stopping and apply the same
+outcome rule as for a file failure:
+return a safe audit error for a read, retain an already-confirmed write, and retain an unknown
+write outcome. A failure to write a diagnostic cannot be treated as proof that one was emitted.
 No sink failure is permission to retry a non-GET Arcane request.

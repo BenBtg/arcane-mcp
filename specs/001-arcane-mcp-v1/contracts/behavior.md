@@ -71,12 +71,12 @@ Best-effort unstructured redaction and its limitations are documented in
 [redaction.md](redaction.md); `.env` field values are always redacted.
 
 Reserve the first-line result and required warnings and truncation notice inside the applicable
-configured byte limit. Retain the newest or oldest remaining text as configured, without splitting
-a UTF-8 character. If the full first line cannot fit, shorten it at a UTF-8 boundary to a nonempty
-result marker and disclose truncation. For lists, report the count of items actually visible after
-truncation; do not claim a partial item was fully shown. If there is insufficient space to show
-any item, report zero shown. An unavailable Arcane total stays unknown. No limit changes stored
-Arcane data.
+configured byte limit. Retain the newest or oldest remaining content as configured, without
+splitting a UTF-8 character. [human-rendering.md](human-rendering.md) specifies the common text
+renderer and exact bounded selection algorithm. For lists, report the count of items actually
+visible after truncation; do not claim a partial item was fully shown. If there is insufficient
+space to show any item, report zero shown. An unavailable Arcane total stays unknown. No limit
+changes stored Arcane data.
 
 ## Planned boundary checks
 
