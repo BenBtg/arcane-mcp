@@ -4,6 +4,14 @@ These are synthetic, implementation-neutral test data, not a server or a test ha
 set is incomplete: T067 and T068 remain open, and the scenarios below do not replace the full
 edge-case and secret-leak matrices in the contracts and tasks.
 
+`fixture.schema.json` is the JSON Schema Draft 2020-12 structural schema for both fixture files.
+Validation against it is necessary but not sufficient: scenario IDs must be unique across both
+files; each edge base and every exchange reference must exist; JSON Pointers must resolve before
+replacement or removal; and a scenario must not specify conflicting replacements for the same
+request or response. Requests and successful responses must also be checked against the pinned
+OpenAPI and applicable source-backed exceptions. Do not treat successful schema validation as
+evidence that the contract, scenario coverage or implementation is complete.
+
 ## Baseline
 
 `baseline.json` supplies one success scenario for each tool, default settings, auxiliary discovery
@@ -20,7 +28,9 @@ exchange index followed by a colon and dot-separated path inside the mock JSON, 
 expected semantic value. A compliant result may use different prose, field order or an equivalent
 human-readable representation, but must not substitute a different value. `minimumResult` is the
 applicable output-contract excerpt, not an exact text assertion. Compare `shown`, `total`, flags
-and outcome fields semantically. Unknown or absent totals must not be invented. Do not equate
+and outcome fields semantically. `structuredContent` is the exact canonical expected object;
+compare JSON objects without regard to key order, but preserve array order and exact values.
+Normalize a missing MCP `isError` to false. Unknown or absent totals must not be invented. Do not equate
 MCP protocol stdout with diagnostics in stdio mode. Apply the global forbidden-marker and
 mutating-request expectations to every scenario; never include synthetic secrets in test reports.
 
@@ -56,7 +66,11 @@ target attempts, mutation attempts and read-back attempts from auxiliary discove
 attempts of the same exchange. `mustNotContain` applies independently to tool responses,
 diagnostics and audit. `sanitizedText` is the expected returned content before notices;
 `containsText` checks retained content rather than layout. Check configured byte limits on the
-complete MCP text including notices, not on raw mock data. Retry-delay assertions use a
+complete MCP text including notices and the canonical structured representation separately, not
+on raw mock data. `structuredSubset` recursively compares the specified object properties and
+array values against canonical `structuredContent`; unspecified properties are checked against the
+canonical contract, not ignored as permitted extensions. The other expectation fields remain
+mandatory. Retry-delay assertions use a
 controllable or measured clock and allow scheduling tolerance without changing the configured
 delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool
 discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured

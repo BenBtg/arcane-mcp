@@ -18,10 +18,13 @@ Recognize nonempty configured credentials and nonempty values from `.env` or con
 arguments in the current call as known secrets. Also recognize values successfully parsed from
 `.env` fields returned by Arcane in that call, including quoted and multiline values. Always
 suppress the entire returned `.env` field if parsing fails; other unstructured content remains
-subject to the documented best-effort policy. Exact occurrences of known values are masked wherever
-they occur in a response, diagnostic or audit record; do not retain values beyond the call merely
+subject to the documented best-effort policy. Mask exact occurrences in caller- or upstream-derived
+strings in a response, diagnostic or audit record; do not retain values beyond the call merely
 for detection. An empty value is not used as a global substring pattern. Short values may cause
-false positives; confidentiality takes precedence over preserving matching text.
+false positives; confidentiality takes precedence over preserving matching data. Fixed protocol
+and schema keys, fixed allowlisted codes and numeric or boolean values are not scanned as strings:
+a credential can coincidentally equal a required constant or a public count, and changing those
+constants would make the protocol unparsable. Never insert an actual credential into a fixed label.
 
 ## Minimum best-effort recognition
 

@@ -146,7 +146,25 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -195,7 +213,20 @@
             "value": "https://fixture.invalid/"
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "environment_get",
+          "outcome": "success",
+          "data": {
+            "id": "env-1",
+            "name": "fixture-environment",
+            "status": "fixture",
+            "apiUrl": "https://fixture.invalid/"
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -256,7 +287,19 @@
             "value": "3.4.0"
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "success",
+          "data": {
+            "serverVersion": "3.4.0",
+            "environmentVersion": "3.4.0",
+            "pinnedVersion": "3.4.0"
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -367,7 +410,29 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "container-1",
+                "names": [
+                  "fixture"
+                ],
+                "image": "fixture",
+                "state": "fixture",
+                "status": "fixture"
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -462,7 +527,23 @@
             }
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "data": {
+            "id": "container-1",
+            "name": "fixture-name",
+            "image": "fixture",
+            "state": {
+              "running": false,
+              "status": "fixture"
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -516,7 +597,21 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_counts",
+          "outcome": "success",
+          "data": {
+            "totalContainers": 1,
+            "runningContainers": 1,
+            "stoppedContainers": 1,
+            "unhealthyContainers": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -564,7 +659,23 @@
         "numericPpid": 1,
         "mustNotContain": [
           "fixture-private-command"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_processes",
+          "outcome": "success",
+          "data": {
+            "processCount": 1,
+            "processes": [
+              {
+                "pid": 123,
+                "ppid": 1
+              }
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -595,7 +706,19 @@
           "fixture log line one",
           "fixture log line two"
         ],
-        "requiresBestEffortWarning": true
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "fixture log line one\nfixture log line two\n"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        }
       }
     },
     {
@@ -694,7 +817,27 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "project-1",
+                "name": "fixture-name",
+                "status": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -784,7 +927,21 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_get",
+          "outcome": "success",
+          "data": {
+            "id": "project-1",
+            "name": "fixture-name",
+            "status": "fixture",
+            "runningCount": 1,
+            "serviceCount": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -851,7 +1008,7 @@
       ],
       "expected": {
         "isError": false,
-        "minimumResult": "`composeContent` after best-effort redaction, redacted `envContent` values and the mandatory warning.",
+        "minimumResult": "`composeContent` after best-effort redaction, `.env` variable names when safely parsed, and the mandatory warning; never return `.env` values or comments.",
         "semanticValues": [
           {
             "source": "0:data.composeContent",
@@ -862,7 +1019,22 @@
         "mustNotContain": [
           "synthetic-fixture-secret"
         ],
-        "requiresBestEffortWarning": true
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success",
+          "data": {
+            "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+            "envKeys": [
+              "SECRET"
+            ]
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        }
       }
     },
     {
@@ -962,7 +1134,28 @@
             ]
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_runtime",
+          "outcome": "success",
+          "data": {
+            "id": "project-1",
+            "name": "fixture-name",
+            "status": "fixture",
+            "runningCount": 1,
+            "serviceCount": 1,
+            "runtimeServices": [
+              {
+                "image": "fixture",
+                "name": "fixture",
+                "status": "fixture"
+              }
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1016,7 +1209,21 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_counts",
+          "outcome": "success",
+          "data": {
+            "totalProjects": 1,
+            "runningProjects": 1,
+            "stoppedProjects": 1,
+            "archivedProjects": 1,
+            "updatesAvailable": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1126,7 +1333,27 @@
         "auditRecords": 1,
         "mustNotContain": [
           "fixture-private-update"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_updates",
+          "outcome": "success",
+          "data": {
+            "id": "project-1",
+            "name": "fixture-name",
+            "updateInfo": {
+              "status": "fixture",
+              "imageCount": 1,
+              "checkedImageCount": 1,
+              "imagesWithUpdates": 1,
+              "imagesNotPulled": 1,
+              "errorCount": 1,
+              "hasUpdate": false
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1212,7 +1439,27 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "repo": "fixture",
+                "tag": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1308,7 +1555,23 @@
             "value": "fixture"
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_get",
+          "outcome": "success",
+          "data": {
+            "id": "image-1",
+            "repoTags": [
+              "fixture"
+            ],
+            "size": 1,
+            "os": "fixture",
+            "architecture": "fixture"
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1357,7 +1620,20 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "image_update_summary",
+          "outcome": "success",
+          "data": {
+            "totalImages": 1,
+            "imagesWithUpdates": 1,
+            "digestUpdates": 1,
+            "errorsCount": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1434,7 +1710,27 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "size": 1,
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1501,7 +1797,22 @@
             "value": false
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_get",
+          "outcome": "success",
+          "data": {
+            "id": "volume-1",
+            "name": "volume-1",
+            "driver": "fixture",
+            "mountpoint": "fixture",
+            "size": 1,
+            "inUse": false
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1546,7 +1857,20 @@
             ]
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "volume_usage",
+          "outcome": "success",
+          "data": {
+            "inUse": false,
+            "containers": [
+              "fixture"
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1623,7 +1947,27 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": 1
+        "total": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "name": "fixture-name",
+                "driver": "fixture",
+                "scope": "fixture",
+                "inUse": false
+              }
+            ],
+            "shown": 1,
+            "total": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1713,7 +2057,30 @@
             ]
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "network_get",
+          "outcome": "success",
+          "data": {
+            "id": "network-1",
+            "name": "fixture-name",
+            "driver": "fixture",
+            "scope": "fixture",
+            "containersList": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1875,7 +2242,21 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "system_docker_info",
+          "outcome": "success",
+          "data": {
+            "ServerVersion": "fixture",
+            "OperatingSystem": "fixture",
+            "Architecture": "fixture",
+            "NCPU": 1,
+            "MemTotal": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1924,7 +2305,20 @@
             "value": 1
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "system_disk_usage",
+          "outcome": "success",
+          "data": {
+            "unusedImagesBytes": 1,
+            "buildCacheBytes": 1,
+            "unusedVolumesBytes": 1,
+            "stoppedContainersBytes": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -1985,7 +2379,26 @@
         ],
         "auditRecords": 1,
         "shown": 1,
-        "total": "unknown"
+        "total": "unknown",
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "fixture-id",
+                "type": "fixture",
+                "status": "fixture",
+                "startedAt": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2052,7 +2465,21 @@
         "messageCount": 1,
         "mustNotContain": [
           "fixture-private-activity"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "activity_get",
+          "outcome": "success",
+          "data": {
+            "id": "activity-1",
+            "type": "fixture",
+            "status": "fixture",
+            "startedAt": "2026-01-01T00:00:00Z",
+            "messageCount": 1
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2110,7 +2537,26 @@
         "total": "unknown",
         "mustNotContain": [
           "fixture-private-event"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success",
+          "data": {
+            "items": [
+              {
+                "id": "env-1",
+                "type": "fixture",
+                "severity": "fixture",
+                "timestamp": "2026-01-01T00:00:00Z"
+              }
+            ],
+            "shown": 1,
+            "total": null
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2173,7 +2619,27 @@
             }
           }
         ],
-        "auditRecords": 1
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "vulnerability_summary",
+          "outcome": "success",
+          "data": {
+            "totalImages": 1,
+            "scannedImages": 1,
+            "actionableCount": 1,
+            "summary": {
+              "critical": 1,
+              "high": 1,
+              "low": 1,
+              "medium": 1,
+              "total": 1,
+              "unknown": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2296,7 +2762,25 @@
         },
         "mustNotContain": [
           "synthetic-fixture-secret"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2488,7 +2972,24 @@
         },
         "mustNotContain": [
           "synthetic-fixture-secret"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_update",
+            "confirmed": true,
+            "observedState": {
+              "status": "fixture",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -2597,6 +3098,26 @@
           "status": "running",
           "runningCount": 1,
           "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_deploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -2706,6 +3227,26 @@
           "status": "running",
           "runningCount": 1,
           "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_redeploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_redeploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -2815,6 +3356,26 @@
           "status": "running",
           "runningCount": 1,
           "serviceCount": 1
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_pull",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_pull",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            },
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -2914,7 +3475,24 @@
         },
         "mustNotContain": [
           "synthetic-fixture-secret"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_down",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_down",
+            "confirmed": true,
+            "observedState": {
+              "status": "stopped",
+              "runningCount": 0,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -3013,7 +3591,24 @@
         },
         "mustNotContain": [
           "synthetic-fixture-secret"
-        ]
+        ],
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_restart",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "runningCount": 1,
+              "serviceCount": 1
+            }
+          },
+          "warnings": [],
+          "truncated": false
+        }
       }
     },
     {
@@ -3071,6 +3666,23 @@
         "effectiveFlags": {
           "removeFiles": false,
           "removeVolumes": false
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "project-1",
+            "action": "project_destroy",
+            "confirmed": true,
+            "effectiveFlags": {
+              "removeFiles": false,
+              "removeVolumes": false
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3172,6 +3784,22 @@
         "observedState": {
           "status": "running",
           "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_start",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3273,6 +3901,22 @@
         "observedState": {
           "status": "exited",
           "running": false
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_stop",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_stop",
+            "confirmed": true,
+            "observedState": {
+              "status": "exited",
+              "running": false
+            }
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3374,6 +4018,22 @@
         "observedState": {
           "status": "running",
           "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_restart",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_restart",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3515,6 +4175,22 @@
         "observedState": {
           "status": "running",
           "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_redeploy",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_redeploy",
+            "confirmed": true,
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3621,6 +4297,23 @@
         "observedState": {
           "status": "running",
           "running": true
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_create",
+            "confirmed": true,
+            "name": "fixture-name",
+            "observedState": {
+              "status": "running",
+              "running": true
+            }
+          },
+          "warnings": [],
+          "truncated": false
         }
       }
     },
@@ -3744,6 +4437,25 @@
         "effectiveFlags": {
           "force": false,
           "volumes": false
+        },
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "success",
+          "data": {
+            "resourceId": "container-1",
+            "action": "container_delete",
+            "confirmed": true,
+            "effectiveFlags": {
+              "force": false,
+              "volumes": false
+            },
+            "deletionReadBack": "not-found"
+          },
+          "warnings": [
+            "project-managed"
+          ],
+          "truncated": false
         }
       }
     }

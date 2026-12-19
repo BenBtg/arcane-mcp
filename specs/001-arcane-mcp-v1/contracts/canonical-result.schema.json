@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane-mcp.invalid/spec/canonical-result.schema.json",
+  "title": "Arcane MCP canonical tool result envelope (draft)",
+  "type": "object",
+  "required": ["contractVersion", "tool", "outcome", "data", "warnings", "truncated"],
+  "properties": {
+    "contractVersion": {"const": "1"},
+    "tool": {"type": "string", "minLength": 1},
+    "outcome": {
+      "enum": ["success", "error", "confirmed-state-unknown", "still-visible", "write-outcome-unknown"]
+    },
+    "data": {"type": "object"},
+    "warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "best-effort",
+          "env-unparsed",
+          "version-mismatch",
+          "project-managed",
+          "ownership-unknown",
+          "state-unknown",
+          "still-visible",
+          "write-outcome-unknown",
+          "truncated"
+        ]
+      }
+    },
+    "truncated": {"type": "boolean"}
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"truncated": {"const": true}}},
+      "then": {"properties": {"warnings": {"contains": {"const": "truncated"}}}},
+      "else": {"properties": {"warnings": {"not": {"contains": {"const": "truncated"}}}}}
+    }
+  ]
+}

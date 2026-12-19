@@ -18,6 +18,8 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
   subject to redaction and disclosed truncation.
 - For write tools, check the minimum result information in [write-outputs.md](write-outputs.md),
   distinguishing confirmed writes from state read-back.
+- Assert the canonical machine-readable result in [canonical-result.md](canonical-result.md),
+  including agreement with the human text, redaction and configured limits.
 - Compare all specified outcome fields and required information. Normalize only explicitly
   identified nondeterministic timestamps, durations and generated identifiers; preserve their
   relationships across related requests and records. Exact strings and formats required by a
@@ -35,7 +37,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Environment | Use a single environment, an explicit or configured ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows [read-inputs.md](read-inputs.md); ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid path inputs are rejected before the target Arcane operation; valid path segments are encoded. Environment discovery requests are distinct. |
 | Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, configured bounds and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. |
-| Output limits | Use default and non-default byte limits, upper bounds and truncation directions; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and first-line result, retains content from the selected direction and discloses truncation; invalid configurations fail startup. |
+| Output limits | Use default and non-default byte limits, upper bounds and truncation directions; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Each text and canonical structured representation stays within its configured limit after redaction, reflects the same retained data and warnings, retains content from the selected direction and discloses truncation; invalid configurations fail startup. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | Surface status and any exactly matched allowlisted permission, but no arbitrary upstream detail; no success is reported. |
 | Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-GET requests are never retried automatically. |
 | Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with `isError: false` and a warning that resulting state is unknown; do not repeat the write. |

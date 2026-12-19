@@ -296,18 +296,20 @@ health check passes; the portal lists the tools.
 **Security**
 
 - **FR-050**: Secrets (Arcane API key, client credentials, `.env` values, registry passwords) MUST
-  not appear in server logs, structured tool output or audit records; `.env` field values MUST always
-  be redacted. Unstructured container logs and Compose content are shared through MCP with
-  best-effort redaction and a warning; unknown secrets may remain. This does not alter Arcane's own
-  logs.
+  not appear in server logs, audit records or structured metadata; `.env` field values MUST always
+  be redacted. Container-log and Compose text, including when represented in structured MCP
+  results, is shared with best-effort redaction and a warning; unknown secrets may remain. This
+  does not alter Arcane's own logs.
 - **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
 - **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
   explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.
 - **FR-053**: Every tool call MUST produce one structured audit record (time, client, tool,
   redacted arguments, outcome, duration, Arcane activity ID when present) written to stderr in
   stdio mode or stdout in HTTP mode and, optionally, a file. Stdio stdout is reserved for MCP.
-- **FR-054**: Every tool result MUST respect its configured finite limit on UTF-8 bytes of MCP text,
-  including mandatory warnings and truncation notices, after redaction. The default limit is
+- **FR-054**: Every tool result MUST respect its configured finite limit separately for UTF-8 MCP
+  text and the canonical UTF-8 JSON representation of `structuredContent`, including mandatory
+  warnings and truncation notices, after redaction. Both representations reflect the same bounded
+  and redacted data. The default limit is
   262,144 bytes for log results and for other tool results. The operator can configure each limit
   and their upper bound; the upper bound defaults to 1,048,576 bytes. Truncation MUST be disclosed
   and MUST NOT modify Arcane's stored logs.
@@ -317,6 +319,9 @@ health check passes; the portal lists the tools.
   startup. Redaction and its warnings cannot be disabled by these settings.
 - **FR-056**: The truncation direction for other tool results MUST be configurable, defaulting to
   retaining the beginning of the result. Mandatory notices and the first-line result remain visible.
+- **FR-057**: Each tool result MUST include both human-readable text and a canonical machine-readable
+  `structuredContent` object with the same outcome, data and warnings, as defined in
+  [canonical-result.md](contracts/canonical-result.md).
 
 **Quality & distribution**
 

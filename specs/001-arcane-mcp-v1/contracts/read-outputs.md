@@ -23,7 +23,7 @@ truncation disclosure. For each item actually shown, report the fields below whe
 | `container_logs` | Selected log text with the mandatory best-effort warning and truncation disclosure when applicable. |
 | `project_list` | Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`. |
 | `project_get` | Project `id`, `name`, `status`, `runningCount` and `serviceCount`; do not expose `.env` field values. |
-| `project_compose` | `composeContent` after best-effort redaction, redacted `envContent` values and the mandatory warning. |
+| `project_compose` | `composeContent` after best-effort redaction, `.env` variable names when safely parsed, and the mandatory warning; never return `.env` values or comments. |
 | `project_runtime` | Project `id`, `name`, `status`, running and service counts, and each runtime service's `name`, `image` and `status`. |
 | `project_counts` | `totalProjects`, `runningProjects`, `stoppedProjects`, `archivedProjects` and `updatesAvailable`. |
 | `project_updates` | Project identity and available `updateInfo` status, image counts, error count and `hasUpdate`; distinguish no update information from a confirmed absence of updates. Do not return `errorMessage`. |

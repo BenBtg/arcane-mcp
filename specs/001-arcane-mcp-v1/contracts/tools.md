@@ -5,8 +5,9 @@ Specification gate T067 in [tasks.md](../tasks.md) remains open; do not use this
 as an implementation-ready contract. Inputs are specified separately in
 [list-inputs.md](list-inputs.md), [read-inputs.md](read-inputs.md) and
 [write-inputs.md](write-inputs.md); minimum result information is in
-[read-outputs.md](read-outputs.md) and [write-outputs.md](write-outputs.md). Redaction rules are
-in [redaction.md](redaction.md).
+[read-outputs.md](read-outputs.md) and [write-outputs.md](write-outputs.md). The machine-readable
+result is defined in [canonical-result.md](canonical-result.md); redaction rules are in
+[redaction.md](redaction.md).
 
 The shared catalogue for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
 permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
@@ -91,7 +92,7 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 - Arcane HTTP failures return `isError: true` with the HTTP status and a safe fixed summary;
   upstream freeform title, detail and field-error text are not returned or logged. A matched
   permission is shown only if it is in the pinned allowlist. Client-side, transport and non-JSON
-  failures use safe summaries and must not invent an Arcane status.
+  failures use safe summaries; report an HTTP status when one was received, and never invent one.
 - Write tools append `Activity: <id>` when Arcane returns one.
 - A confirmed write followed by failed read-back reports the confirmed write and warns that the
   resulting state is unknown; the write is not retried solely because read-back failed.
@@ -99,11 +100,11 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 ## Configurable output limits
 
 The tool returns recent lines from Arcane's log download. The default line count is 200 and the
-default maximum is 2,000, both configurable. MCP text in each tool result, including mandatory
-notices, is limited after redaction to a configurable number of UTF-8 bytes; the default is 262,144
-bytes for log results and 262,144 bytes for other results. JSON serialization and protocol framing
-are excluded from this measurement. The configurable upper bound for both limits defaults to
-1,048,576 bytes. See [config.md](config.md) for validation.
+default maximum is 2,000, both configurable. Each tool result's MCP text and canonical structured
+representation is limited separately after redaction to a configurable number of UTF-8 bytes;
+the default is 262,144 bytes for log results and 262,144 bytes for other results. Protocol framing
+is excluded. The configurable upper bound for both limits defaults to 1,048,576 bytes. See
+[canonical-result.md](canonical-result.md) and [config.md](config.md) for measurement and validation.
 
 A truncated response states that it was truncated. Log responses warn that unknown secrets may
 remain; the default is to retain the newest selected log text when the byte limit is exceeded, but

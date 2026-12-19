@@ -28,8 +28,8 @@ every variant. Operator-configurable limits and their defaults are in [config.md
   `services` as repeated query parameters.
 - `container_create.env` entries use `KEY=VALUE` with a nonempty key; preserve the value,
   including additional equals signs, and the order and duplicates. `restartPolicy` is one of
-  `no`, `always`, `unless-stopped` or `on-failure`. Forward `ports`, `labels`, `pullPolicy`
-  and other supplied native values without inventing undocumented Arcane restrictions; surface
+  `no`, `always`, `unless-stopped` or `on-failure`. Forward supplied `ports`, `labels` and
+  other exposed native values without inventing undocumented Arcane restrictions; surface
   Arcane's validation errors.
 - For `event_list.type`, preserve filter order and serialize a nonempty array as repeated `type`
   query parameters. An empty array and null both omit `type`. Other query parameters use the

@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane-mcp.invalid/spec/fixture.schema.json",
+  "title": "Arcane MCP shared fixture draft",
+  "oneOf": [
+    {"$ref": "#/$defs/baseline"},
+    {"$ref": "#/$defs/edges"}
+  ],
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "index": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "count": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "settings": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "null"]}
+    },
+    "request": {
+      "type": "object",
+      "required": ["operationId", "method", "path"],
+      "properties": {
+        "operationId": {"type": "string", "minLength": 1},
+        "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]},
+        "path": {"type": "string", "pattern": "^/"},
+        "query": {"type": "object"},
+        "body": {},
+        "multipart": {"type": "object"}
+      },
+      "additionalProperties": false,
+      "not": {"required": ["body", "multipart"]}
+    },
+    "mock": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "integer", "minimum": 100, "maximum": 599},
+        "headers": {"type": "object", "additionalProperties": {"type": "string"}},
+        "contentType": {"type": "string"},
+        "json": {},
+        "text": {"type": "string"},
+        "lines": {"type": "array", "items": {}}
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {"required": ["json"]},
+        {"required": ["text"]},
+        {"required": ["lines"]}
+      ]
+    },
+    "exchange": {
+      "type": "object",
+      "required": ["request", "mock"],
+      "properties": {
+        "request": {"$ref": "#/$defs/request"},
+        "mock": {"$ref": "#/$defs/mock"}
+      },
+      "additionalProperties": false
+    },
+    "expectation": {
+      "type": "object",
+      "properties": {
+        "isError": {"type": "boolean"},
+        "minimumResult": {"type": "string"},
+        "semanticValues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "value"],
+            "properties": {
+              "source": {"type": "string", "pattern": "^[0-9]+:.+$"},
+              "value": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "auditRecords": {"$ref": "#/$defs/count"},
+        "shown": {"$ref": "#/$defs/count"},
+        "total": {"oneOf": [{"$ref": "#/$defs/count"}, {"const": "unknown"}]},
+        "processCount": {"$ref": "#/$defs/count"},
+        "numericPid": {"$ref": "#/$defs/count"},
+        "numericPpid": {"$ref": "#/$defs/count"},
+        "mustNotContain": {"$ref": "#/$defs/stringArray"},
+        "containsText": {"$ref": "#/$defs/stringArray"},
+        "requiresBestEffortWarning": {"type": "boolean"},
+        "messageCount": {"$ref": "#/$defs/count"},
+        "confirmedWrite": {"type": "boolean"},
+        "targetId": {"type": "string"},
+        "observedState": {"type": "object"},
+        "streamOutcome": {"enum": ["success", "failed", "unknown"]},
+        "activityId": {"type": "string"},
+        "progressEvents": {"$ref": "#/$defs/count"},
+        "deletionReadBack": {"enum": ["not-found", "still-visible", "unknown"]},
+        "effectiveFlags": {"type": "object", "additionalProperties": {"type": "boolean"}},
+        "requiresProjectManagedWarning": {"type": "boolean"},
+        "listed": {"type": "boolean"},
+        "targetRequests": {"$ref": "#/$defs/count"},
+        "auditOutcome": {"enum": ["refused"]},
+        "requiresIdSelection": {"type": "boolean"},
+        "status": {"type": "integer", "minimum": 100, "maximum": 599},
+        "permission": {"type": "string"},
+        "mutatingRequests": {"$ref": "#/$defs/count"},
+        "retryDelaysMs": {"type": "array", "items": {"$ref": "#/$defs/count"}},
+        "readBackRequests": {"$ref": "#/$defs/count"},
+        "state": {"enum": ["unknown", "still-visible"]},
+        "sanitizedText": {"type": "string"},
+        "validUtf8": {"type": "boolean"},
+        "maxUtf8Bytes": {"type": "integer", "minimum": 1},
+        "truncated": {"type": "boolean"},
+        "startup": {"const": "failed"},
+        "nonemptyFirstLine": {"type": "boolean"},
+        "auditChannel": {"enum": ["stdout", "stderr"]},
+        "unauthenticatedRejected": {"type": "boolean"},
+        "invalidTokenRejected": {"type": "boolean"},
+        "structuredContent": {"type": "object"},
+        "structuredSubset": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "baselineScenario": {
+      "type": "object",
+      "required": ["id", "tool", "input", "exchanges", "expected"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "tool": {"type": "string", "minLength": 1},
+        "input": {"type": "object"},
+        "exchanges": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/exchange"}},
+        "expected": {
+          "allOf": [
+            {"$ref": "#/$defs/expectation"},
+            {"required": ["isError", "minimumResult", "semanticValues", "auditRecords"]}
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["format", "pinnedArcane", "purpose", "settings", "globalExpectations", "auxiliaryMocks", "scenarios"],
+      "properties": {
+        "format": {"const": "arcane-mcp-spec-fixtures-v1"},
+        "pinnedArcane": {"const": "v3.4.0"},
+        "purpose": {"type": "string"},
+        "settings": {"$ref": "#/$defs/settings"},
+        "globalExpectations": {
+          "type": "object",
+          "required": ["forbiddenInResponsesDiagnosticsAndAudit", "noUnlistedMutatingCalls", "allowedAuxiliaryOperations"],
+          "properties": {
+            "forbiddenInResponsesDiagnosticsAndAudit": {"$ref": "#/$defs/stringArray"},
+            "noUnlistedMutatingCalls": {"type": "boolean"},
+            "allowedAuxiliaryOperations": {"$ref": "#/$defs/stringArray"}
+          },
+          "additionalProperties": false
+        },
+        "auxiliaryMocks": {"type": "array", "items": {"$ref": "#/$defs/exchange"}},
+        "scenarios": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/baselineScenario"}}
+      },
+      "additionalProperties": false
+    },
+    "edgeResponse": {
+      "oneOf": [
+        {"$ref": "#/$defs/mock"},
+        {
+          "type": "object",
+          "required": ["fromBaselineExchange"],
+          "properties": {"fromBaselineExchange": {"$ref": "#/$defs/index"}},
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["timeout"],
+          "properties": {"timeout": {"const": true}},
+          "additionalProperties": false
+        }
+      ]
+    },
+    "jsonPointerChange": {
+      "type": "object",
+      "required": ["exchange", "pointer"],
+      "properties": {
+        "exchange": {"$ref": "#/$defs/index"},
+        "pointer": {"type": "string", "pattern": "^/"}
+      },
+      "additionalProperties": false
+    },
+    "textSegment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {"text": {"type": "string"}},
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["repeatText", "count"],
+          "properties": {"repeatText": {"type": "string"}, "count": {"$ref": "#/$defs/count"}},
+          "additionalProperties": false
+        }
+      ]
+    },
+    "streamLine": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["json"],
+          "properties": {"json": {}},
+          "additionalProperties": false
+        },
+        {"$ref": "#/$defs/textSegment"}
+      ]
+    },
+    "edgeScenario": {
+      "type": "object",
+      "required": ["id", "base", "expected"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "base": {"type": "string", "minLength": 1},
+        "config": {"$ref": "#/$defs/settings"},
+        "input": {"type": "object"},
+        "action": {"enum": ["startup", "discover-and-call", "http-authentication"]},
+        "replaceExchange": {"$ref": "#/$defs/index"},
+        "responses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edgeResponse"}},
+        "expectedRequestQuery": {"type": "object"},
+        "expectedRequestBody": {},
+        "expectedRequestMultipart": {"type": "object"},
+        "responseFromBaseline": {"const": true},
+        "removeFromExchangeResponse": {"$ref": "#/$defs/jsonPointerChange"},
+        "replaceResponseFields": {
+          "type": "object",
+          "required": ["exchange", "values"],
+          "properties": {"exchange": {"$ref": "#/$defs/index"}, "values": {"type": "object"}},
+          "additionalProperties": false
+        },
+        "repeatResponseText": {
+          "type": "object",
+          "required": ["exchange", "pointer", "text", "count"],
+          "properties": {
+            "exchange": {"$ref": "#/$defs/index"},
+            "pointer": {"type": "string", "pattern": "^/"},
+            "text": {"type": "string"},
+            "count": {"$ref": "#/$defs/count"}
+          },
+          "additionalProperties": false
+        },
+        "auxiliaryEnvironmentList": {"type": "array", "items": {"type": "object"}},
+        "text": {"type": "string"},
+        "textSegments": {"type": "array", "items": {"$ref": "#/$defs/textSegment"}},
+        "rawBytesHex": {"type": "string", "pattern": "^([0-9a-fA-F]{2})*$"},
+        "streamLines": {"type": "array", "items": {"$ref": "#/$defs/streamLine"}},
+        "keepStreamOpen": {"type": "boolean"},
+        "splitAtEveryByteBoundary": {"type": "boolean"},
+        "expected": {"$ref": "#/$defs/expectation"}
+      },
+      "additionalProperties": false
+    },
+    "edges": {
+      "type": "object",
+      "required": ["format", "baseline", "scenarios"],
+      "properties": {
+        "format": {"const": "arcane-mcp-spec-edges-v1"},
+        "baseline": {"const": "baseline.json"},
+        "scenarios": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edgeScenario"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

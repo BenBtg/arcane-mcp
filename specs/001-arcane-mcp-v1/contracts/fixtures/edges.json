@@ -5,80 +5,240 @@
     {
       "id": "disabled-destructive-tool",
       "base": "container_delete-success",
-      "config": {"ARCANE_TOOL_PRESET": "operator"},
+      "config": {
+        "ARCANE_TOOL_PRESET": "operator"
+      },
       "action": "discover-and-call",
-      "expected": {"listed": false, "isError": true, "targetRequests": 0, "auditOutcome": "refused"}
+      "expected": {
+        "listed": false,
+        "isError": true,
+        "targetRequests": 0,
+        "auditOutcome": "refused",
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "invalid-path-traversal",
       "base": "container_get-success",
-      "input": {"containerId": "../settings"},
-      "expected": {"isError": true, "targetRequests": 0, "auditRecords": 1}
+      "input": {
+        "containerId": "../settings"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "invalid-path-does-not-echo-credential",
       "base": "container_get-success",
-      "input": {"containerId": "../synthetic-api-key"},
-      "expected": {"isError": true, "targetRequests": 0, "auditRecords": 1, "mustNotContain": ["synthetic-api-key"]}
+      "input": {
+        "containerId": "../synthetic-api-key"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "invalid-encoded-separator",
       "base": "container_get-success",
-      "input": {"containerId": "one%2Ftwo"},
-      "expected": {"isError": true, "targetRequests": 0, "auditRecords": 1}
+      "input": {
+        "containerId": "one%2Ftwo"
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "unknown-input-property",
       "base": "container_get-success",
-      "input": {"containerId": "container-1", "extra": true},
-      "expected": {"isError": true, "targetRequests": 0}
+      "input": {
+        "containerId": "container-1",
+        "extra": true
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "list-limit-above-configured-maximum",
       "base": "container_list-success",
-      "config": {"ARCANE_LIST_MAX_LIMIT": "5"},
-      "input": {"limit": 6},
-      "expected": {"isError": true, "targetRequests": 0}
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "5"
+      },
+      "input": {
+        "limit": 6
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "list-default-clamped-to-configured-maximum",
       "base": "container_list-success",
-      "config": {"ARCANE_LIST_MAX_LIMIT": "5"},
-      "expectedRequestQuery": {"limit": 5},
-      "replaceResponseFields": {"exchange": 0, "values": {"/pagination/itemsPerPage": 5}},
-      "expected": {"isError": false}
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "5"
+      },
+      "expectedRequestQuery": {
+        "limit": 5
+      },
+      "replaceResponseFields": {
+        "exchange": 0,
+        "values": {
+          "/pagination/itemsPerPage": 5
+        }
+      },
+      "expected": {
+        "isError": false,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_list",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "event-null-filter-omitted",
       "base": "event_list-success",
-      "input": {"type": null},
+      "input": {
+        "type": null
+      },
       "expectedRequestQuery": {},
-      "expected": {"isError": false}
+      "expected": {
+        "isError": false,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "event-array-filter-repeated",
       "base": "event_list-success",
-      "input": {"type": ["container", "project"]},
-      "expectedRequestQuery": {"type": ["container", "project"]},
-      "expected": {"isError": false}
+      "input": {
+        "type": [
+          "container",
+          "project"
+        ]
+      },
+      "expectedRequestQuery": {
+        "type": [
+          "container",
+          "project"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "event_list",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "environment-duplicate-name",
       "base": "container_get-success",
-      "config": {"ARCANE_DEFAULT_ENVIRONMENT": null},
-      "input": {"environment": "duplicate", "containerId": "container-1"},
+      "config": {
+        "ARCANE_DEFAULT_ENVIRONMENT": null
+      },
+      "input": {
+        "environment": "duplicate",
+        "containerId": "container-1"
+      },
       "auxiliaryEnvironmentList": [
-        {"apiUrl": "https://one.invalid/", "id": "env-1", "name": "duplicate", "status": "online"},
-        {"apiUrl": "https://two.invalid/", "id": "env-2", "name": "duplicate", "status": "online"}
+        {
+          "apiUrl": "https://one.invalid/",
+          "id": "env-1",
+          "name": "duplicate",
+          "status": "online"
+        },
+        {
+          "apiUrl": "https://two.invalid/",
+          "id": "env-2",
+          "name": "duplicate",
+          "status": "online"
+        }
       ],
-      "expected": {"isError": true, "targetRequests": 0, "requiresIdSelection": true}
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "requiresIdSelection": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "unauthorized-no-upstream-text",
       "base": "container_get-success",
       "replaceExchange": 0,
-      "responses": [{"status": 401, "json": {"status": 401, "detail": "fixture-private-auth-error"}}],
-      "expected": {"isError": true, "status": 401, "targetRequests": 1, "mustNotContain": ["fixture-private-auth-error"]}
+      "responses": [
+        {
+          "status": 401,
+          "json": {
+            "status": 401,
+            "detail": "fixture-private-auth-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 401,
+        "targetRequests": 1,
+        "mustNotContain": [
+          "fixture-private-auth-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "status": 401
+          }
+        }
+      }
     },
     {
       "id": "forbidden-permission-no-upstream-text",
@@ -99,203 +259,720 @@
         "status": 403,
         "permission": "containers:start",
         "mutatingRequests": 1,
-        "mustNotContain": ["fixture-private-title", "fixture-private-detail"]
+        "mustNotContain": [
+          "fixture-private-title",
+          "fixture-private-detail"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {
+            "status": 403,
+            "permission": "containers:start"
+          }
+        }
       }
     },
     {
       "id": "non-json-error",
       "base": "container_get-success",
       "replaceExchange": 0,
-      "responses": [{"status": 400, "contentType": "text/plain", "text": "fixture-private-error synthetic-api-key"}],
-      "expected": {"isError": true, "status": 400, "targetRequests": 1, "mustNotContain": ["fixture-private-error", "synthetic-api-key"]}
+      "responses": [
+        {
+          "status": 400,
+          "contentType": "text/plain",
+          "text": "fixture-private-error synthetic-api-key"
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 400,
+        "targetRequests": 1,
+        "mustNotContain": [
+          "fixture-private-error",
+          "synthetic-api-key"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "status": 400
+          }
+        }
+      }
     },
     {
       "id": "invalid-success-envelope",
       "base": "container_get-success",
       "replaceExchange": 0,
-      "responses": [{"status": 200, "json": {"success": false, "detail": "fixture-private-error"}}],
-      "expected": {"isError": true, "targetRequests": 1, "mustNotContain": ["fixture-private-error"]}
+      "responses": [
+        {
+          "status": 200,
+          "json": {
+            "success": false,
+            "detail": "fixture-private-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "mustNotContain": [
+          "fixture-private-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "get-timeout-without-retries",
       "base": "container_get-success",
-      "config": {"ARCANE_GET_RETRIES": "0", "ARCANE_REQUEST_TIMEOUT_S": "1"},
+      "config": {
+        "ARCANE_GET_RETRIES": "0",
+        "ARCANE_REQUEST_TIMEOUT_S": "1"
+      },
       "replaceExchange": 0,
-      "responses": [{"timeout": true}],
-      "expected": {"isError": true, "targetRequests": 1, "auditRecords": 1}
+      "responses": [
+        {
+          "timeout": true
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "retry-get-then-success",
       "base": "container_get-success",
       "replaceExchange": 0,
       "responses": [
-        {"status": 503, "json": {"status": 503, "title": "fixture-private-error"}},
-        {"fromBaselineExchange": 0}
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "title": "fixture-private-error"
+          }
+        },
+        {
+          "fromBaselineExchange": 0
+        }
       ],
-      "expected": {"isError": false, "targetRequests": 2, "retryDelaysMs": [200], "auditRecords": 1, "mustNotContain": ["fixture-private-error"]}
+      "expected": {
+        "isError": false,
+        "targetRequests": 2,
+        "retryDelaysMs": [
+          200
+        ],
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "retry-get-exhaustion",
       "base": "container_get-success",
       "replaceExchange": 0,
       "responses": [
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-error"}},
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-error"}},
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-error"}}
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-error"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-error"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-error"
+          }
+        }
       ],
-      "expected": {"isError": true, "status": 503, "targetRequests": 3, "retryDelaysMs": [200, 400], "auditRecords": 1, "mustNotContain": ["fixture-private-error"]}
+      "expected": {
+        "isError": true,
+        "status": 503,
+        "targetRequests": 3,
+        "retryDelaysMs": [
+          200,
+          400
+        ],
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "error",
+          "data": {
+            "status": 503
+          }
+        }
+      }
     },
     {
       "id": "retry-after-capped",
       "base": "container_get-success",
-      "config": {"ARCANE_RETRY_MAX_MS": "1000"},
+      "config": {
+        "ARCANE_RETRY_MAX_MS": "1000"
+      },
       "replaceExchange": 0,
       "responses": [
-        {"status": 429, "headers": {"Retry-After": "9"}, "json": {"status": 429}},
-        {"fromBaselineExchange": 0}
+        {
+          "status": 429,
+          "headers": {
+            "Retry-After": "9"
+          },
+          "json": {
+            "status": 429
+          }
+        },
+        {
+          "fromBaselineExchange": 0
+        }
       ],
-      "expected": {"isError": false, "targetRequests": 2, "retryDelaysMs": [1000], "auditRecords": 1}
+      "expected": {
+        "isError": false,
+        "targetRequests": 2,
+        "retryDelaysMs": [
+          1000
+        ],
+        "auditRecords": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "no-retry-write",
       "base": "container_start-success",
       "replaceExchange": 0,
-      "responses": [{"status": 503, "json": {"status": 503, "detail": "fixture-private-error"}}],
-      "expected": {"isError": true, "status": 503, "mutatingRequests": 1, "readBackRequests": 0, "mustNotContain": ["fixture-private-error"]}
+      "responses": [
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 503,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "mustNotContain": [
+          "fixture-private-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "error",
+          "data": {
+            "status": 503
+          }
+        }
+      }
     },
     {
       "id": "confirmed-write-failed-readback",
       "base": "container_start-success",
       "replaceExchange": 1,
       "responses": [
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-readback"}},
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-readback"}},
-        {"status": 503, "json": {"status": 503, "detail": "fixture-private-readback"}}
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-readback"
+          }
+        },
+        {
+          "status": 503,
+          "json": {
+            "status": 503,
+            "detail": "fixture-private-readback"
+          }
+        }
       ],
-      "expected": {"isError": false, "confirmedWrite": true, "state": "unknown", "mutatingRequests": 1, "readBackRequests": 3, "auditRecords": 1, "mustNotContain": ["fixture-private-readback"]}
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 3,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-readback"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_start",
+          "outcome": "confirmed-state-unknown"
+        }
+      }
     },
     {
       "id": "delete-preflight-failure",
       "base": "container_delete-success",
       "replaceExchange": 0,
-      "responses": [{"status": 403, "json": {"status": 403, "detail": "fixture-private-preflight"}}],
-      "expected": {"isError": true, "mutatingRequests": 0, "mustNotContain": ["fixture-private-preflight"]}
+      "responses": [
+        {
+          "status": 403,
+          "json": {
+            "status": 403,
+            "detail": "fixture-private-preflight"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 0,
+        "mustNotContain": [
+          "fixture-private-preflight"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "delete-still-visible",
       "base": "container_delete-success",
       "replaceExchange": 2,
-      "responses": [{"fromBaselineExchange": 0}],
-      "expected": {"isError": false, "confirmedWrite": true, "state": "still-visible", "mutatingRequests": 1}
+      "responses": [
+        {
+          "fromBaselineExchange": 0
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "state": "still-visible",
+        "mutatingRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_delete",
+          "outcome": "still-visible"
+        }
+      }
     },
     {
       "id": "destroy-explicit-true-flags",
       "base": "project_destroy-success",
-      "input": {"projectId": "project-1", "removeFiles": true, "removeVolumes": true},
+      "input": {
+        "projectId": "project-1",
+        "removeFiles": true,
+        "removeVolumes": true
+      },
       "replaceExchange": 0,
-      "expectedRequestBody": {"removeFiles": true, "removeVolumes": true},
+      "expectedRequestBody": {
+        "removeFiles": true,
+        "removeVolumes": true
+      },
       "responseFromBaseline": true,
-      "expected": {"isError": false, "effectiveFlags": {"removeFiles": true, "removeVolumes": true}}
+      "expected": {
+        "isError": false,
+        "effectiveFlags": {
+          "removeFiles": true,
+          "removeVolumes": true
+        },
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_destroy",
+          "outcome": "success",
+          "data": {
+            "effectiveFlags": {
+              "removeFiles": true,
+              "removeVolumes": true
+            }
+          }
+        }
+      }
     },
     {
       "id": "update-missing-hash",
       "base": "project_update-success",
-      "removeFromExchangeResponse": {"exchange": 0, "pointer": "/data/composeHash"},
-      "expected": {"isError": true, "mutatingRequests": 0}
+      "removeFromExchangeResponse": {
+        "exchange": 0,
+        "pointer": "/data/composeHash"
+      },
+      "expected": {
+        "isError": true,
+        "mutatingRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error"
+        }
+      }
     },
     {
       "id": "update-conflict-is-not-retried",
       "base": "project_update-success",
       "replaceExchange": 1,
-      "responses": [{"status": 409, "json": {"status": 409, "detail": "fixture-private-conflict"}}],
-      "expected": {"isError": true, "status": 409, "mutatingRequests": 1, "readBackRequests": 0, "mustNotContain": ["fixture-private-conflict"]}
+      "responses": [
+        {
+          "status": 409,
+          "json": {
+            "status": 409,
+            "detail": "fixture-private-conflict"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "status": 409,
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "mustNotContain": [
+          "fixture-private-conflict"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_update",
+          "outcome": "error",
+          "data": {
+            "status": 409
+          }
+        }
+      }
     },
     {
       "id": "restart-selected-services",
       "base": "project_restart-success",
-      "input": {"services": ["web", "worker"]},
-      "expectedRequestQuery": {"action": "restart", "services": ["web", "worker"]},
-      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "readBackRequests": 1}
+      "input": {
+        "services": [
+          "web",
+          "worker"
+        ]
+      },
+      "expectedRequestQuery": {
+        "action": "restart",
+        "services": [
+          "web",
+          "worker"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "restart-empty-services",
       "base": "project_restart-success",
-      "input": {"services": []},
-      "expectedRequestQuery": {"action": "restart"},
-      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "readBackRequests": 1}
+      "input": {
+        "services": []
+      },
+      "expectedRequestQuery": {
+        "action": "restart"
+      },
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "readBackRequests": 1,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_restart",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "create-project-env-secret-not-audited",
       "base": "project_create-success",
-      "input": {"envContent": "SECRET=synthetic-fixture-secret\n"},
+      "input": {
+        "envContent": "SECRET=synthetic-fixture-secret\n"
+      },
       "expectedRequestMultipart": {
         "project": {
           "name": "fixture-name",
           "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
           "envContent": "SECRET=synthetic-fixture-secret\n"
         },
-        "manifest": {"fileChanges": []}
+        "manifest": {
+          "fileChanges": []
+        }
       },
-      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "auditRecords": 1, "mustNotContain": ["synthetic-fixture-secret"]}
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_create",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "container-env-secret-not-audited",
       "base": "container_create-success",
-      "input": {"env": ["SECRET=synthetic-fixture-secret"]},
-      "expectedRequestBody": {"name": "fixture-name", "image": "fixture-image", "env": ["SECRET=synthetic-fixture-secret"]},
-      "expected": {"isError": false, "confirmedWrite": true, "mutatingRequests": 1, "auditRecords": 1, "mustNotContain": ["synthetic-fixture-secret"]}
+      "input": {
+        "env": [
+          "SECRET=synthetic-fixture-secret"
+        ]
+      },
+      "expectedRequestBody": {
+        "name": "fixture-name",
+        "image": "fixture-image",
+        "env": [
+          "SECRET=synthetic-fixture-secret"
+        ]
+      },
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "mutatingRequests": 1,
+        "auditRecords": 1,
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_create",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "stream-raw-progress-suppressed",
       "base": "project_deploy-success",
       "replaceExchange": 0,
       "streamLines": [
-        {"json": {"type": "activity", "activityId": "activity-1"}},
-        {"text": "fixture-private-progress"},
-        {"json": {"done": true}}
+        {
+          "json": {
+            "type": "activity",
+            "activityId": "activity-1"
+          }
+        },
+        {
+          "text": "fixture-private-progress"
+        },
+        {
+          "json": {
+            "done": true
+          }
+        }
       ],
-      "expected": {"isError": false, "progressEvents": 1, "mustNotContain": ["fixture-private-progress"]}
+      "expected": {
+        "isError": false,
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture-private-progress"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "success",
+          "data": {
+            "progressEvents": 1
+          }
+        }
+      }
     },
     {
       "id": "stream-error-suppressed",
       "base": "project_deploy-success",
       "replaceExchange": 0,
       "streamLines": [
-        {"json": {"type": "activity", "activityId": "activity-1"}},
-        {"json": {"error": "fixture-private-stream-error"}}
+        {
+          "json": {
+            "type": "activity",
+            "activityId": "activity-1"
+          }
+        },
+        {
+          "json": {
+            "error": "fixture-private-stream-error"
+          }
+        }
       ],
-      "expected": {"isError": true, "streamOutcome": "failed", "activityId": "activity-1", "readBackRequests": 0, "mustNotContain": ["fixture-private-stream-error"]}
+      "expected": {
+        "isError": true,
+        "streamOutcome": "failed",
+        "activityId": "activity-1",
+        "readBackRequests": 0,
+        "mustNotContain": [
+          "fixture-private-stream-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "error",
+          "data": {
+            "streamOutcome": "failed",
+            "activityId": "activity-1"
+          }
+        }
+      }
     },
     {
       "id": "stream-error-precedes-done",
       "base": "project_deploy-success",
       "replaceExchange": 0,
-      "streamLines": [{"json": {"done": true, "error": "fixture-private-stream-error"}}],
-      "expected": {"isError": true, "streamOutcome": "failed", "readBackRequests": 0, "mustNotContain": ["fixture-private-stream-error"]}
+      "streamLines": [
+        {
+          "json": {
+            "done": true,
+            "error": "fixture-private-stream-error"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "streamOutcome": "failed",
+        "readBackRequests": 0,
+        "mustNotContain": [
+          "fixture-private-stream-error"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "error",
+          "data": {
+            "streamOutcome": "failed"
+          }
+        }
+      }
     },
     {
       "id": "stream-premature-eof",
       "base": "project_deploy-success",
       "replaceExchange": 0,
-      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
-      "expected": {"isError": true, "streamOutcome": "unknown", "activityId": "activity-1", "mutatingRequests": 1, "readBackRequests": 0}
+      "streamLines": [
+        {
+          "json": {
+            "type": "activity",
+            "activityId": "activity-1"
+          }
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "streamOutcome": "unknown",
+        "activityId": "activity-1",
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "streamOutcome": "unknown",
+            "activityId": "activity-1"
+          }
+        }
+      }
     },
     {
       "id": "stream-timeout",
       "base": "project_deploy-success",
-      "config": {"ARCANE_DEPLOY_TIMEOUT_S": "1"},
+      "config": {
+        "ARCANE_DEPLOY_TIMEOUT_S": "1"
+      },
       "replaceExchange": 0,
-      "streamLines": [{"json": {"type": "activity", "activityId": "activity-1"}}],
+      "streamLines": [
+        {
+          "json": {
+            "type": "activity",
+            "activityId": "activity-1"
+          }
+        }
+      ],
       "keepStreamOpen": true,
-      "expected": {"isError": true, "streamOutcome": "unknown", "activityId": "activity-1", "mutatingRequests": 1, "readBackRequests": 0}
+      "expected": {
+        "isError": true,
+        "streamOutcome": "unknown",
+        "activityId": "activity-1",
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "streamOutcome": "unknown",
+            "activityId": "activity-1"
+          }
+        }
+      }
     },
     {
       "id": "stream-oversized-line",
       "base": "project_deploy-success",
-      "config": {"ARCANE_STREAM_LINE_MAX_BYTES": "64"},
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "64"
+      },
       "replaceExchange": 0,
-      "streamLines": [{"repeatText": "x", "count": 65}],
-      "expected": {"isError": true, "streamOutcome": "unknown", "mutatingRequests": 1, "readBackRequests": 0}
+      "streamLines": [
+        {
+          "repeatText": "x",
+          "count": 65
+        }
+      ],
+      "expected": {
+        "isError": true,
+        "streamOutcome": "unknown",
+        "mutatingRequests": 1,
+        "readBackRequests": 0,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_deploy",
+          "outcome": "write-outcome-unknown",
+          "data": {
+            "streamOutcome": "unknown"
+          }
+        }
+      }
     },
     {
       "id": "logs-recognizers-across-every-byte-boundary",
@@ -307,39 +984,117 @@
         "isError": false,
         "sanitizedText": "Authorization: Bearer [REDACTED]\npassword=\"[REDACTED]\"\nhttps://[REDACTED]@registry.invalid/x\n",
         "requiresBestEffortWarning": true,
-        "mustNotContain": ["tok_123", "synth-pass", "alice:pw"]
+        "mustNotContain": [
+          "tok_123",
+          "synth-pass",
+          "alice:pw"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "Authorization: Bearer [REDACTED]\npassword=\"[REDACTED]\"\nhttps://[REDACTED]@registry.invalid/x\n"
+          }
+        }
       }
     },
     {
       "id": "logs-recent-line-selection",
       "base": "container_logs-success",
-      "input": {"lines": 2},
+      "input": {
+        "lines": 2
+      },
       "replaceExchange": 0,
       "text": "first-line\nsecond-line\nthird-line\n",
-      "expected": {"isError": false, "containsText": ["second-line", "third-line"], "mustNotContain": ["first-line"], "requiresBestEffortWarning": true}
+      "expected": {
+        "isError": false,
+        "containsText": [
+          "second-line",
+          "third-line"
+        ],
+        "mustNotContain": [
+          "first-line"
+        ],
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "logs-invalid-utf8",
       "base": "container_logs-success",
       "replaceExchange": 0,
       "rawBytesHex": "61ff620a",
-      "expected": {"isError": false, "containsText": ["a\ufffdb"], "validUtf8": true, "requiresBestEffortWarning": true}
+      "expected": {
+        "isError": false,
+        "containsText": [
+          "a�b"
+        ],
+        "validUtf8": true,
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "logs-unknown-transformation-warning",
       "base": "container_logs-success",
       "replaceExchange": 0,
       "text": "c3ludGhldGljLWNvbmZpZGVudGlhbA==\n",
-      "expected": {"isError": false, "requiresBestEffortWarning": true}
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "logs-masking-before-truncation",
       "base": "container_logs-success",
-      "config": {"MCP_LOG_OUTPUT_BYTES": "1024", "MCP_LOG_TRUNCATION": "newest"},
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "newest"
+      },
       "replaceExchange": 0,
-      "textSegments": [{"repeatText": "old-", "count": 400}, {"text": "token=synthetic-fixture-secret\n"}],
+      "textSegments": [
+        {
+          "repeatText": "old-",
+          "count": 400
+        },
+        {
+          "text": "token=synthetic-fixture-secret\n"
+        }
+      ],
       "splitAtEveryByteBoundary": true,
-      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "containsText": ["[REDACTED]"], "mustNotContain": ["synthetic-fixture-secret"], "validUtf8": true, "requiresBestEffortWarning": true}
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "containsText": [
+          "[REDACTED]"
+        ],
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "validUtf8": true,
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": true
+        }
+      }
     },
     {
       "id": "returned-env-secret-repeated-in-compose",
@@ -351,7 +1106,18 @@
           "/data/envContent": "SECRET=synthetic-fixture-secret\n"
         }
       },
-      "expected": {"isError": false, "requiresBestEffortWarning": true, "mustNotContain": ["synthetic-fixture-secret"]}
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "quoted-env-secret-repeated-in-compose",
@@ -363,50 +1129,165 @@
           "/data/envContent": "SECRET='fixture-quoted-value'\n"
         }
       },
-      "expected": {"isError": false, "requiresBestEffortWarning": true, "mustNotContain": ["fixture-quoted-value"]}
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "mustNotContain": [
+          "fixture-quoted-value"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "project_compose",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "logs-newest-byte-truncation",
       "base": "container_logs-success",
-      "config": {"MCP_LOG_OUTPUT_BYTES": "1024", "MCP_LOG_TRUNCATION": "newest"},
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "newest"
+      },
       "replaceExchange": 0,
-      "textSegments": [{"repeatText": "old-", "count": 400}, {"text": "newest-end\n"}],
-      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "containsText": ["newest-end"], "requiresBestEffortWarning": true}
+      "textSegments": [
+        {
+          "repeatText": "old-",
+          "count": 400
+        },
+        {
+          "text": "newest-end\n"
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "containsText": [
+          "newest-end"
+        ],
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": true
+        }
+      }
     },
     {
       "id": "logs-oldest-byte-truncation",
       "base": "container_logs-success",
-      "config": {"MCP_LOG_OUTPUT_BYTES": "1024", "MCP_LOG_TRUNCATION": "oldest"},
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "1024",
+        "MCP_LOG_TRUNCATION": "oldest"
+      },
       "replaceExchange": 0,
-      "textSegments": [{"text": "oldest-start-"}, {"repeatText": "new-", "count": 400}],
-      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "containsText": ["oldest-start-"], "requiresBestEffortWarning": true}
+      "textSegments": [
+        {
+          "text": "oldest-start-"
+        },
+        {
+          "repeatText": "new-",
+          "count": 400
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "containsText": [
+          "oldest-start-"
+        ],
+        "requiresBestEffortWarning": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "truncated": true
+        }
+      }
     },
     {
       "id": "invalid-output-limit-configuration",
       "base": "container_get-success",
-      "config": {"MCP_LOG_OUTPUT_BYTES": "0"},
+      "config": {
+        "MCP_LOG_OUTPUT_BYTES": "0"
+      },
       "action": "startup",
-      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
     },
     {
       "id": "tool-output-limit-long-first-line",
       "base": "container_get-success",
-      "config": {"MCP_TOOL_OUTPUT_BYTES": "1024"},
-      "repeatResponseText": {"exchange": 0, "pointer": "/data/name", "text": "long-name-", "count": 200},
-      "expected": {"isError": false, "maxUtf8Bytes": 1024, "truncated": true, "validUtf8": true, "nonemptyFirstLine": true}
+      "config": {
+        "MCP_TOOL_OUTPUT_BYTES": "1024"
+      },
+      "repeatResponseText": {
+        "exchange": 0,
+        "pointer": "/data/name",
+        "text": "long-name-",
+        "count": 200
+      },
+      "expected": {
+        "isError": false,
+        "maxUtf8Bytes": 1024,
+        "truncated": true,
+        "validUtf8": true,
+        "nonemptyFirstLine": true,
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success",
+          "truncated": true
+        }
+      }
     },
     {
       "id": "http-audit-token-not-exposed",
       "base": "container_get-success",
-      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": "synthetic-http-bearer"},
-      "expected": {"isError": false, "targetRequests": 1, "auditRecords": 1, "auditChannel": "stdout", "mustNotContain": ["synthetic-http-bearer"]}
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_TOKEN": "synthetic-http-bearer"
+      },
+      "expected": {
+        "isError": false,
+        "targetRequests": 1,
+        "auditRecords": 1,
+        "auditChannel": "stdout",
+        "mustNotContain": [
+          "synthetic-http-bearer"
+        ],
+        "structuredSubset": {
+          "contractVersion": "1",
+          "tool": "container_get",
+          "outcome": "success"
+        }
+      }
     },
     {
       "id": "http-unauthorized-requests",
       "base": "container_get-success",
       "action": "http-authentication",
-      "config": {"MCP_TRANSPORT": "http", "MCP_AUTH_TOKEN": "synthetic-http-bearer"},
-      "expected": {"unauthenticatedRejected": true, "invalidTokenRejected": true, "targetRequests": 0, "mustNotContain": ["synthetic-http-bearer", "synthetic-invalid-token"]}
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_TOKEN": "synthetic-http-bearer"
+      },
+      "expected": {
+        "unauthenticatedRejected": true,
+        "invalidTokenRejected": true,
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-http-bearer",
+          "synthetic-invalid-token"
+        ]
+      }
     }
   ]
 }

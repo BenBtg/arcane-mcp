@@ -35,9 +35,9 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `MCP_AUTH_TOKEN` | (required for http) | Bearer token clients must send |
 | `MCP_AUTH_DISABLED` | `false` | Only honoured when bound to 127.0.0.1; logs a warning |
 | `MCP_ALLOWED_ORIGINS` | (empty) | Origin allow-list for browser clients |
-| `MCP_OUTPUT_MAX_BYTES` | `1048576` | Configurable upper bound on per-response MCP text limits |
-| `MCP_LOG_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in a container-log result, including notices |
-| `MCP_TOOL_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes of MCP text in any other tool result, including notices |
+| `MCP_OUTPUT_MAX_BYTES` | `1048576` | Configurable upper bound on per-response representation limits |
+| `MCP_LOG_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes for each text and canonical structured representation of a container-log result |
+| `MCP_TOOL_OUTPUT_BYTES` | `262144` | Maximum UTF-8 bytes for each text and canonical structured representation of another tool result |
 | `MCP_LOG_TRUNCATION` | `newest` | Log text retained when the byte limit truncates it: `newest` \| `oldest` |
 | `MCP_TOOL_TRUNCATION` | `oldest` | Other result text retained when the byte limit truncates it: `oldest` \| `newest` |
 | `AUDIT_LOG_FILE` | (none) | Also write audit JSON lines to this file |
@@ -47,7 +47,9 @@ Byte and line limits must be positive finite integers; the two per-response limi
 `MCP_OUTPUT_MAX_BYTES`, and `ARCANE_LOG_DEFAULT_LINES` cannot exceed `ARCANE_LOG_MAX_LINES`.
 There is no unlimited setting. The upper bounds are themselves configurable, not immutable
 product limits. Reject invalid configurations at startup, including limits too small to contain
-the mandatory notices. These controls do not disable redaction or alter Arcane's stored logs.
+the mandatory notices and structured envelope. The representations and byte measurement are
+specified in [canonical-result.md](canonical-result.md). These controls do not disable redaction
+or alter Arcane's stored logs.
 Request timeouts, list limits and activity-message limits are positive finite integers;
 `ARCANE_LIST_MAX_START`, `ARCANE_GET_RETRIES` and retry delays may also be zero. The stream-line
 limit is a positive finite integer. The retry maximum delay cannot be less than the base delay.
