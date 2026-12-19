@@ -14,6 +14,8 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 - For each catalogue entry, verify its published input schema, annotations, enabled/disabled
   behavior, request method, path, query and body against its completed tool contract and the
   pinned API. Check authentication without exposing synthetic credential values in test reports.
+- For read tools, check the minimum result information in [read-outputs.md](read-outputs.md),
+  subject to redaction and disclosed truncation.
 - Compare all specified outcome fields and required information. Normalize only explicitly
   identified nondeterministic timestamps, durations and generated identifiers; preserve their
   relationships across related requests and records. Exact strings and formats required by a
