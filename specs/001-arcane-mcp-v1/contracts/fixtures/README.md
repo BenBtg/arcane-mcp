@@ -145,6 +145,15 @@ no tool call or tool-call audit; for successful initialization, assert no tool c
 the contract's `Vary` requirements. If `httpPreflightAllowed` is true, require the exact permitted
 method/header fields in [config.md](../config.md); otherwise require that neither CORS allow field
 is present. Apply `mustNotContain` to response headers and body as well as diagnostics and audit.
+For `action: cli-check`, run `arcane-mcp check` as a fresh process against the mock instead of
+starting MCP. Supply the scenario configuration and capture exit code, stdout, stderr and audit.
+The baseline exchanges are the version diagnostic requests; the serve-only startup check is not
+run. Compare `checkedTools` (attempted, whether successful or failed) and `notCheckedTools`
+as unordered exact sets reported by the command,
+and compare `targetRequests` and `auditRecords` as for tool calls. Do not require a fixed CLI
+layout. When `versionCheck` is `matched` or `mismatch`, require the report to identify both
+connected version values and the pin, and whether either differs; `failed` requires a safe
+failure instead. Apply `mustNotContain` to all captured channels.
 `auditOutcome` denotes the semantic outcome, not a mandatory literal spelling.
 `auditFailureFlag` checks the `auditFailure` boolean in the primary audit record.
 `inputUnicodeRejected` accepts either a canonical tool validation error or a JSON-RPC error code

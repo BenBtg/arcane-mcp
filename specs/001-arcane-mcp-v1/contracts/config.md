@@ -77,7 +77,7 @@ at most 40 characters, and `mcp__<connector>__<portal>_<published tool name>` mu
 without echoing the configured values. These ASCII lengths are character counts and byte counts.
 Configuration changes require a restart; running servers do not reload their tool set.
 
-After configuration validation and before accepting calls, attempt the non-mutating `getVersion`
+For `serve`, after configuration validation and before accepting calls, attempt the non-mutating `getVersion`
 request using the normal GET timeout and retry rules, even if `version_get` is disabled. Compare
 its `currentVersion` with the pin. A mismatch emits the fixed diagnostic
 `Arcane server version differs from the pin.`; a failed, malformed or unavailable version response
@@ -102,7 +102,9 @@ CLI:
   to calls; do not print raw upstream responses. Obtain version diagnostics using the `getVersion`
   and `getEnvironmentVersion` reads even if `version_get` is disabled, following normal environment
   resolution. If `version_get` is enabled, reuse that diagnostic result for its check instead of
-  repeating those requests. A failed version diagnostic is a failed attempted check.
+  repeating those requests and audit that check as one tool call, including on failure. If it is
+  disabled, the internal diagnostic is not a tool invocation and has no tool-call audit. A failed
+  version diagnostic is a failed attempted check.
 
 HTTP endpoints: `POST /mcp` (Streamable HTTP, bearer required unless the loopback-only opt-out is
 enabled), `GET /healthz` (no auth, no detail), and CORS preflight `OPTIONS /mcp`.

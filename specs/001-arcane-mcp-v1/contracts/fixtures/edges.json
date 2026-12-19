@@ -3,6 +3,60 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "cli-check-all-eligible-reads-pass",
+      "base": "version_get-success",
+      "action": "cli-check",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environment_list,environment_get,container_list,container_get,container_counts,container_processes,container_logs,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary"
+      },
+      "expected": {
+        "exitCode": 0, "checkedTools": ["version_get"], "notCheckedTools": [], "versionCheck": "matched",
+        "targetRequests": 2, "auditRecords": 1, "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "cli-check-reports-required-input-skipped",
+      "base": "version_get-success",
+      "action": "cli-check",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environment_list,environment_get,container_list,container_counts,container_processes,container_logs,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary"
+      },
+      "expected": {
+        "exitCode": 2, "checkedTools": ["version_get"], "notCheckedTools": ["container_get"], "versionCheck": "matched",
+        "targetRequests": 2, "auditRecords": 1, "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
+      "id": "cli-check-failure-takes-precedence-over-skipped",
+      "base": "version_get-success",
+      "action": "cli-check",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environment_list,environment_get,container_list,container_counts,container_processes,container_logs,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary"
+      },
+      "replaceExchange": 1,
+      "responses": [{"status": 403, "json": {"status": 403, "detail": "synthetic-api-key upstream detail"}}],
+      "expected": {
+        "exitCode": 1, "checkedTools": ["version_get"], "notCheckedTools": ["container_get"], "versionCheck": "failed",
+        "targetRequests": 2, "auditRecords": 1, "mustNotContain": ["synthetic-api-key", "upstream detail"]
+      }
+    },
+    {
+      "id": "cli-check-version-diagnostic-with-tool-disabled",
+      "base": "version_get-success",
+      "action": "cli-check",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "version_get,environment_list,environment_get,container_list,container_counts,container_processes,container_logs,project_list,project_get,project_compose,project_runtime,project_counts,project_updates,image_list,image_get,image_update_summary,volume_list,volume_get,volume_usage,network_list,network_get,system_docker_info,system_disk_usage,activity_list,activity_get,event_list,vulnerability_summary"
+      },
+      "expected": {
+        "exitCode": 2, "checkedTools": [], "notCheckedTools": ["container_get"], "versionCheck": "matched",
+        "targetRequests": 2, "auditRecords": 0, "mustNotContain": ["synthetic-api-key"]
+      }
+    },
+    {
       "id": "startup-version-mismatch-warns-safely",
       "base": "container_get-success",
       "action": "startup",

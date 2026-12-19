@@ -35,6 +35,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Case | Setup and stimulus | Expected observation |
 |---|---|---|
 | Discovery | Start each preset and apply allow/deny overrides. | Read-only exposes the 28 read tools; operator excludes destructive tools; full exposes all 42; deny wins. Verify names, groups and annotations against the catalogue. |
+| Naming and startup | Check connector, portal and prefixed-name limits at and above their boundaries; return matching, mismatched and unavailable startup versions. | Invalid name configuration fails safely. Version mismatch or unavailability emits only its fixed safe warning without preventing service. |
 | Refusal | Call a disabled tool directly. | Call is refused and audited; no Arcane request is sent. |
 | Environment | Use a single environment, an explicit or configured ID, an unambiguous name, multiple environments and duplicate names. | Resolution follows [read-inputs.md](read-inputs.md); ambiguity is reported instead of selecting arbitrarily. |
 | Path safety | Submit traversal, separators, encoded separators and malformed IDs. | Invalid path inputs are rejected before the target Arcane operation; valid path segments are encoded. Environment discovery requests are distinct. |
