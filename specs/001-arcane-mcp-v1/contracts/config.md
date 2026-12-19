@@ -5,6 +5,7 @@ Precedence: environment variables > config file (`ARCANE_CONFIG`, default `/conf
 below. A missing default file is treated as empty; an explicitly configured file that cannot be
 read, malformed JSON, a non-object root, non-string values, unknown file keys and unknown
 `ARCANE_` or `MCP_` environment settings fail startup with a safe error.
+`ARCANE_CONFIG` is a bootstrap environment setting and is not permitted inside the config file.
 
 | Variable | Default | Meaning |
 |---|---|---|

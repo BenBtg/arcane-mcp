@@ -68,6 +68,10 @@ For GET requests only, retry connection failures, request timeouts and HTTP 429,
 The default two retries mean at most three attempts. Wait `ARCANE_RETRY_BASE_MS` before the first
 retry, doubling for each subsequent retry and capping at `ARCANE_RETRY_MAX_MS`; no random jitter
 is used. If a valid `Retry-After` requests a longer delay, honor it up to that configured cap.
+After trimming HTTP optional whitespace, interpret `Retry-After` as nonnegative ASCII decimal
+integer seconds or an RFC 9110 HTTP-date; for a date, use the wall clock when the response is
+received and treat past dates as zero delay. Ignore invalid values. Avoid numeric overflow by
+comparing large delays to the cap before converting or multiplying. Measure waits with a monotonic clock.
 Other HTTP statuses are not retried. Every non-stream request attempt uses
 `ARCANE_REQUEST_TIMEOUT_S`; deploy streams use `ARCANE_DEPLOY_TIMEOUT_S`. Never automatically
 retry a non-GET request. An internal GET retry does not create an additional tool-call audit record.
