@@ -145,6 +145,10 @@ For `action: http-origin`, do not initialize MCP beforehand: send one request to
 specified `Origin` omitted when null, the indicated valid, invalid or missing bearer credential,
 and optional preflight headers exactly as supplied. `valid-mixedcase-scheme` sends
 `bEaReR  <configured-token>`; `malformed` sends `Bearer<configured-token>` with no separator.
+`duplicate` sends two Authorization fields, one with the valid bearer and one with
+`synthetic-invalid-token`; an array-valued Origin sends each element as a separate Origin field.
+Use a raw HTTP adapter that actually transmits duplicate fields; if unavailable, mark the
+corresponding subcase not-run rather than silently combining or dropping them.
 For POST, send an MCP JSON-RPC `initialize`
 request with ID 1, protocol version `2025-03-26`, empty capabilities and client name/version
 `fixture`/`1`; accept a valid negotiated initialize result for HTTP 200. For POST, send

@@ -258,8 +258,13 @@
           "required": ["method", "origin", "authorization"],
           "properties": {
             "method": {"enum": ["POST", "OPTIONS"]},
-            "origin": {"type": ["string", "null"]},
-            "authorization": {"enum": ["valid", "valid-mixedcase-scheme", "missing", "invalid", "malformed"]},
+            "origin": {
+              "oneOf": [
+                {"type": ["string", "null"]},
+                {"type": "array", "minItems": 2, "items": {"type": "string"}}
+              ]
+            },
+            "authorization": {"enum": ["valid", "valid-mixedcase-scheme", "missing", "invalid", "malformed", "duplicate"]},
             "requestMethod": {"type": "string"},
             "requestHeaders": {"type": "string"}
           },

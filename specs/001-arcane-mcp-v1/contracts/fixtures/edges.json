@@ -3,6 +3,27 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "http-auth-rejects-duplicate-authorization",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http"},
+      "httpProbe": {"method": "POST", "origin": null, "authorization": "duplicate"},
+      "expected": {
+        "httpStatus": 401, "httpAllowOrigin": null, "httpMcpDispatched": false, "targetRequests": 0,
+        "mustNotContain": ["synthetic-http-token", "synthetic-invalid-token"]
+      }
+    },
+    {
+      "id": "origin-duplicate-fields-denied",
+      "base": "container_get-success",
+      "action": "http-origin",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example"},
+      "httpProbe": {
+        "method": "POST", "origin": ["https://client.example", "https://client.example"], "authorization": "valid"
+      },
+      "expected": {"httpStatus": 403, "httpAllowOrigin": null, "httpEmptyBody": true, "httpMcpDispatched": false, "targetRequests": 0}
+    },
+    {
       "id": "container-delete-ownership-unknown",
       "base": "container_delete-success",
       "removeFromExchangeResponse": {"exchange": 0, "pointer": "/data/composeInfo"},
