@@ -20,7 +20,9 @@ Read each newline-delimited stream until the first terminal event. A JSON `done:
 confirms success; a nonempty string `error` confirms failure. If both appear in one event, error
 takes precedence. Nonterminal lines can be plain text or JSON: count them but never return or log
 their arbitrary content. Exclude activity-start and terminal events from the count. If a line
-exceeds `ARCANE_STREAM_LINE_MAX_BYTES`, stop reading and report unknown outcome. Never report
+exceeds `ARCANE_STREAM_LINE_MAX_BYTES`, stop reading and report unknown outcome. Count bytes after
+HTTP content decoding and before UTF-8 decoding, excluding the LF delimiter but including a
+preceding CR. Process a final nonempty unterminated line at EOF. Never report
 success solely from HTTP 200. EOF or timeout without a terminal event is an unknown outcome, not
 a confirmed write; include the first received activity ID if available. Ignore lines after the
 first terminal event.

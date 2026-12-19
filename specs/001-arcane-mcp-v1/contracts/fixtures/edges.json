@@ -13050,6 +13050,66 @@
       }
     },
     {
+      "id": "stream-exact-line-byte-limit",
+      "base": "project_deploy-success",
+      "config": {
+        "ARCANE_STREAM_LINE_MAX_BYTES": "64"
+      },
+      "replaceExchange": 0,
+      "streamLines": [
+        {
+          "json": {
+            "type": "activity",
+            "activityId": "activity-1"
+          }
+        },
+        {
+          "repeatText": "x",
+          "count": 64
+        },
+        {
+          "json": {
+            "done": true
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "readBackRequests": 1,
+        "mustNotContain": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "confirmed": true,
+            "streamOutcome": "success",
+            "activityId": "activity-1",
+            "progressEvents": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "stream-final-terminal-without-newline",
+      "base": "project_deploy-success",
+      "replaceExchange": 0,
+      "text": "{\"done\":true}",
+      "expected": {
+        "isError": false,
+        "confirmedWrite": true,
+        "readBackRequests": 1,
+        "structuredSubset": {
+          "outcome": "success",
+          "data": {
+            "confirmed": true,
+            "streamOutcome": "success",
+            "progressEvents": 0
+          }
+        },
+        "structuredAbsentPaths": ["/data/activityId"]
+      }
+    },
+    {
       "id": "logs-download-exact-raw-byte-limit",
       "base": "container_logs-success",
       "config": {
