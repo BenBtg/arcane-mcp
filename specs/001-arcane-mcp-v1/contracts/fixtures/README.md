@@ -17,6 +17,13 @@ evidence that the contract, scenario coverage or implementation is complete.
 `baseline.json` supplies one success scenario for each tool, default settings, auxiliary discovery
 mocks, target exchanges and expected outcomes. Start a fresh server and mock for each scenario.
 Merge the fixture settings into otherwise default configuration and do not supply a prefix.
+Run every scenario separately for each applicable transport. The report's transport supplies
+`MCP_TRANSPORT` unless a scenario explicitly specifies it; an explicit different transport makes
+that scenario not applicable to the report. For HTTP, supply the synthetic bearer token
+`synthetic-http-token`, `MCP_HTTP_HOST=127.0.0.1`, and an available nonzero
+`MCP_HTTP_PORT` unless the scenario overrides them. Scenario settings otherwise take precedence
+over baseline settings. The maximum-port validation case uses stdio so an occupied port does not
+turn a valid configuration into a spurious failure.
 `input` is the MCP tool argument object. Follow `exchanges` in order; an exchange contains an
 expected request and a mock response. `auxiliaryMocks` may serve the listed non-mutating
 discovery operations separately from target exchanges. Once the tool call begins, a request

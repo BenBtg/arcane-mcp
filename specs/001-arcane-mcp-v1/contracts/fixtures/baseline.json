@@ -10,6 +10,8 @@
   "globalExpectations": {
     "forbiddenInResponsesDiagnosticsAndAudit": [
       "synthetic-api-key",
+      "synthetic-http-token",
+      "synthetic-invalid-token",
       "synthetic-fixture-secret",
       "fixture-private-command",
       "fixture-private-activity",

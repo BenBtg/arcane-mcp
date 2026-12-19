@@ -20,7 +20,10 @@ The optional `configuration` object may contain only these nonsecret keys: `ARCA
 
 `results` contains exactly one entry for every baseline and edge scenario ID in the selected
 fixture revision, with no duplicates. An unselected scenario is `not-run` with reason
-`not-selected`; a missing scenario is not a pass. A scenario without expanded subcases has one
+`not-selected`; a scenario explicitly requiring a different transport is `not-run` with reason
+`not-applicable`. Neither is a pass, and a missing scenario is not a pass. Full conformance for
+one transport requires every applicable scenario to pass; a `not-applicable` scenario is not a
+coverage failure for that transport. A scenario without expanded subcases has one
 subcase. For `splitAtEveryByteBoundary`, test one unsplit body and one split after each byte
 position from 1 through length minus 1. The split must reach the consumer as an actual chunk
 boundary; separate network writes alone do not prove this. Use an instrumented test adapter or

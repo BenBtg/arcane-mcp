@@ -14789,7 +14789,8 @@
       "base": "container_get-success",
       "action": "startup",
       "config": {
-        "MCP_HTTP_PORT": "65535"
+        "MCP_HTTP_PORT": "65535",
+        "MCP_TRANSPORT": "stdio"
       },
       "expected": {
         "startup": "succeeded",
