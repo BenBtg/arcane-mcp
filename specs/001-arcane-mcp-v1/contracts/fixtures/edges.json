@@ -13050,6 +13050,71 @@
       }
     },
     {
+      "id": "config-file-applies-when-environment-omits-key",
+      "base": "container_logs-success",
+      "configFile": {
+        "ARCANE_LOG_DEFAULT_LINES": "1"
+      },
+      "replaceExchange": 0,
+      "text": "old\nnew\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "new\n"
+          },
+          "warnings": [
+            "best-effort"
+          ],
+          "truncated": false
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\nnew\n"
+      }
+    },
+    {
+      "id": "environment-config-overrides-config-file",
+      "base": "container_list-success",
+      "configFile": {
+        "ARCANE_LIST_MAX_LIMIT": "5"
+      },
+      "config": {
+        "ARCANE_LIST_MAX_LIMIT": "3"
+      },
+      "input": {
+        "limit": 4
+      },
+      "expected": {
+        "isError": true,
+        "targetRequests": 0,
+        "auditRecords": 1,
+        "structuredSubset": {
+          "outcome": "error",
+          "data": {
+            "errorKind": "validation"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-file-unknown-key-rejected",
+      "base": "container_get-success",
+      "action": "startup",
+      "configFile": {
+        "ARCANE_UNKNOWN_FIXTURE": "synthetic-api-key"
+      },
+      "expected": {
+        "startup": "failed",
+        "targetRequests": 0,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
+      }
+    },
+    {
       "id": "project-update-missing-both-content-fields",
       "base": "project_update-success",
       "replaceInput": {
@@ -16718,6 +16783,56 @@
             "errorKind": "validation"
           }
         }
+      }
+    },
+    {
+      "id": "discovery-configured-limits",
+      "base": "container_get-success",
+      "action": "discover",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_LIST_MAX_LIMIT": "5",
+        "ARCANE_LOG_DEFAULT_LINES": "3",
+        "ARCANE_LOG_MAX_LINES": "10",
+        "ARCANE_ACTIVITY_MAX_MESSAGES": "7"
+      },
+      "expected": {
+        "targetRequests": 0,
+        "listedTools": [
+          "activity_get",
+          "activity_list",
+          "container_counts",
+          "container_get",
+          "container_list",
+          "container_logs",
+          "container_processes",
+          "environment_get",
+          "environment_list",
+          "event_list",
+          "image_get",
+          "image_list",
+          "image_update_summary",
+          "network_get",
+          "network_list",
+          "project_compose",
+          "project_counts",
+          "project_get",
+          "project_list",
+          "project_runtime",
+          "project_updates",
+          "system_disk_usage",
+          "system_docker_info",
+          "version_get",
+          "volume_get",
+          "volume_list",
+          "volume_usage",
+          "vulnerability_summary"
+        ],
+        "discoveryAnnotations": true,
+        "inputSchemasMatch": true,
+        "mustNotContain": [
+          "synthetic-api-key"
+        ]
       }
     }
   ]

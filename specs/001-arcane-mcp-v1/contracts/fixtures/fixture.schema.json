@@ -236,6 +236,7 @@
         "id": {"type": "string", "minLength": 1},
         "base": {"type": "string", "minLength": 1},
         "config": {"$ref": "#/$defs/settings"},
+        "configFile": {"type": "object", "additionalProperties": {"type": "string"}},
         "input": {"type": "object"},
         "replaceInput": {"type": "object"},
         "rawToolArgumentsJson": {"type": "string"},

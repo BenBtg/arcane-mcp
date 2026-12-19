@@ -16,7 +16,10 @@ evidence that the contract, scenario coverage or implementation is complete.
 
 `baseline.json` supplies one success scenario for each tool, default settings, auxiliary discovery
 mocks, target exchanges and expected outcomes. Start a fresh server and mock for each scenario.
-Merge the fixture settings into otherwise default configuration and do not supply a prefix.
+Remove inherited `ARCANE_`, `MCP_`, `AUDIT_LOG_FILE` and `LOG_LEVEL` settings before applying
+fixture settings to defaults. Point `ARCANE_CONFIG` at a private temporary file containing `{}`
+or the scenario's `configFile` object; do not read a host's default configuration or expose
+unrelated host secrets to the variant process. Do not supply a prefix unless a scenario specifies one.
 Run every scenario separately for each applicable transport. The report's transport supplies
 `MCP_TRANSPORT` unless a scenario explicitly specifies it; an explicit different transport makes
 that scenario not applicable to the report. For HTTP, supply the synthetic bearer token
