@@ -53,15 +53,18 @@ implement.
 
 ## Phase 3: US1 Inspect Docker state read-only (P1) 🎯 MVP
 
+The read-only stage is incomplete; review any existing partial implementation before resuming.
+
 - [ ] T021 [P] [US1] Tests (fail first) for environment resolution: by ID, by name, default when only one, error listing choices when several, error on duplicate names (`tests/unit/environment.test.ts`)
 - [ ] T022 [US1] Implement environment resolution + `environment_list`, `environment_get`, `version_get` (warns when Arcane ≠ pin) in `src/tools/environments.ts`, `src/tools/system.ts`
 - [ ] T023 [P] [US1] Container read tools `container_list|get|counts|processes|logs` in `src/tools/containers.ts` (logs: last N lines, byte cap) with behaviour tests
-- [ ] T024 [P] [US1] Project read tools `project_list|get|compose|runtime|counts|updates` in `src/tools/projects.ts`; `project_compose` redacts `.env` values unless `ARCANE_SHOW_ENV_VALUES`; test for redaction
+- [ ] T024 [P] [US1] Project read tools `project_list|get|compose|runtime|counts|updates` in `src/tools/projects.ts`; `project_compose` always redacts `.env` values; test for redaction
 - [ ] T025 [P] [US1] Image, volume, network read tools in `src/tools/images.ts`, `volumes.ts`, `networks.ts` with tests
 - [ ] T026 [P] [US1] `system_docker_info`, `system_disk_usage`, `activity_list|get`, `event_list`, `vulnerability_summary` with tests
 - [ ] T027 [US1] Shared formatting in `src/tools/format.ts` (sizes, dates, "unknown", `Showing X of Y`) with tests
 - [ ] T028 [US1] Security test: a 403 from Arcane on a read tool surfaces status, title, detail and permission (`tests/security/permission-error.test.ts`)
 - [ ] T029 [US1] `src/index.ts` CLI `serve --stdio`, `tools`; stdio smoke test listing 28 tools under the default preset
+- [ ] T065 [US1] Test the unstructured log and Compose redaction cases in the secret-leak matrix below, including warning and truncation behavior.
 
 **Checkpoint**: read-only MVP usable from Claude Code over stdio.
 
@@ -103,8 +106,9 @@ implement.
 ## Phase 7: US5 Know what the AI did (P2)
 
 - [ ] T048 [US5] `AUDIT_LOG_FILE` support with rotation-safe append; test that every call in a mixed session produces exactly one record
-- [ ] T049 [US5] Seeded-secret test across all write tools: no secret value appears in stdout, stderr or audit file
+- [ ] T049 [US5] Seeded-secret test across all write tools: no seeded secret appears in server diagnostics or audit records. In stdio mode, distinguish these from MCP protocol responses, which may contain best-effort-redacted unstructured output.
 - [ ] T050 [US5] Document audit format in `docs/audit.md`
+- [ ] T066 [US5] Exercise the structured audit, diagnostics, error, and transport cases in the secret-leak matrix below, including success, refusal, failure and timeout paths.
 
 ---
 
@@ -142,6 +146,43 @@ implement.
 - Phase 1 → Phase 2 → US1 (MVP) → US3 → US2 → (US4, US5, US6, US7 in parallel) → Polish.
 - US2 needs T034–T035 (stream) before T039; T036–T037 before T038.
 - US7 image work (T057–T058) can start any time after Phase 2.
+- T065 accompanies the read tools; T066 accompanies audit and transport work. Both use synthetic
+  local fixtures only, never real credentials or production logs.
+
+## Secret-leak test matrix
+
+These are planned cases, not claims that current code handles them. Unstructured logs and Compose
+content are best-effort: tests must record what is recognized and document residual exposure rather
+than claim arbitrary unknown secrets can always be detected.
+
+- **Recognizable text**: seed synthetic API keys, bearer headers, URL userinfo, registry passwords,
+  and secret-looking assignments in log and Compose text; cover mixed case, whitespace, quoting,
+  embedded `=` or `:`, JSON, YAML, dotenv syntax, arrays and nested objects. Verify documented
+  supported forms are masked while ordinary diagnostic context remains usable.
+- **Multiline and stream boundaries**: place supported secrets in multiline YAML blocks and private
+  key blocks, across adjacent chunks, around UTF-8 boundaries and ANSI/control sequences, and at
+  the last-line and byte-cap boundaries. Confirm no recognizable fragment escapes due to chunking
+  or truncation, and truncation is disclosed. Explicitly document any unsupported variants.
+- **Encoded or transformed values**: use URL-encoded, JSON-escaped, base64-encoded and partial or
+  split examples. For each, specify whether detection is supported; if not, demonstrate and
+  document the residual risk rather than asserting redaction.
+- **`.env` handling**: test string, array and object representations, quoted and multiline values,
+  absent values and repeated values in other fields. Verify `.env` field values are suppressed in
+  structured output, audit and diagnostics regardless of `ARCANE_SHOW_ENV_VALUES`; test both
+  settings. A value independently printed in arbitrary unstructured logs is subject only to the
+  stated best-effort policy, not a guarantee.
+- **Error and audit channels**: seed values in tool arguments, Arcane problem details and field
+  errors, failed deploy progress, retry and timeout messages, exception text, tool names or
+  metadata, startup/config errors and audit write failures. Inspect server diagnostics and audit
+  records across success, refusal and failure, without recording the seeded values in test logs.
+- **Transport and access**: inspect structured audit records on stderr in stdio mode and the
+  configured HTTP/file channels separately from MCP response payloads. Verify unauthorized calls
+  cannot retrieve log content, warnings accompany unstructured output, and Arcane's own log data
+  is never modified. Confirm normal and error paths do not emit secrets into diagnostics.
+- **Limits and false positives**: exercise empty, very short, repeated and overlapping secret
+  values, huge lines, malformed inputs and oversized payloads; verify bounded resource use and
+  preserve nonsensitive diagnostics where possible. Do not equate best-effort tests with proof
+  that every unknown secret is removed.
 
 ## Parallel examples
 

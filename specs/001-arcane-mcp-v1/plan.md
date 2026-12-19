@@ -33,8 +33,9 @@ HTTP server for request capture; opt-in live tests against a real Arcane (`ARCAN
 **Performance Goals**: read tools answer in under 2 s on a home server; deploy tools wait up to a
 configurable timeout (default 10 min) for the stream to finish
 
-**Constraints**: read-only by default; no secrets in output; tool names ≤ 40 chars; image compile
-stage runs natively (no QEMU)
+**Constraints**: read-only by default; redact secrets in structured output and use best-effort
+redaction with a warning for unstructured logs and Compose content; tool names ≤ 40 chars; image
+compile stage runs natively (no QEMU)
 
 **Scale/Scope**: single operator, 1–5 environments; 42 tools in v1 (28 read, 12 write, 2 destructive)
 

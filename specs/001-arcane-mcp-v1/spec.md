@@ -286,7 +286,9 @@ health check passes; the portal lists the tools.
 **Security**
 
 - **FR-050**: Secrets (Arcane API key, client credentials, `.env` values, registry passwords) MUST
-  never appear in logs, tool output or audit records.
+  not appear in server logs, structured tool output or audit records. Unstructured container logs
+  and Compose content are shared through MCP with best-effort redaction and a warning; unknown
+  secrets may remain. This does not alter Arcane's own logs.
 - **FR-051**: Every caller-supplied ID or name used in a request path MUST be validated and encoded.
 - **FR-052**: HTTP mode MUST require a client credential (bearer token) by default; the operator may
   explicitly disable it only for a loopback-only bind, and the server MUST log a warning when it does.

@@ -26,7 +26,7 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 | `container_logs` [containers] | `download-container-logs` (last N lines kept client-side) | `containers:logs` |
 | `project_list` [projects] | `list-projects` | `projects:list` |
 | `project_get` [projects] | `get-project` | `projects:read` |
-| `project_compose` [projects] | `get-project-compose` (`.env` values redacted unless operator sets `ARCANE_SHOW_ENV_VALUES=true`) | `projects:read` |
+| `project_compose` [projects] | `get-project-compose` (`.env` values always redacted) | `projects:read` |
 | `project_runtime` [projects] | `get-project-runtime` | `projects:read` |
 | `project_counts` [projects] | `get-project-status-counts` | `projects:list` |
 | `project_updates` [projects] | `get-project-updates` | `projects:read` |
@@ -72,6 +72,8 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 ## Output contract (all tools)
 
 - Plain text, first line states the result (e.g. `Deployed project "demo": 2/2 services running`).
+- Container logs and Compose content use best-effort redaction and warn that unknown secrets may
+  remain; Arcane's own logs are not modified.
 - Lists end with `Showing X of Y (start=S, limit=L)`.
 - Absent optional fields render as `unknown` or are omitted.
 - Failures return `isError: true` with `Arcane <status> <title>: <detail>` and field errors.

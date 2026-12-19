@@ -15,7 +15,7 @@ below. Unknown file keys and unknown `ARCANE_` or `MCP_` environment settings fa
 | `MCP_TOOL_PREFIX` | (empty) | Optional prefix added to every tool name, e.g. `arcane_` for a client that does not namespace tools. Leave empty behind a Cloudflare portal (it adds `<serverId>_`) |
 | `MCP_CONNECTOR_NAME` | `Arcane_MCP` | Connector name used to validate the composed tool-name budget (maximum 16 characters) |
 | `MCP_PORTAL_ID` | `arcane` | Cloudflare portal server ID used to validate the tool-name budget (maximum 8 characters; no underscores) |
-| `ARCANE_SHOW_ENV_VALUES` | `false` | Show `.env` values in `project_compose` |
+| `ARCANE_SHOW_ENV_VALUES` | `false` | Deprecated; `.env` values remain redacted even when set to `true` |
 | `ARCANE_TLS_INSECURE` | `false` | Skip TLS verification to Arcane (logged as a warning) |
 | `ARCANE_DEPLOY_TIMEOUT_S` | `600` | Max wait for deploy/redeploy/pull streams |
 | `MCP_TRANSPORT` | `stdio` | `stdio` \| `http` |
