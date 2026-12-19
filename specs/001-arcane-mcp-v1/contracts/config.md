@@ -99,6 +99,8 @@ Origin gate to all HTTP requests, including `/healthz` and preflight, before inv
   entries and removing duplicates. The empty string permits no Origin-bearing request. Reject empty
   entries in a nonempty list, wildcards, `null`, and entries other than one ASCII serialized
   `http` or `https` origin with host and optional port, without userinfo, path, query or fragment.
+  Also reject any entry containing a nonempty configured Arcane API key or MCP bearer token as an
+  exact substring, so an allowed Origin cannot reflect a known credential.
   Invalid settings fail startup with a fixed safe error, without echoing their contents.
 - A request with no Origin passes this gate and still follows the endpoint's usual authentication
   rules. A request with one Origin passes only when it is a single valid origin exactly equal,

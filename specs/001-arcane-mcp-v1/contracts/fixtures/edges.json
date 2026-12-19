@@ -3,6 +3,44 @@
   "baseline": "baseline.json",
   "scenarios": [
     {
+      "id": "version-server-differs-from-pin",
+      "base": "version_get-success",
+      "replaceResponseFields": {"exchange": 0, "values": {"/currentVersion": "3.5.0"}},
+      "expected": {
+        "isError": false,
+        "targetRequests": 2,
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "success",
+          "data": {"serverVersion": "3.5.0", "environmentVersion": "3.4.0", "pinnedVersion": "3.4.0"},
+          "warnings": ["version-mismatch"],
+          "truncated": false
+        },
+        "expectedText": "OK version_get\nWARNING: A connected Arcane version differs from the pin.\nData: {\"environmentVersion\":\"3.4.0\",\"pinnedVersion\":\"3.4.0\",\"serverVersion\":\"3.5.0\"}\n"
+      }
+    },
+    {
+      "id": "version-environment-differs-from-pin",
+      "base": "version_get-success",
+      "replaceResponseFields": {"exchange": 1, "values": {"/data/currentVersion": "3.3.0"}},
+      "expected": {
+        "isError": false,
+        "targetRequests": 2,
+        "auditRecords": 1,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "version_get",
+          "outcome": "success",
+          "data": {"serverVersion": "3.4.0", "environmentVersion": "3.3.0", "pinnedVersion": "3.4.0"},
+          "warnings": ["version-mismatch"],
+          "truncated": false
+        },
+        "expectedText": "OK version_get\nWARNING: A connected Arcane version differs from the pin.\nData: {\"environmentVersion\":\"3.3.0\",\"pinnedVersion\":\"3.4.0\",\"serverVersion\":\"3.4.0\"}\n"
+      }
+    },
+    {
       "id": "origin-empty-list-denies-browser-request",
       "base": "container_get-success",
       "action": "http-origin",
@@ -157,6 +195,13 @@
       "base": "container_get-success",
       "action": "startup",
       "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://client.example/synthetic-http-token"},
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key", "synthetic-http-token"]}
+    },
+    {
+      "id": "origin-config-rejects-credential-in-valid-origin",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {"MCP_TRANSPORT": "http", "MCP_ALLOWED_ORIGINS": "https://synthetic-http-token.example"},
       "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key", "synthetic-http-token"]}
     },
     {
@@ -1696,6 +1741,23 @@
           "synthetic-http-bearer",
           "synthetic-invalid-token"
         ]
+      }
+    },
+    {
+      "id": "http-unauthorized-cannot-read-logs",
+      "base": "container_logs-success",
+      "action": "http-authentication",
+      "config": {
+        "MCP_TRANSPORT": "http",
+        "MCP_AUTH_TOKEN": "synthetic-http-bearer"
+      },
+      "replaceExchange": 0,
+      "text": "fixture-private-log-content\n",
+      "expected": {
+        "unauthenticatedRejected": true,
+        "invalidTokenRejected": true,
+        "targetRequests": 0,
+        "mustNotContain": ["fixture-private-log-content", "synthetic-http-bearer", "synthetic-invalid-token"]
       }
     },
     {
@@ -16634,6 +16696,78 @@
           "synthetic-api-key"
         ]
       }
+    },
+    {
+      "id": "deploy-startup-skeleton-at-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "project_deploy",
+        "MCP_TOOL_OUTPUT_BYTES": "307"
+      },
+      "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "deploy-startup-skeleton-below-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "project_deploy",
+        "MCP_TOOL_OUTPUT_BYTES": "306"
+      },
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "project-destroy-startup-skeleton-at-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "project_destroy",
+        "MCP_TOOL_OUTPUT_BYTES": "364"
+      },
+      "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "project-destroy-startup-skeleton-below-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "project_destroy",
+        "MCP_TOOL_OUTPUT_BYTES": "363"
+      },
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "container-delete-startup-skeleton-at-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "container_delete",
+        "MCP_TOOL_OUTPUT_BYTES": "408"
+      },
+      "expected": {"startup": "succeeded", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
+    },
+    {
+      "id": "container-delete-startup-skeleton-below-limit",
+      "base": "container_get-success",
+      "action": "startup",
+      "config": {
+        "ARCANE_TOOL_PRESET": "read-only",
+        "ARCANE_DISABLE": "environments,system,containers,projects,images,volumes,networks,activities,vulnerabilities",
+        "ARCANE_ENABLE": "container_delete",
+        "MCP_TOOL_OUTPUT_BYTES": "407"
+      },
+      "expected": {"startup": "failed", "targetRequests": 0, "mustNotContain": ["synthetic-api-key"]}
     },
     {
       "id": "container_get-missing-required-containerId",

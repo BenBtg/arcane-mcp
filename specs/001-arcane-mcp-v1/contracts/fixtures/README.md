@@ -115,8 +115,11 @@ delay. For `action: startup`, no tool call is made. For `startup: succeeded`, es
 using MCP initialization in stdio mode or `/healthz` in HTTP mode, then terminate the fresh server.
 For `discover-and-call`, first inspect tool
 discovery, then directly call the disabled name. In HTTP mode, authenticate with the configured
-synthetic token, except `http-authentication`, which sends one request without a token and one
-with `synthetic-invalid-token`; both target the MCP endpoint without invoking a tool.
+synthetic token, except `http-authentication`, which sends two raw JSON-RPC `tools/call` POSTs
+using the baseline tool and input, one without a token and one with `synthetic-invalid-token`.
+Do not initialize MCP first. Both must return 401 before tool dispatch; assert no target request
+or tool-call audit record, and check response headers and body as well as diagnostics and audit
+for every forbidden marker.
 For `action: discover`, initialize MCP and list tools without invoking any. Compare `listedTools`
 as an unordered exact set of published names. When `discoveryAnnotations` is true, compare all four
 explicit annotation booleans against the catalogue's class rules for every listed tool. When
@@ -131,7 +134,8 @@ request with ID 1, protocol version `2025-03-26`, empty capabilities and client 
 `fixture`/`1`; accept a valid negotiated initialize result for HTTP 200. For POST, send
 `Accept: application/json, text/event-stream` and `Content-Type: application/json`. For OPTIONS,
 send no body and add the specified request-method and request-headers fields. Count MCP
-dispatch separately from target Arcane requests. For rejected requests and all preflights, assert
+dispatch separately from target Arcane requests, using an instrumented adapter or equivalent
+observable mechanism; report the subcase not-run if dispatch cannot be observed. For rejected requests and all preflights, assert
 no tool call or tool-call audit; for successful initialization, assert no tool call. Check
 `httpStatus`, exact `Access-Control-Allow-Origin` or its absence, empty body where specified, and
 the contract's `Vary` requirements. If `httpPreflightAllowed` is true, require the exact permitted
