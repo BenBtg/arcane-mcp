@@ -24,7 +24,11 @@ every variant. Operator-configurable limits and their defaults are in [config.md
   maximum. All numeric inputs and configured integers must be exactly representable JSON
   safe integers.
 - `container_logs.lines` is an integer from one through `ARCANE_LOG_MAX_LINES`; omission uses
-  `ARCANE_LOG_DEFAULT_LINES`. Reject an invalid value rather than silently clamping it.
+  `ARCANE_LOG_DEFAULT_LINES`. Reject an invalid value rather than silently clamping it. After
+  redacting the complete decoded stream, select the last requested number of lines. A line ends
+  with LF or, for the last line, EOF; retain the LF and any preceding CR verbatim. A final LF
+  does not create an additional empty line, but consecutive LFs do represent blank lines. Empty
+  input has no lines. Requested line selection alone does not set the byte-truncation warning.
 - `project_create` requires nonempty `name` and `composeContent`; `project_update` requires at
   least one of `composeContent` and `envContent`. `project_restart.services` accepts an empty
   array to target all services, but an entry must be nonempty. Preserve array order and serialize

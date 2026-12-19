@@ -13050,6 +13050,54 @@
       }
     },
     {
+      "id": "logs-lines-preserve-blank-and-unterminated",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 2
+      },
+      "replaceExchange": 0,
+      "text": "old\r\n\nlast",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "\nlast"
+          },
+          "warnings": ["best-effort"],
+          "truncated": false
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\n\nlast"
+      }
+    },
+    {
+      "id": "logs-lines-trailing-newline",
+      "base": "container_logs-success",
+      "input": {
+        "lines": 1
+      },
+      "replaceExchange": 0,
+      "text": "old\nlast\n",
+      "expected": {
+        "isError": false,
+        "requiresBestEffortWarning": true,
+        "structuredContent": {
+          "contractVersion": "1",
+          "tool": "container_logs",
+          "outcome": "success",
+          "data": {
+            "text": "last\n"
+          },
+          "warnings": ["best-effort"],
+          "truncated": false
+        },
+        "expectedText": "OK container_logs\nWARNING: Unknown or transformed secrets may remain.\nLog:\nlast\n"
+      }
+    },
+    {
       "id": "project-runtime-missing-optional-services",
       "base": "project_runtime-success",
       "removeFromExchangeResponse": {
