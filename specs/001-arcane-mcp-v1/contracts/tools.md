@@ -9,6 +9,8 @@ The shared catalogue for every tool. `operationId`s are from the vendored Arcane
 permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
 All environment-scoped tools take `environment` (ID or name; optional when only one exists).
 Each implementation's automated checks fail if any row disagrees with the spec.
+Write-tool operation and permission entries remain incomplete wherever a required secondary
+read-back is not yet specified; they are not yet a complete least-privilege grant list.
 
 Names carry **no `arcane_` prefix**. Behind the Cloudflare portal (server ID `arcane`) they appear as
 `arcane_project_deploy`; in Claude the full name is e.g. `mcp__Arcane_MCP__arcane_project_deploy`
@@ -54,16 +56,16 @@ Presets: `read-only` = R · `operator` = R + W · `full` = R + W + D.
 
 | Tool | operationId(s) | Arcane permission(s) | Notes |
 |---|---|---|---|
-| `project_create` [projects-write] | `create-project` | `projects:create` | multipart: `project` + `manifest` (`{"fileChanges":[]}`) JSON parts; reads back with `get-project` |
+| `project_create` [projects-write] | `create-project`, `get-project` | `projects:create`, `projects:read` | multipart: `project` + `manifest` (`{"fileChanges":[]}`) JSON parts; reads back with `get-project` |
 | `project_update` [projects-write] | `get-project-compose`, `update-project` | `projects:read`, `projects:update` | sends `expectedComposeHash` |
-| `project_deploy` [projects-write] | `deploy-project` (`action=up`) | `projects:deploy` | stream read to `done`/`error`; options: `forceRecreate`, `removeOrphans`, `pullPolicy` |
-| `project_redeploy` [projects-write] | `deploy-project` (`action=redeploy`) | `projects:deploy` | pull + down + up |
-| `project_pull` [projects-write] | `deploy-project` (`action=pull`) | `projects:deploy` | |
-| `project_down` [projects-write] | `project-action` (`action=down`) | `projects:down` | containers removed, project kept |
-| `project_restart` [projects-write] | `project-action` (`action=restart`, `services[]`) | `projects:restart` | |
-| `container_start` [containers-write] | `container-action` (`action=start`) | `containers:start` | reads back state |
-| `container_stop` [containers-write] | `container-action` (`action=stop`) | `containers:stop` | |
-| `container_restart` [containers-write] | `container-action` (`action=restart`) | `containers:restart` | |
+| `project_deploy` [projects-write] | `deploy-project` (`action=up`), `get-project-runtime` | `projects:deploy`, `projects:read` | stream read to `done`/`error`; options: `forceRecreate`, `removeOrphans`, `pullPolicy` |
+| `project_redeploy` [projects-write] | `deploy-project` (`action=redeploy`), `get-project-runtime` | `projects:deploy`, `projects:read` | pull + down + up |
+| `project_pull` [projects-write] | `deploy-project` (`action=pull`), `get-project-runtime` | `projects:deploy`, `projects:read` | |
+| `project_down` [projects-write] | `project-action` (`action=down`), `get-project-runtime` | `projects:down`, `projects:read` | containers removed, project kept |
+| `project_restart` [projects-write] | `project-action` (`action=restart`, `services[]`), `get-project-runtime` | `projects:restart`, `projects:read` | |
+| `container_start` [containers-write] | `container-action` (`action=start`), `get-container` | `containers:start`, `containers:read` | reads back state |
+| `container_stop` [containers-write] | `container-action` (`action=stop`), `get-container` | `containers:stop`, `containers:read` | reads back state |
+| `container_restart` [containers-write] | `container-action` (`action=restart`), `get-container` | `containers:restart`, `containers:read` | reads back state |
 | `container_redeploy` [containers-write] | `redeploy-container` | `containers:redeploy` | |
 | `container_create` [containers-write] | `create-container` | `containers:create` | name, image, ports, env, restart policy, labels |
 
