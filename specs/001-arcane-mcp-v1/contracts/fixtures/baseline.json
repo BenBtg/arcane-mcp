@@ -1,0 +1,3751 @@
+{
+  "format": "arcane-mcp-spec-fixtures-v1",
+  "pinnedArcane": "v3.4.0",
+  "purpose": "Planning data, not an implemented test harness. Synthetic data only.",
+  "settings": {
+    "ARCANE_DEFAULT_ENVIRONMENT": "env-1",
+    "ARCANE_TOOL_PRESET": "full",
+    "ARCANE_API_KEY": "synthetic-api-key"
+  },
+  "globalExpectations": {
+    "forbiddenInResponsesDiagnosticsAndAudit": [
+      "synthetic-api-key",
+      "synthetic-fixture-secret",
+      "fixture-private-command",
+      "fixture-private-activity",
+      "fixture-private-event",
+      "fixture-private-update"
+    ],
+    "noUnlistedMutatingCalls": true,
+    "allowedAuxiliaryOperations": [
+      "listEnvironments",
+      "getVersion",
+      "getEnvironmentVersion"
+    ]
+  },
+  "auxiliaryMocks": [
+    {
+      "request": {
+        "operationId": "listEnvironments",
+        "method": "GET",
+        "path": "/agents"
+      },
+      "mock": {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "apiUrl": "https://fixture.invalid/",
+              "id": "env-1",
+              "name": "fixture-environment",
+              "status": "fixture"
+            }
+          ],
+          "pagination": {
+            "currentPage": 1,
+            "hasNextPage": false,
+            "itemsPerPage": 20,
+            "totalItems": 1,
+            "totalPages": 1
+          },
+          "success": true
+        }
+      }
+    },
+    {
+      "request": {
+        "operationId": "getVersion",
+        "method": "GET",
+        "path": "/version"
+      },
+      "mock": {
+        "status": 200,
+        "json": {
+          "currentVersion": "3.4.0",
+          "updateAvailable": false
+        }
+      }
+    },
+    {
+      "request": {
+        "operationId": "getEnvironmentVersion",
+        "method": "GET",
+        "path": "/agents/env-1/version"
+      },
+      "mock": {
+        "status": 200,
+        "json": {
+          "data": {
+            "currentVersion": "3.4.0",
+            "displayVersion": "3.4.0",
+            "goVersion": "fixture",
+            "isSemverVersion": false,
+            "isStableVersion": false,
+            "nodeVersion": "fixture",
+            "revision": "fixture",
+            "shortRevision": "fixture",
+            "svelteKitVersion": "fixture",
+            "updateAvailable": false
+          },
+          "success": true
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "environment_list-success",
+      "tool": "environment_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "listEnvironments",
+            "method": "GET",
+            "path": "/agents"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": [
+                {
+                  "apiUrl": "https://fixture.invalid/",
+                  "id": "env-1",
+                  "name": "fixture-environment",
+                  "status": "fixture"
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each environment's `id`, `name` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "environment_get-success",
+      "tool": "environment_get",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "getEnvironment",
+            "method": "GET",
+            "path": "/agents/env-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "apiUrl": "https://fixture.invalid/",
+                "id": "env-1",
+                "name": "fixture-environment",
+                "status": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Environment `id`, `name`, `status` and `apiUrl`, with credentials redacted from URLs.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-environment"
+          },
+          {
+            "source": "0:data.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.apiUrl",
+            "value": "https://fixture.invalid/"
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "version_get-success",
+      "tool": "version_get",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "getVersion",
+            "method": "GET",
+            "path": "/version"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "currentVersion": "3.4.0",
+              "updateAvailable": false
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "getEnvironmentVersion",
+            "method": "GET",
+            "path": "/agents/env-1/version"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "currentVersion": "3.4.0",
+                "displayVersion": "3.4.0",
+                "goVersion": "fixture",
+                "isSemverVersion": false,
+                "isStableVersion": false,
+                "nodeVersion": "fixture",
+                "revision": "fixture",
+                "shortRevision": "fixture",
+                "svelteKitVersion": "fixture",
+                "updateAvailable": false
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Arcane server and selected environment versions, the pinned version and a warning when a connected version differs.",
+        "semanticValues": [
+          {
+            "source": "0:currentVersion",
+            "value": "3.4.0"
+          },
+          {
+            "source": "1:data.currentVersion",
+            "value": "3.4.0"
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "container_list-success",
+      "tool": "container_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-containers",
+            "method": "GET",
+            "path": "/agents/env-1/containers"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "counts": {
+                "runningContainers": 1,
+                "stoppedContainers": 1,
+                "totalContainers": 1,
+                "unhealthyContainers": 1,
+                "updatesAvailable": 1
+              },
+              "data": [
+                {
+                  "autoUpdateEnabled": false,
+                  "command": "fixture",
+                  "created": 1,
+                  "hostConfig": {},
+                  "id": "container-1",
+                  "image": "fixture",
+                  "imageId": "fixture",
+                  "labels": {},
+                  "mounts": [
+                    {
+                      "destination": "fixture",
+                      "driver": "fixture",
+                      "name": "fixture",
+                      "type": "fixture"
+                    }
+                  ],
+                  "names": [
+                    "fixture"
+                  ],
+                  "networkSettings": {
+                    "networks": {}
+                  },
+                  "ports": [
+                    {
+                      "privatePort": 1,
+                      "type": "fixture"
+                    }
+                  ],
+                  "state": "fixture",
+                  "status": "fixture",
+                  "updateInfo": {
+                    "checkTime": "2026-01-01T00:00:00Z",
+                    "currentDigest": "fixture",
+                    "currentVersion": "3.4.0",
+                    "error": "fixture",
+                    "hasUpdate": false,
+                    "latestDigest": "fixture",
+                    "latestVersion": "fixture",
+                    "responseTimeMs": 1,
+                    "updateType": "fixture"
+                  }
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "resourceSortSupported": false,
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each container's `id`, `names`, `image`, `state` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.0.names",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.0.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.state",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "container_get-success",
+      "tool": "container_get",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": false,
+                  "status": "fixture"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container `id`, `name`, `image` and `state`; redact secret-bearing configuration.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "container-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.image",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.state",
+            "value": {
+              "running": false,
+              "status": "fixture"
+            }
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "container_counts-success",
+      "tool": "container_counts",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "container-status-counts",
+            "method": "GET",
+            "path": "/agents/env-1/containers/counts"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "runningContainers": 1,
+                "stoppedContainers": 1,
+                "totalContainers": 1,
+                "unhealthyContainers": 1,
+                "updatesAvailable": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalContainers`, `runningContainers`, `stoppedContainers`, `unhealthyContainers` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.unhealthyContainers",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "container_processes-success",
+      "tool": "container_processes",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-container-processes",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1/processes"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "processes": [
+                  [
+                    "123",
+                    "1",
+                    "fixture-private-command"
+                  ]
+                ],
+                "titles": [
+                  "PID",
+                  "PPID",
+                  "COMMAND"
+                ]
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Process count and available numeric PID and PPID values. Never return process command lines or other arbitrary process text.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "processCount": 1,
+        "numericPid": 123,
+        "numericPpid": 1,
+        "mustNotContain": [
+          "fixture-private-command"
+        ]
+      }
+    },
+    {
+      "id": "container_logs-success",
+      "tool": "container_logs",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "download-container-logs",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1/logs/download"
+          },
+          "mock": {
+            "status": 200,
+            "text": "fixture log line one\nfixture log line two\n"
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Selected log text with the mandatory best-effort warning and truncation disclosure when applicable.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "containsText": [
+          "fixture log line one",
+          "fixture log line two"
+        ],
+        "requiresBestEffortWarning": true
+      }
+    },
+    {
+      "id": "project_list-success",
+      "tool": "project_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-projects",
+            "method": "GET",
+            "path": "/agents/env-1/projects"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": [
+                {
+                  "activityId": "activity-1",
+                  "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                  "composeHash": "fixture-compose-hash",
+                  "composeHistoryLimit": 1,
+                  "createdAt": "fixture",
+                  "envContent": "SECRET=synthetic-fixture-secret\n",
+                  "id": "project-1",
+                  "isArchived": false,
+                  "name": "fixture-name",
+                  "path": "fixture",
+                  "runningCount": 1,
+                  "runtimeServices": [
+                    {
+                      "image": "fixture",
+                      "name": "fixture",
+                      "status": "fixture"
+                    }
+                  ],
+                  "serviceCount": 1,
+                  "status": "fixture",
+                  "tags": [
+                    {
+                      "color": "fixture",
+                      "name": "fixture",
+                      "sources": [
+                        "fixture"
+                      ]
+                    }
+                  ],
+                  "updateInfo": {
+                    "checkedImageCount": 1,
+                    "errorCount": 1,
+                    "hasUpdate": false,
+                    "imageCount": 1,
+                    "imagesNotPulled": 1,
+                    "imagesWithUpdates": 1,
+                    "status": "fixture"
+                  },
+                  "updatedAt": "fixture"
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each project's `id`, `name`, `status`, `runningCount` and `serviceCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "project_get-success",
+      "tool": "project_get",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project `id`, `name`, `status`, `runningCount` and `serviceCount`; do not expose `.env` field values.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.serviceCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "project_compose-success",
+      "tool": "project_compose",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project-compose",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/compose"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`composeContent` after best-effort redaction, redacted `envContent` values and the mandatory warning.",
+        "semanticValues": [
+          {
+            "source": "0:data.composeContent",
+            "value": "services:\n  web:\n    image: nginx:alpine\n"
+          }
+        ],
+        "auditRecords": 1,
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ],
+        "requiresBestEffortWarning": true
+      }
+    },
+    {
+      "id": "project_runtime-success",
+      "tool": "project_runtime",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project `id`, `name`, `status`, running and service counts, and each runtime service's `name`, `image` and `status`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.runningCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.serviceCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.runtimeServices",
+            "value": [
+              {
+                "image": "fixture",
+                "name": "fixture",
+                "status": "fixture"
+              }
+            ]
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "project_counts-success",
+      "tool": "project_counts",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project-status-counts",
+            "method": "GET",
+            "path": "/agents/env-1/projects/counts"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "archivedProjects": 1,
+                "runningProjects": 1,
+                "stoppedProjects": 1,
+                "totalProjects": 1,
+                "updatesAvailable": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalProjects`, `runningProjects`, `stoppedProjects`, `archivedProjects` and `updatesAvailable`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalProjects",
+            "value": 1
+          },
+          {
+            "source": "0:data.runningProjects",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedProjects",
+            "value": 1
+          },
+          {
+            "source": "0:data.archivedProjects",
+            "value": 1
+          },
+          {
+            "source": "0:data.updatesAvailable",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "project_updates-success",
+      "tool": "project_updates",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project-updates",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/updates"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture",
+                  "errorMessage": "fixture-private-update"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project identity and available `updateInfo` status, image counts, error count and `hasUpdate`; distinguish no update information from a confirmed absence of updates. Do not return `errorMessage`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "project-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.updateInfo.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.updateInfo.imageCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.updateInfo.checkedImageCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.updateInfo.imagesWithUpdates",
+            "value": 1
+          },
+          {
+            "source": "0:data.updateInfo.imagesNotPulled",
+            "value": 1
+          },
+          {
+            "source": "0:data.updateInfo.errorCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.updateInfo.hasUpdate",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "mustNotContain": [
+          "fixture-private-update"
+        ]
+      }
+    },
+    {
+      "id": "image_list-success",
+      "tool": "image_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-images",
+            "method": "GET",
+            "path": "/agents/env-1/images"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": [
+                {
+                  "created": 1,
+                  "id": "fixture-id",
+                  "inUse": false,
+                  "labels": {},
+                  "repo": "fixture",
+                  "repoDigests": [
+                    "fixture"
+                  ],
+                  "repoTags": [
+                    "fixture"
+                  ],
+                  "size": 1,
+                  "tag": "fixture",
+                  "updateInfo": {
+                    "checkTime": "2026-01-01T00:00:00Z",
+                    "currentDigest": "fixture",
+                    "currentVersion": "3.4.0",
+                    "error": "fixture",
+                    "hasUpdate": false,
+                    "latestDigest": "fixture",
+                    "latestVersion": "fixture",
+                    "responseTimeMs": 1,
+                    "updateType": "fixture"
+                  },
+                  "virtualSize": 1
+                }
+              ],
+              "maxImageUploadSize": 1,
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each image's `id`, `repo`, `tag`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.repo",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.tag",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "image_get-success",
+      "tool": "image_get",
+      "input": {
+        "imageId": "image-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-image",
+            "method": "GET",
+            "path": "/agents/env-1/images/image-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "architecture": "fixture",
+                "author": "fixture",
+                "comment": "fixture",
+                "config": {},
+                "created": "fixture",
+                "descriptor": {
+                  "digest": "fixture",
+                  "mediaType": "fixture",
+                  "size": 1
+                },
+                "graphDriver": {
+                  "data": null,
+                  "name": "fixture"
+                },
+                "id": "image-1",
+                "metadata": {
+                  "lastTagTime": "fixture"
+                },
+                "os": "fixture",
+                "repoDigests": [
+                  "fixture"
+                ],
+                "repoTags": [
+                  "fixture"
+                ],
+                "rootFs": {
+                  "layers": [
+                    "fixture"
+                  ],
+                  "type": "fixture"
+                },
+                "size": 1,
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Image `id`, `repoTags`, `size`, `os` and `architecture`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "image-1"
+          },
+          {
+            "source": "0:data.repoTags",
+            "value": [
+              "fixture"
+            ]
+          },
+          {
+            "source": "0:data.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.os",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.architecture",
+            "value": "fixture"
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "image_update_summary-success",
+      "tool": "image_update_summary",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-update-summary",
+            "method": "GET",
+            "path": "/agents/env-1/images/updates/summary"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "digestUpdates": 1,
+                "errorsCount": 1,
+                "imagesWithUpdates": 1,
+                "totalImages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalImages`, `imagesWithUpdates`, `digestUpdates` and `errorsCount`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalImages",
+            "value": 1
+          },
+          {
+            "source": "0:data.imagesWithUpdates",
+            "value": 1
+          },
+          {
+            "source": "0:data.digestUpdates",
+            "value": 1
+          },
+          {
+            "source": "0:data.errorsCount",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "volume_list-success",
+      "tool": "volume_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-volumes",
+            "method": "GET",
+            "path": "/agents/env-1/volumes"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "counts": {
+                "inuse": 1,
+                "total": 1,
+                "unused": 1
+              },
+              "data": [
+                {
+                  "activityId": "activity-1",
+                  "containers": [
+                    "fixture"
+                  ],
+                  "createdAt": "fixture",
+                  "driver": "fixture",
+                  "id": "fixture-id",
+                  "inUse": false,
+                  "mountpoint": "fixture",
+                  "name": "fixture-name",
+                  "scope": "fixture",
+                  "size": 1
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each volume's `id`, `name`, `driver`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "volume_get-success",
+      "tool": "volume_get",
+      "input": {
+        "volumeName": "volume-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-volume",
+            "method": "GET",
+            "path": "/agents/env-1/volumes/volume-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "containers": [
+                  "fixture"
+                ],
+                "createdAt": "fixture",
+                "driver": "fixture",
+                "id": "volume-1",
+                "inUse": false,
+                "mountpoint": "fixture",
+                "name": "volume-1",
+                "scope": "fixture",
+                "size": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Volume `id`, `name`, `driver`, `mountpoint`, `size` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "volume-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "volume-1"
+          },
+          {
+            "source": "0:data.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.mountpoint",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.size",
+            "value": 1
+          },
+          {
+            "source": "0:data.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "volume_usage-success",
+      "tool": "volume_usage",
+      "input": {
+        "volumeName": "volume-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-volume-usage",
+            "method": "GET",
+            "path": "/agents/env-1/volumes/volume-1/usage"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "containers": [
+                  "fixture"
+                ],
+                "inUse": false
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`inUse` and the associated `containers`.",
+        "semanticValues": [
+          {
+            "source": "0:data.inUse",
+            "value": false
+          },
+          {
+            "source": "0:data.containers",
+            "value": [
+              "fixture"
+            ]
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "network_list-success",
+      "tool": "network_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-networks",
+            "method": "GET",
+            "path": "/agents/env-1/networks"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "counts": {
+                "inuse": 1,
+                "total": 1,
+                "unused": 1
+              },
+              "data": [
+                {
+                  "created": "2026-01-01T00:00:00Z",
+                  "driver": "fixture",
+                  "id": "fixture-id",
+                  "inUse": false,
+                  "ipam": {
+                    "driver": "fixture"
+                  },
+                  "isDefault": false,
+                  "labels": {},
+                  "name": "fixture-name",
+                  "options": {},
+                  "scope": "fixture"
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 20,
+                "totalItems": 1,
+                "totalPages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each network's `id`, `name`, `driver`, `scope` and `inUse`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.0.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.inUse",
+            "value": false
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "network_get-success",
+      "tool": "network_get",
+      "input": {
+        "networkId": "network-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-network",
+            "method": "GET",
+            "path": "/agents/env-1/networks/network-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "attachable": false,
+                "configFrom": {
+                  "Network": "fixture"
+                },
+                "configOnly": false,
+                "containers": {},
+                "containersList": [
+                  {
+                    "endpointId": "fixture",
+                    "id": "fixture",
+                    "ipv4Address": "fixture",
+                    "ipv6Address": "fixture",
+                    "macAddress": "fixture",
+                    "name": "fixture"
+                  }
+                ],
+                "created": "2026-01-01T00:00:00Z",
+                "driver": "fixture",
+                "enableIPv4": false,
+                "enableIPv6": false,
+                "id": "network-1",
+                "ingress": false,
+                "internal": false,
+                "ipam": {
+                  "driver": "fixture"
+                },
+                "labels": {},
+                "name": "fixture-name",
+                "options": {},
+                "scope": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Network `id`, `name`, `driver`, `scope` and attached `containersList`.",
+        "semanticValues": [
+          {
+            "source": "0:data.id",
+            "value": "network-1"
+          },
+          {
+            "source": "0:data.name",
+            "value": "fixture-name"
+          },
+          {
+            "source": "0:data.driver",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.scope",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.containersList",
+            "value": [
+              {
+                "endpointId": "fixture",
+                "id": "fixture",
+                "ipv4Address": "fixture",
+                "ipv6Address": "fixture",
+                "macAddress": "fixture",
+                "name": "fixture"
+              }
+            ]
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "system_docker_info-success",
+      "tool": "system_docker_info",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-docker-info",
+            "method": "GET",
+            "path": "/agents/env-1/system/docker/info"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "Architecture": "fixture",
+              "CDISpecDirs": [
+                "fixture"
+              ],
+              "CPUSet": false,
+              "CPUShares": false,
+              "CgroupDriver": "fixture",
+              "ContainerdCommit": {
+                "ID": "fixture"
+              },
+              "Containers": 1,
+              "ContainersPaused": 1,
+              "ContainersRunning": 1,
+              "ContainersStopped": 1,
+              "CpuCfsPeriod": false,
+              "CpuCfsQuota": false,
+              "Debug": false,
+              "DefaultRuntime": "fixture",
+              "DockerRootDir": "fixture",
+              "Driver": "fixture",
+              "DriverStatus": [
+                [
+                  "fixture",
+                  "fixture"
+                ]
+              ],
+              "ExperimentalBuild": false,
+              "GenericResources": [
+                {}
+              ],
+              "HttpProxy": "fixture",
+              "HttpsProxy": "fixture",
+              "ID": "fixture",
+              "IPv4Forwarding": false,
+              "Images": 1,
+              "IndexServerAddress": "fixture",
+              "InitBinary": "fixture",
+              "InitCommit": {
+                "ID": "fixture"
+              },
+              "Isolation": "fixture",
+              "KernelVersion": "fixture",
+              "Labels": [
+                "fixture"
+              ],
+              "LiveRestoreEnabled": false,
+              "LoggingDriver": "fixture",
+              "MemTotal": 1,
+              "MemoryLimit": false,
+              "NCPU": 1,
+              "NEventsListener": 1,
+              "NFd": 1,
+              "NGoroutines": 1,
+              "Name": "fixture",
+              "NoProxy": "fixture",
+              "OSType": "fixture",
+              "OSVersion": "fixture",
+              "OomKillDisable": false,
+              "OperatingSystem": "fixture",
+              "PidsLimit": false,
+              "Plugins": {
+                "Authorization": [
+                  "fixture"
+                ],
+                "Log": [
+                  "fixture"
+                ],
+                "Network": [
+                  "fixture"
+                ],
+                "Volume": [
+                  "fixture"
+                ]
+              },
+              "RegistryConfig": {
+                "IndexConfigs": {},
+                "InsecureRegistryCIDRs": [
+                  "fixture"
+                ],
+                "Mirrors": [
+                  "fixture"
+                ]
+              },
+              "RuncCommit": {
+                "ID": "fixture"
+              },
+              "Runtimes": {},
+              "SecurityOptions": [
+                "fixture"
+              ],
+              "ServerVersion": "fixture",
+              "SwapLimit": false,
+              "Swarm": {
+                "ControlAvailable": false,
+                "Error": "fixture",
+                "LocalNodeState": "fixture",
+                "NodeAddr": "fixture",
+                "NodeID": "fixture",
+                "RemoteManagers": [
+                  {
+                    "Addr": "fixture",
+                    "NodeID": "fixture"
+                  }
+                ]
+              },
+              "SystemTime": "fixture",
+              "Warnings": [
+                "fixture"
+              ],
+              "apiVersion": "fixture",
+              "arch": "fixture",
+              "buildTime": "fixture",
+              "gitCommit": "fixture",
+              "goVersion": "fixture",
+              "os": "fixture",
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Docker `ServerVersion`, `OperatingSystem`, `Architecture`, `NCPU` and `MemTotal`.",
+        "semanticValues": [
+          {
+            "source": "0:ServerVersion",
+            "value": "fixture"
+          },
+          {
+            "source": "0:OperatingSystem",
+            "value": "fixture"
+          },
+          {
+            "source": "0:Architecture",
+            "value": "fixture"
+          },
+          {
+            "source": "0:NCPU",
+            "value": 1
+          },
+          {
+            "source": "0:MemTotal",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "system_disk_usage-success",
+      "tool": "system_disk_usage",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "df",
+            "method": "GET",
+            "path": "/agents/env-1/system/df"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "buildCacheBytes": 1,
+                "stoppedContainersBytes": 1,
+                "unusedImagesBytes": 1,
+                "unusedVolumesBytes": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`unusedImagesBytes`, `buildCacheBytes`, `unusedVolumesBytes` and `stoppedContainersBytes`.",
+        "semanticValues": [
+          {
+            "source": "0:data.unusedImagesBytes",
+            "value": 1
+          },
+          {
+            "source": "0:data.buildCacheBytes",
+            "value": 1
+          },
+          {
+            "source": "0:data.unusedVolumesBytes",
+            "value": 1
+          },
+          {
+            "source": "0:data.stoppedContainersBytes",
+            "value": 1
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "activity_list-success",
+      "tool": "activity_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "list-activities",
+            "method": "GET",
+            "path": "/agents/env-1/activities"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": [
+                {
+                  "createdAt": "2026-01-01T00:00:00Z",
+                  "id": "fixture-id",
+                  "startedAt": "2026-01-01T00:00:00Z",
+                  "status": "fixture",
+                  "type": "fixture"
+                }
+              ],
+              "pagination": {
+                "currentPage": 1,
+                "hasNextPage": false,
+                "itemsPerPage": 50,
+                "totalItems": -1,
+                "totalPages": -1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each activity's `id`, `type`, `status` and `startedAt`.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "fixture-id"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown"
+      }
+    },
+    {
+      "id": "activity_get-success",
+      "tool": "activity_get",
+      "input": {
+        "activityId": "activity-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-activity",
+            "method": "GET",
+            "path": "/agents/env-1/activities/activity-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activity": {
+                  "createdAt": "2026-01-01T00:00:00Z",
+                  "id": "activity-1",
+                  "startedAt": "2026-01-01T00:00:00Z",
+                  "status": "fixture",
+                  "type": "fixture"
+                },
+                "messages": [
+                  {
+                    "activityId": "activity-1",
+                    "createdAt": "2026-01-01T00:00:00Z",
+                    "id": "fixture",
+                    "level": "fixture",
+                    "message": "fixture-private-activity"
+                  }
+                ]
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Activity `id`, `type`, `status`, `startedAt` and message count; never return arbitrary message text.",
+        "semanticValues": [
+          {
+            "source": "0:data.activity.id",
+            "value": "activity-1"
+          },
+          {
+            "source": "0:data.activity.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.activity.status",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.activity.startedAt",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "messageCount": 1,
+        "mustNotContain": [
+          "fixture-private-activity"
+        ]
+      }
+    },
+    {
+      "id": "event_list-success",
+      "tool": "event_list",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "listRecentEnvironmentEvents",
+            "method": "GET",
+            "path": "/agents/env-1/events"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": [
+                {
+                  "createdAt": "2026-01-01T00:00:00Z",
+                  "id": "env-1",
+                  "severity": "fixture",
+                  "timestamp": "2026-01-01T00:00:00Z",
+                  "title": "fixture-private-event",
+                  "type": "fixture"
+                }
+              ],
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Each event's `id`, `type`, `severity` and `timestamp`; never return arbitrary event titles or descriptions.",
+        "semanticValues": [
+          {
+            "source": "0:data.0.id",
+            "value": "env-1"
+          },
+          {
+            "source": "0:data.0.type",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.severity",
+            "value": "fixture"
+          },
+          {
+            "source": "0:data.0.timestamp",
+            "value": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "auditRecords": 1,
+        "shown": 1,
+        "total": "unknown",
+        "mustNotContain": [
+          "fixture-private-event"
+        ]
+      }
+    },
+    {
+      "id": "vulnerability_summary-success",
+      "tool": "vulnerability_summary",
+      "input": {},
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-environment-vulnerability-summary",
+            "method": "GET",
+            "path": "/agents/env-1/vulnerabilities/summary"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "actionableCount": 1,
+                "scannedImages": 1,
+                "summary": {
+                  "critical": 1,
+                  "high": 1,
+                  "low": 1,
+                  "medium": 1,
+                  "total": 1,
+                  "unknown": 1
+                },
+                "totalImages": 1
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "`totalImages`, `scannedImages`, `actionableCount` and available severity `summary`.",
+        "semanticValues": [
+          {
+            "source": "0:data.totalImages",
+            "value": 1
+          },
+          {
+            "source": "0:data.scannedImages",
+            "value": 1
+          },
+          {
+            "source": "0:data.actionableCount",
+            "value": 1
+          },
+          {
+            "source": "0:data.summary",
+            "value": {
+              "critical": 1,
+              "high": 1,
+              "low": 1,
+              "medium": 1,
+              "total": 1,
+              "unknown": 1
+            }
+          }
+        ],
+        "auditRecords": 1
+      }
+    },
+    {
+      "id": "project_create-success",
+      "tool": "project_create",
+      "input": {
+        "name": "fixture-name",
+        "composeContent": "services:\n  web:\n    image: nginx:alpine\n"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "create-project",
+            "method": "POST",
+            "path": "/agents/env-1/projects",
+            "multipart": {
+              "project": {
+                "name": "fixture-name",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n"
+              },
+              "manifest": {
+                "fileChanges": []
+              }
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "createdAt": "fixture",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created project ID and name; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ]
+      }
+    },
+    {
+      "id": "project_update-success",
+      "tool": "project_update",
+      "input": {
+        "projectId": "project-1",
+        "composeContent": "services:\n  web:\n    image: nginx:alpine\n"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-project-compose",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/compose"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "update-project",
+            "method": "PATCH",
+            "path": "/agents/env-1/projects/project-1",
+            "body": {
+              "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+              "expectedComposeHash": "fixture-compose-hash"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "fixture"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "fixture",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID and update confirmation; report the read-back status when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "fixture",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ]
+      }
+    },
+    {
+      "id": "project_deploy-success",
+      "tool": "project_deploy",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "deploy-project",
+            "method": "POST",
+            "path": "/agents/env-1/projects/project-1/deploy",
+            "query": {
+              "action": "up"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "contentType": "application/x-json-stream",
+            "lines": [
+              {
+                "type": "activity",
+                "activityId": "activity-1"
+              },
+              {
+                "message": "fixture progress"
+              },
+              {
+                "done": true
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "running"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "running",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        }
+      }
+    },
+    {
+      "id": "project_redeploy-success",
+      "tool": "project_redeploy",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "deploy-project",
+            "method": "POST",
+            "path": "/agents/env-1/projects/project-1/deploy",
+            "query": {
+              "action": "redeploy"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "contentType": "application/x-json-stream",
+            "lines": [
+              {
+                "type": "activity",
+                "activityId": "activity-1"
+              },
+              {
+                "message": "fixture progress"
+              },
+              {
+                "done": true
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "running"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "running",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        }
+      }
+    },
+    {
+      "id": "project_pull-success",
+      "tool": "project_pull",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "deploy-project",
+            "method": "POST",
+            "path": "/agents/env-1/projects/project-1/deploy",
+            "query": {
+              "action": "pull"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "contentType": "application/x-json-stream",
+            "lines": [
+              {
+                "type": "activity",
+                "activityId": "activity-1"
+              },
+              {
+                "message": "fixture progress"
+              },
+              {
+                "done": true
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "running"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "running",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action, project ID, stream outcome, available activity ID and, when enabled, a progress-event count; after stream success report available running and service counts from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "streamOutcome": "success",
+        "activityId": "activity-1",
+        "progressEvents": 1,
+        "mustNotContain": [
+          "fixture progress",
+          "synthetic-fixture-secret"
+        ],
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        }
+      }
+    },
+    {
+      "id": "project_down-success",
+      "tool": "project_down",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "project-action",
+            "method": "POST",
+            "path": "/agents/env-1/projects/project-1",
+            "query": {
+              "action": "down"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 0,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "stopped"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "stopped",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and project ID; report available runtime state from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "stopped",
+          "runningCount": 0,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ]
+      }
+    },
+    {
+      "id": "project_restart-success",
+      "tool": "project_restart",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "project-action",
+            "method": "POST",
+            "path": "/agents/env-1/projects/project-1",
+            "query": {
+              "action": "restart"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project-runtime",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1/runtime"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "composeContent": "services:\n  web:\n    image: nginx:alpine\n",
+                "composeHash": "fixture-compose-hash",
+                "composeHistoryLimit": 1,
+                "createdAt": "fixture",
+                "envContent": "SECRET=synthetic-fixture-secret\n",
+                "id": "project-1",
+                "isArchived": false,
+                "name": "fixture-name",
+                "path": "fixture",
+                "runningCount": 1,
+                "runtimeServices": [
+                  {
+                    "image": "fixture",
+                    "name": "fixture",
+                    "status": "running"
+                  }
+                ],
+                "serviceCount": 1,
+                "status": "running",
+                "tags": [
+                  {
+                    "color": "fixture",
+                    "name": "fixture",
+                    "sources": [
+                      "fixture"
+                    ]
+                  }
+                ],
+                "updateInfo": {
+                  "checkedImageCount": 1,
+                  "errorCount": 1,
+                  "hasUpdate": false,
+                  "imageCount": 1,
+                  "imagesNotPulled": 1,
+                  "imagesWithUpdates": 1,
+                  "status": "fixture"
+                },
+                "updatedAt": "fixture"
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and project ID; report available runtime state from read-back.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "observedState": {
+          "status": "running",
+          "runningCount": 1,
+          "serviceCount": 1
+        },
+        "mustNotContain": [
+          "synthetic-fixture-secret"
+        ]
+      }
+    },
+    {
+      "id": "project_destroy-success",
+      "tool": "project_destroy",
+      "input": {
+        "projectId": "project-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "destroy-project",
+            "method": "DELETE",
+            "path": "/agents/env-1/projects/project-1",
+            "body": {
+              "removeFiles": false,
+              "removeVolumes": false
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-project",
+            "method": "GET",
+            "path": "/agents/env-1/projects/project-1"
+          },
+          "mock": {
+            "status": 404,
+            "json": {
+              "title": "Not Found",
+              "status": 404,
+              "detail": "Synthetic fixture not found"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Project ID, the effective `removeFiles` and `removeVolumes` flags, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "project-1",
+        "effectiveFlags": {
+          "removeFiles": false,
+          "removeVolumes": false
+        }
+      }
+    },
+    {
+      "id": "container_start-success",
+      "tool": "container_start",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "container-action",
+            "method": "POST",
+            "path": "/agents/env-1/containers/container-1",
+            "query": {
+              "action": "start"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": true,
+                  "status": "running"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and container ID; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        }
+      }
+    },
+    {
+      "id": "container_stop-success",
+      "tool": "container_stop",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "container-action",
+            "method": "POST",
+            "path": "/agents/env-1/containers/container-1",
+            "query": {
+              "action": "stop"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": false,
+                  "status": "exited"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and container ID; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "exited",
+          "running": false
+        }
+      }
+    },
+    {
+      "id": "container_restart-success",
+      "tool": "container_restart",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "container-action",
+            "method": "POST",
+            "path": "/agents/env-1/containers/container-1",
+            "query": {
+              "action": "restart"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": true,
+                  "status": "running"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and container ID; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        }
+      }
+    },
+    {
+      "id": "container_redeploy-success",
+      "tool": "container_redeploy",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "redeploy-container",
+            "method": "POST",
+            "path": "/agents/env-1/containers/container-1/redeploy"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": false,
+                  "status": "fixture"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": true,
+                  "status": "running"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Action and container ID; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        }
+      }
+    },
+    {
+      "id": "container_create-success",
+      "tool": "container_create",
+      "input": {
+        "name": "fixture-name",
+        "image": "fixture-image"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "create-container",
+            "method": "POST",
+            "path": "/agents/env-1/containers",
+            "body": {
+              "name": "fixture-name",
+              "image": "fixture-image"
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "created": "fixture",
+                "id": "container-1",
+                "image": "fixture-image",
+                "name": "fixture-name",
+                "status": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": true,
+                  "status": "running"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                }
+              },
+              "success": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Created container ID and name; report the observed read-back state when available.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "observedState": {
+          "status": "running",
+          "running": true
+        }
+      }
+    },
+    {
+      "id": "container_delete-success",
+      "tool": "container_delete",
+      "input": {
+        "containerId": "container-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "autoUpdateEnabled": false,
+                "config": {
+                  "openStdin": false,
+                  "stdinOnce": false,
+                  "tty": false
+                },
+                "created": "fixture",
+                "hostConfig": {},
+                "id": "container-1",
+                "image": "fixture",
+                "imageId": "fixture",
+                "mounts": [
+                  {
+                    "destination": "fixture",
+                    "driver": "fixture",
+                    "name": "fixture",
+                    "type": "fixture"
+                  }
+                ],
+                "name": "fixture-name",
+                "networkSettings": {
+                  "networks": {}
+                },
+                "ports": [
+                  {
+                    "privatePort": 1,
+                    "type": "fixture"
+                  }
+                ],
+                "state": {
+                  "running": false,
+                  "status": "fixture"
+                },
+                "updateInfo": {
+                  "checkTime": "2026-01-01T00:00:00Z",
+                  "currentDigest": "fixture",
+                  "currentVersion": "3.4.0",
+                  "error": "fixture",
+                  "hasUpdate": false,
+                  "latestDigest": "fixture",
+                  "latestVersion": "fixture",
+                  "responseTimeMs": 1,
+                  "updateType": "fixture"
+                },
+                "composeInfo": {
+                  "projectName": "fixture-project",
+                  "serviceName": "fixture-service"
+                }
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "delete-container",
+            "method": "DELETE",
+            "path": "/agents/env-1/containers/container-1",
+            "query": {
+              "force": false,
+              "volumes": false
+            }
+          },
+          "mock": {
+            "status": 200,
+            "json": {
+              "data": {
+                "activityId": "activity-1",
+                "message": "fixture"
+              },
+              "success": true
+            }
+          }
+        },
+        {
+          "request": {
+            "operationId": "get-container",
+            "method": "GET",
+            "path": "/agents/env-1/containers/container-1"
+          },
+          "mock": {
+            "status": 404,
+            "json": {
+              "title": "Not Found",
+              "status": 404,
+              "detail": "Synthetic fixture not found"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "isError": false,
+        "minimumResult": "Container ID, effective `force` and `volumes` flags, ownership warning when applicable, confirmation and deletion verification result.",
+        "semanticValues": [],
+        "auditRecords": 1,
+        "requiresProjectManagedWarning": true,
+        "deletionReadBack": "not-found",
+        "confirmedWrite": true,
+        "targetId": "container-1",
+        "effectiveFlags": {
+          "force": false,
+          "volumes": false
+        }
+      }
+    }
+  ]
+}

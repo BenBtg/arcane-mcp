@@ -37,7 +37,7 @@ tracked in [tasks.md](../tasks.md); T067 and T068 remain open.
 | Pagination | Exercise list results with zero, one and multiple pages, nonzero offset where supported, configured bounds and absent optional fields. | Expose and forward native parameters as in [list-inputs.md](list-inputs.md); return shown/total information when available without inventing totals. |
 | Output limits | Use default and non-default byte limits, upper bounds and truncation directions; test exact boundaries, UTF-8 text, required notices and invalid configurations. | Every result stays within its configured MCP text limit after redaction, includes mandatory notices and first-line result, retains content from the selected direction and discloses truncation; invalid configurations fail startup. |
 | Permissions | Return Arcane 401 and 403 problem responses, including a named missing permission. | Surface status and any exactly matched allowlisted permission, but no arbitrary upstream detail; no success is reported. |
-| Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-idempotent writes are not retried automatically unless Arcane documents them as idempotent. |
+| Other failures | Return a non-JSON error, malformed response, connection failure and timeout. | A failure is surfaced without exposing credentials. Non-GET requests are never retried automatically. |
 | Write read-back | Confirm a write, then fail its state read-back. | Report the confirmed write with `isError: false` and a warning that resulting state is unknown; do not repeat the write. |
 | Audit | Exercise success, failure, unknown outcome and refusal. | Each tool call creates one redacted audit record on the applicable transport channel and optional file. Check the required fields without requiring a second record for retries. |
 | Redaction | Run the recognized-form checks in [redaction.md](redaction.md) and every applicable case in the secret-leak matrix in [tasks.md](../tasks.md), using synthetic values. | Structured `.env` field values are suppressed; unstructured content has documented best-effort masking and a warning. Arcane's stored logs are unchanged. |
@@ -73,8 +73,9 @@ cross-cutting cases. Operation identifiers, fixed actions and permissions come f
 
 ## Example deterministic scenarios
 
-These examples specify mock observations, not live system state. They do not replace the missing
-per-tool fixture set. Every credential below is synthetic.
+These examples specify mock observations, not live system state. The partial, machine-readable
+[fixture drafts](fixtures/README.md) include a baseline for each tool and selected edge cases;
+they do not yet cover the full required matrix. Every credential below is synthetic.
 
 ### Project runtime
 
@@ -137,5 +138,5 @@ or audit.
 - Verify every operation and action-specific permission, including secondary reads, against the
   pinned source and the permission command.
 - Complete any remaining response details and configuration-error details.
-- Supply actual deterministic mock payloads and expected outputs and choose how the shared suite
+- Complete the deterministic mock payloads and expected outputs and choose how the shared suite
   is distributed and invoked. Until then, these scenarios cannot establish parity.

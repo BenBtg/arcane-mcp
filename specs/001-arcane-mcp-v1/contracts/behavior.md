@@ -40,8 +40,8 @@ every variant. Operator-configurable limits and their defaults are in [config.md
 Client validation and disabled-tool calls return `isError: true` and do not send the target
 operation. Arcane HTTP errors include their actual status and a fixed safe summary; never return
 or log upstream freeform title, detail, field errors or exception text. If upstream details
-identify a permission that exactly matches the pinned permission allowlist, the fixed allowlisted
-name may be included. Non-JSON errors and transport failures use fixed safe summaries without
+identify a permission that exactly matches the pinned permission allowlist, include the fixed
+allowlisted name. Non-JSON errors and transport failures use fixed safe summaries without
 fabricated status or detail. HTTP 200 with `success: false`, an invalid response body, or an
 unexpected schema is an error, not success. Streamed write outcomes and read-back exceptions
 follow [write-outputs.md](write-outputs.md).

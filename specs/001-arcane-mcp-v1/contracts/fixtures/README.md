@@ -1,0 +1,63 @@
+# Shared fixture drafts
+
+These are synthetic, implementation-neutral test data, not a server or a test harness. The fixture
+set is incomplete: T067 and T068 remain open, and the scenarios below do not replace the full
+edge-case and secret-leak matrices in the contracts and tasks.
+
+## Baseline
+
+`baseline.json` supplies one success scenario for each tool, default settings, auxiliary discovery
+mocks, target exchanges and expected outcomes. Start a fresh server and mock for each scenario.
+Merge the fixture settings into otherwise default configuration and do not supply a prefix.
+`input` is the MCP tool argument object. Follow `exchanges` in order; an exchange contains an
+expected request and a mock response. `auxiliaryMocks` may serve the listed non-mutating
+discovery operations separately from target exchanges. Compare query parameters semantically,
+including repeated values in order, and ignore query parameter ordering. Parse the two multipart
+JSON-string parts as JSON before comparing their values.
+
+`semanticValues` identifies data that the result must communicate: `source` is the zero-based
+exchange index followed by a colon and dot-separated path inside the mock JSON, and `value` is the
+expected semantic value. A compliant result may use different prose, field order or an equivalent
+human-readable representation, but must not substitute a different value. `minimumResult` is the
+applicable output-contract excerpt, not an exact text assertion. Compare `shown`, `total`, flags
+and outcome fields semantically. Unknown or absent totals must not be invented. Do not equate
+MCP protocol stdout with diagnostics in stdio mode. Apply the global forbidden-marker and
+mutating-request expectations to every scenario; never include synthetic secrets in test reports.
+
+## Edge scenarios
+
+`edges.json` identifies a baseline by `base`. Each scenario runs independently with a fresh mock
+and server. Merge `config` and `input` into the baseline settings and input respectively; values
+replace existing properties and explicit null is retained. Unless explicitly replaced, the
+baseline exchange's request and response apply. `replaceExchange` is the zero-based target
+exchange to modify; `responses` provides successive attempt responses for that request in order,
+with `fromBaselineExchange` referencing an original response by index.
+
+`expectedRequestQuery`, `expectedRequestBody` and `expectedRequestMultipart` replace the
+corresponding request expectation of `replaceExchange`, or exchange zero when it is omitted; an
+empty query means no query parameters. `responseFromBaseline` keeps the original response.
+`removeFromExchangeResponse` deletes the JSON Pointer from that exchange's mock JSON.
+`replaceResponseFields` overwrites the specified JSON Pointers in that exchange's mock JSON.
+`auxiliaryEnvironmentList` replaces the discovery response's data array and its pagination
+counts consistently. `text`, `textSegments`, and `streamLines` replace the selected response
+body; text segments are concatenated, and each stream line ends with a newline. A `repeatText`
+segment repeats its text exactly `count` times. `keepStreamOpen` withholds EOF until the
+configured stream timeout; a response with `timeout: true` sends no response until the configured
+request timeout. A run with `splitAtEveryByteBoundary` repeats the case once for each split of the
+encoded body into two chunks, including inside UTF-8 characters.
+
+Each edge `expected` replaces the baseline `expected` object; global expectations still apply.
+When an error, refusal or
+unknown stream prevents later target exchanges, do not serve those exchanges. Counts distinguish
+target attempts, mutation attempts and read-back attempts from auxiliary discovery; retries are
+attempts of the same exchange. `mustNotContain` applies independently to tool responses,
+diagnostics and audit. `sanitizedText` is the expected returned content before notices;
+`containsText` checks retained content rather than layout. Check configured byte limits on the
+complete MCP text including notices, not on raw mock data. Retry-delay assertions use a
+controllable or measured clock and allow scheduling tolerance without changing the configured
+delay. For `action: startup`, no tool call is made; for `discover-and-call`, first inspect tool
+discovery, then directly call the disabled name. `auditOutcome` denotes the semantic outcome,
+not a mandatory literal spelling.
+
+The future shared harness must define a machine-readable result mapping and conformance report,
+and must extend this draft with all remaining required cases before T068 can be closed.
