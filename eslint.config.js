@@ -11,6 +11,24 @@ export default tseslint.config(
         },
     },
     {
+        files: ['harness/**/*.mjs'],
+        languageOptions: {
+            globals: {
+                Buffer: 'readonly',
+                URL: 'readonly',
+                URLSearchParams: 'readonly',
+                AbortSignal: 'readonly',
+                console: 'readonly',
+                fetch: 'readonly',
+                performance: 'readonly',
+                process: 'readonly',
+                setTimeout: 'readonly',
+                clearTimeout: 'readonly',
+                structuredClone: 'readonly',
+            },
+        },
+    },
+    {
         files: ['scripts/**/*.mjs'],
         languageOptions: {
             globals: {

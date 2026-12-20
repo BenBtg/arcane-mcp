@@ -48,6 +48,7 @@ specs/001-arcane-mcp-v1/       Spec Kit feature: the shared specification
     *.schema.json              JSON Schemas for canonical results, tool inputs
     fixtures/                  Deterministic conformance fixtures (baseline + edges)
   tasks.md                     Task list with specification gates
+harness/                       Shared conformance harness (runs the fixtures against any variant)
 ```
 
 ## Design highlights
@@ -85,6 +86,19 @@ document and fixtures, that all JSON artifacts parse, that required contract
 files exist, and that the conformance fixtures are internally consistent. CI
 runs all of the above on every push and pull request, plus a production
 dependency audit and secret scan.
+
+### Conformance harness
+
+[`harness/`](harness/README.md) runs all 692 shared fixtures against a variant and
+writes a conformance report, once per transport:
+
+```sh
+npm run build
+npm run conformance -- --variant typescript --label ts-dist --transport stdio \
+    --out report-stdio.json -- node dist/index.js
+```
+
+Its own tests (against a deliberately incomplete stub server) run with `npm test`.
 
 ## License
 
