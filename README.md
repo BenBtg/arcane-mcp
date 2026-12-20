@@ -52,15 +52,14 @@ Things you can ask once it is connected:
 
 ```mermaid
 flowchart LR
-    subgraph Local["Local MCP clients (stdio)"]
-        CD["Claude Desktop"]
-        CC["Claude Code"]
+    subgraph Remote["Remote / hosted path (Streamable HTTP)"]
+        RC["Claude Desktop, Claude.ai, Claude Code,<br/>or other remote MCP clients"]
+        CF["Cloudflare MCP Portal /<br/>cloudflared tunnel<br/>(no published host ports)"]
+        RC -->|"HTTPS"| CF
     end
 
-    subgraph Remote["Remote access (Streamable HTTP)"]
-        RC["Remote MCP client or<br/>Cloudflare MCP Portal"]
-        CF["cloudflared tunnel<br/>(no published host ports)"]
-        RC -->|"HTTPS"| CF
+    subgraph Local["Local / direct (optional stdio)"]
+        LC["Claude Desktop or Claude Code<br/>(when Arcane is reachable directly,<br/>e.g. LAN/Tailscale/HTTPS)"]
     end
 
     subgraph Server["arcane-mcp (dist/index.js)"]
@@ -77,8 +76,7 @@ flowchart LR
 
     ARCANE["Arcane v3.4.0 API<br/>(pinned in spec/PIN)"]
 
-    CD -->|"stdin / stdout"| STDIO
-    CC -->|"stdin / stdout"| STDIO
+    LC -->|"stdin / stdout"| STDIO
     CF -->|"http://arcane-mcp:8080"| HTTP
     CLIENT -->|"HTTPS or HTTP"| ARCANE
 ```
@@ -178,7 +176,7 @@ claude mcp add --scope user --transport stdio \
 
 ```mermaid
 flowchart LR
-    PORTAL["Remote MCP client or<br/>Cloudflare MCP Portal<br/>(server ID arcane)"] -->|"HTTPS"| EDGE["Cloudflare edge<br/>and tunnel"]
+    PORTAL["Claude Desktop, Claude.ai, Claude Code,<br/>or other remote MCP clients"] -->|"HTTPS"| EDGE["Cloudflare MCP Portal /<br/>cloudflared tunnel<br/>(server ID arcane)"]
     subgraph Stack["deploy/compose.yaml: private network, no published host ports"]
         CFD["cloudflared"]
         MCP["arcane-mcp container<br/>multi-arch image (amd64, arm64)<br/>read-only, no-new-privileges<br/>POST /mcp and GET /healthz on port 8080"]
