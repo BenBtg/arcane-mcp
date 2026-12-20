@@ -43,9 +43,13 @@ resolved.
 
 ## Phase 1: Setup (after specification gates)
 
-- [ ] T072 Implement the shared conformance harness to execute the fixtures defined in T068;
+- [x] T072 Implement the shared conformance harness to execute the fixtures defined in T068;
   verify its invocation with a stub, then run each variant independently under T020.
-  (Deprioritised 2026-12-19: focus is the TypeScript variant; revisit if a second variant starts.)
+  (`harness/`, verified against `harness/stub/`; usable for the TypeScript variant alone.
+  Remaining gaps are tracked in T073.)
+- [ ] T073 Extend the harness to the scenarios it reports as `not-run` (`unsupported`): the
+  self-signed TLS mock, audit-sink fault injection and guaranteed chunk-boundary delivery for
+  `splitAtEveryByteBoundary` subcases.
 - [x] T001 Establish a variant-specific project layout, runtime and build configuration, MIT license and independent-project notice.
   (TypeScript variant on `main`: `package.json`, `tsconfig*.json`, `src/` layout; license and notice already present.)
 - [x] T002 [P] Configure the variant's static checks, formatting and test runner.
