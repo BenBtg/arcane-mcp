@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { runConformance } from './lib/conformance.mjs';
-import { REVISION, checkReportInvariants, validateReportSchema } from './lib/report.mjs';
+import { REVISION, validateReportSchema } from './lib/report.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -112,9 +112,6 @@ async function main() {
             }
         },
     });
-    const ids = report.results.map((r) => r.scenario);
-    const problems = checkReportInvariants(report, ids);
-    if (problems.length) throw new Error(`report invariants failed: ${problems.join('; ')}`);
     if (!validateReportSchema(root, report))
         throw new Error('report does not match conformance-report.schema.json');
     const json = `${JSON.stringify(report, null, 2)}\n`;

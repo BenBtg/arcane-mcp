@@ -3,7 +3,7 @@
 import { loadCatalogue, loadInputTemplates } from './catalogue.mjs';
 import { assess } from './assertions.mjs';
 import { loadFixtures, materializeAll, validateFixtures } from './fixtures.mjs';
-import { buildReport, scenarioResult } from './report.mjs';
+import { buildReport, checkReportInvariants, scenarioResult } from './report.mjs';
 import { runScenario } from './runner.mjs';
 
 /** Does `id` match the selection (exact IDs or `prefix*` patterns)? Empty selection = all. */
@@ -91,11 +91,20 @@ export async function runConformance(options) {
         while (next < scenarios.length) await runOne(next++);
     });
     await Promise.all(workers);
-    return buildReport({
+    const report = buildReport({
         variant: options.variant,
         fixtureRevision: options.fixtureRevision,
         transport: options.transport,
         results,
         configuration: options.configuration,
     });
+    // Check coverage against the materialized fixture set, not the report's own entries.
+    const invariantProblems = checkReportInvariants(
+        report,
+        scenarios.map((s) => s.id),
+    );
+    if (invariantProblems.length) {
+        throw new Error(`report invariants failed: ${invariantProblems.join('; ')}`);
+    }
+    return report;
 }
