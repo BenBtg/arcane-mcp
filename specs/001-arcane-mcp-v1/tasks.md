@@ -264,8 +264,8 @@ Phases 1–3 (read-only over stdio), then US3 and US2 for the first deployable r
 
 ## Phase 11: Convergence
 
-- [ ] T075 Add CI `spec-regen` job and `.github/workflows/arcane-drift.yml` weekly drift-issue workflow (requires GitHub token with `workflow` scope) per US6 / T051, T053 (missing)
-- [ ] T076 Verify native multi-arch `amd64`/`arm64` container build from `Dockerfile`, add CI image publication with provenance (no QEMU), and validate `deploy/compose.yaml` via `docker compose config` in CI per US7 / T057, T058, T059 / Constitution Technology & Distribution Constraints (partial)
+- [~] T075 Add CI `spec-regen` job and `.github/workflows/arcane-drift.yml` weekly drift-issue workflow (requires GitHub token with `workflow` scope) per US6 / T051, T053 (won't-do)
+- [~] T076 Verify native multi-arch `amd64`/`arm64` container build from `Dockerfile`, add CI image publication with provenance (no QEMU), and validate `deploy/compose.yaml` via `docker compose config` in CI per US7 / T057, T058, T059 / Constitution Technology & Distribution Constraints (won't-do)
 - [ ] T077 Extend conformance harness for `mockTls`, audit-sink `faults`, and guaranteed chunk-boundary `splitAtEveryByteBoundary` delivery, and resolve harness-side `cli-check` stdout JSON-RPC parsing and `discovery-prefixed` double-prefix assertions per T073 / T020 / contracts/acceptance.md (partial)
 - [ ] T078 Add and execute opt-in live Arcane v3.4.2 lifecycle tests (Compose project and container) and run `quickstart.md` sections 1-6 against a live Arcane v3.4.2 server per US2, US4, US7 / T043, T047, T063 (missing)
-- [ ] T079 Record agreed variant-specific image names and release tags in `contracts/comparison.md` and publish release images per T064 / contracts/comparison.md (missing)
+- [~] T079 Record agreed variant-specific image names and release tags in `contracts/comparison.md` and publish release images per T064 / contracts/comparison.md (won't-do)
