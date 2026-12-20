@@ -163,15 +163,16 @@ claude mcp add --scope user --transport stdio \
 
 ### 4. Deploy as a container behind a Cloudflare MCP Portal
 
-[`deploy/compose.yaml`](deploy/compose.yaml) runs `arcane-mcp` (Streamable HTTP on port `8080`) next to `cloudflared` on a private network, with **no published host ports**. The `arcane-mcp` container runs read-only with `no-new-privileges`.
+[`deploy/compose.yaml`](deploy/compose.yaml) pulls the prebuilt multi-arch image `ghcr.io/benbtg/arcane-mcp` (published by `.github/workflows/docker.yml` on pushes to `main` and `v*` tags) and runs `arcane-mcp` (Streamable HTTP on port `8080` by default) next to `cloudflared` on a private network, with **no published host ports**. The `arcane-mcp` container runs read-only with `no-new-privileges` and drops all Linux capabilities (`cap_drop: [ALL]`).
 
-1. Copy [`deploy/.env.example`](deploy/.env.example) to `deploy/.env` and fill in `ARCANE_URL`, `ARCANE_API_KEY`, `MCP_AUTH_TOKEN`, `MCP_ALLOWED_ORIGINS` and `CLOUDFLARED_TUNNEL_TOKEN`.
+1. Copy [`deploy/.env.example`](deploy/.env.example) to `deploy/.env` and fill in `ARCANE_URL`, `ARCANE_API_KEY`, `MCP_AUTH_TOKEN`, `MCP_ALLOWED_ORIGINS` and `CLOUDFLARED_TUNNEL_TOKEN`. Optionally set `ARCANE_MCP_VERSION` to pin an image tag (default `latest`) and `MCP_HTTP_PORT` to change the listen port (default `8080`, e.g. `3000`).
 2. Start the stack from the `deploy/` directory:
     ```bash
     cd deploy
-    docker compose up -d --build
+    docker compose pull
+    docker compose up -d
     ```
-3. In Cloudflare, route your tunnel hostname to `http://arcane-mcp:8080`.
+3. In Cloudflare, route your tunnel hostname to `http://arcane-mcp:8080` (or `http://arcane-mcp:<MCP_HTTP_PORT>` if you changed the port).
 4. In the Cloudflare MCP portal, register the server with **server ID `arcane`** and the `MCP_AUTH_TOKEN` Bearer credential.
 
 ```mermaid
@@ -179,7 +180,7 @@ flowchart LR
     PORTAL["Claude Desktop, Claude.ai, Claude Code,<br/>or other remote MCP clients"] -->|"HTTPS"| EDGE["Cloudflare MCP Portal /<br/>cloudflared tunnel<br/>(server ID arcane)"]
     subgraph Stack["deploy/compose.yaml: private network, no published host ports"]
         CFD["cloudflared"]
-        MCP["arcane-mcp container<br/>multi-arch image (amd64, arm64)<br/>read-only, no-new-privileges<br/>POST /mcp and GET /healthz on port 8080"]
+        MCP["arcane-mcp container<br/>multi-arch image (amd64, arm64)<br/>read-only, no-new-privileges, cap_drop ALL<br/>POST /mcp and GET /healthz on port 8080"]
         CFD -->|"http://arcane-mcp:8080<br/>Bearer MCP_AUTH_TOKEN"| MCP
     end
     EDGE --> CFD

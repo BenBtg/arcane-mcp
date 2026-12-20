@@ -1,11 +1,11 @@
 # Deploy arcane-mcp alongside cloudflared with no published host ports.
 services:
     arcane-mcp:
-        build:
-            context: ..
-            dockerfile: Dockerfile
+        image: ghcr.io/benbtg/arcane-mcp:${ARCANE_MCP_VERSION:-latest}
         restart: unless-stopped
         read_only: true
+        cap_drop:
+            - ALL
         security_opt:
             - no-new-privileges:true
         environment:
@@ -17,7 +17,7 @@ services:
             ARCANE_DISABLE: ${ARCANE_DISABLE:-}
             MCP_TRANSPORT: http
             MCP_HTTP_HOST: 0.0.0.0
-            MCP_HTTP_PORT: 8080
+            MCP_HTTP_PORT: ${MCP_HTTP_PORT:-8080}
             MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:?MCP_AUTH_TOKEN is required}
             MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
             AUDIT_LOG_FILE: ${AUDIT_LOG_FILE:-}
