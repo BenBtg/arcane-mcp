@@ -104,7 +104,7 @@ function authorizationSpans(text: string): Span[] {
 /** User information in absolute http(s) URLs; scheme and host are retained. */
 function urlUserInfoSpans(text: string): Span[] {
     const spans: Span[] = [];
-    const pattern = /(https?:\/\/)([^/\s?#]+@)/gi;
+    const pattern = /(https?:\/\/)([^/\s?#]+)@/gi;
     for (const match of text.matchAll(pattern)) {
         const start = match.index + match[1]!.length;
         spans.push({ start, end: start + match[2]!.length });
@@ -130,7 +130,7 @@ function isValueTerminator(character: string): boolean {
 function assignmentSpans(text: string): Span[] {
     const spans: Span[] = [];
     const pattern =
-        /(^|[^A-Za-z0-9_-])("[^"\r\n]*"|'[^'\r\n]*'|[A-Za-z_][A-Za-z0-9_-]*)[ \t]*[=:][ \t]*/g;
+        /(^|[^A-Za-z0-9_])("[^"\r\n]*"|'[^'\r\n]*'|(?:password|passwd|secret|token|api_key|api-key|apikey))[ \t]*[=:][ \t]*/gi;
     let lineStart = 0;
     for (let offset = 0; offset <= text.length; offset += 1) {
         if (offset < text.length && text[offset] !== '\n') continue;
@@ -147,12 +147,12 @@ function assignmentSpans(text: string): Span[] {
             if (quote === '"' || quote === "'") {
                 const closing = findClosingQuote(text, valueStart + 1, quote, lineEnd);
                 if (closing === -1) {
-                    // Missing closing quote: mask the remainder of the line.
-                    if (valueStart < lineEnd) {
-                        spans.push({ start: valueStart, end: lineEnd });
+                    // Missing closing quote: keep opening quote and mask the remainder of the line.
+                    if (valueStart + 1 < lineEnd) {
+                        spans.push({ start: valueStart + 1, end: lineEnd });
                     }
-                } else {
-                    spans.push({ start: valueStart, end: closing + 1 });
+                } else if (closing > valueStart + 1) {
+                    spans.push({ start: valueStart + 1, end: closing });
                 }
             } else {
                 let end = valueStart;

@@ -306,6 +306,214 @@ export class ArcaneClient {
         void lastError;
         throw new ArcaneError('transport', { operationId: options.operationId });
     }
+
+    /**
+     * Download a raw binary/text response (e.g. container logs) enforcing a
+     * hard decoded/encoded byte cap. Retries GET requests like `request`.
+     */
+    async requestRaw(
+        operationPath: string,
+        options: { query?: RequestQuery; operationId?: string; maxBytes: number },
+    ): Promise<{ status: number; bytes: Uint8Array }> {
+        const url = this.urlFor(operationPath, options.query);
+        const headers: Record<string, string> = {
+            'X-API-Key': this.#apiKey.reveal(),
+            Accept: 'text/plain, application/octet-stream, */*',
+        };
+        const attempts = 1 + this.#getRetries;
+        const baseInit = {
+            method: 'GET',
+            headers,
+            redirect: 'error',
+            dispatcher: this.#agent,
+        } as RequestInit & { dispatcher?: Agent };
+
+        for (let attempt = 0; attempt < attempts; attempt += 1) {
+            let response: Response;
+            try {
+                response = await this.#fetch(url, {
+                    ...baseInit,
+                    signal: AbortSignal.timeout(this.#timeoutMs),
+                });
+            } catch (error) {
+                const canRetry = isRetryableNetworkError(error);
+                if (!canRetry || attempt + 1 >= attempts) {
+                    throw new ArcaneError('transport', { operationId: options.operationId });
+                }
+                await this.#sleep(this.retryDelayMs(attempt));
+                continue;
+            }
+            if (!response.ok) {
+                const text = await response.text().catch(() => '');
+                let parsed: unknown;
+                try {
+                    parsed = JSON.parse(text);
+                } catch {
+                    parsed = text;
+                }
+                if (RETRYABLE_STATUSES.has(response.status) && attempt + 1 < attempts) {
+                    const retryAfter = retryAfterMs(
+                        response.headers.get('Retry-After'),
+                        Date.now(),
+                        this.#retryMaxMs,
+                    );
+                    await this.#sleep(Math.max(this.retryDelayMs(attempt), retryAfter ?? 0));
+                    continue;
+                }
+                throw httpError(response.status, parsed, this.#allowlist, options.operationId);
+            }
+            const contentLength = response.headers.get('content-length');
+            if (contentLength !== null && /^\d+$/.test(contentLength.trim())) {
+                const declared = Number(contentLength.trim());
+                if (declared > options.maxBytes) {
+                    await response.body?.cancel().catch(() => undefined);
+                    throw new ArcaneError('invalid-response', {
+                        operationId: options.operationId,
+                        status: response.status,
+                    });
+                }
+            }
+            if (response.body === null) {
+                return { status: response.status, bytes: new Uint8Array(0) };
+            }
+            const chunks: Uint8Array[] = [];
+            let total = 0;
+            const reader = response.body.getReader();
+            try {
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    total += value.byteLength;
+                    if (total > options.maxBytes) {
+                        await reader.cancel().catch(() => undefined);
+                        throw new ArcaneError('invalid-response', {
+                            operationId: options.operationId,
+                            status: response.status,
+                        });
+                    }
+                    chunks.push(value);
+                }
+            } catch (error) {
+                if (error instanceof ArcaneError) throw error;
+                if (attempt + 1 < attempts) {
+                    await this.#sleep(this.retryDelayMs(attempt));
+                    continue;
+                }
+                throw new ArcaneError('transport', {
+                    operationId: options.operationId,
+                    status: response.status,
+                });
+            }
+            const merged = new Uint8Array(total);
+            let offset = 0;
+            for (const chunk of chunks) {
+                merged.set(chunk, offset);
+                offset += chunk.byteLength;
+            }
+            return { status: response.status, bytes: merged };
+        }
+        throw new ArcaneError('transport', { operationId: options.operationId });
+    }
+
+    /** Send a non-retried multipart/form-data POST request (e.g. create-project). */
+    async requestMultipart(
+        operationPath: string,
+        formData: FormData,
+        options: { query?: RequestQuery; operationId?: string } = {},
+    ): Promise<unknown> {
+        const url = this.urlFor(operationPath, options.query);
+        const headers: Record<string, string> = {
+            'X-API-Key': this.#apiKey.reveal(),
+            Accept: 'application/json',
+        };
+        let response: Response;
+        try {
+            response = await this.#fetch(url, {
+                method: 'POST',
+                headers,
+                body: formData,
+                redirect: 'error',
+                signal: AbortSignal.timeout(this.#timeoutMs),
+                dispatcher: this.#agent,
+            } as RequestInit & { dispatcher?: Agent });
+        } catch {
+            throw new ArcaneError('transport', { operationId: options.operationId });
+        }
+        if (!response.ok) {
+            const text = await response.text().catch(() => '');
+            let parsed: unknown;
+            try {
+                parsed = JSON.parse(text);
+            } catch {
+                parsed = text;
+            }
+            throw httpError(response.status, parsed, this.#allowlist, options.operationId);
+        }
+        let text: string;
+        try {
+            text = await response.text();
+        } catch {
+            throw new ArcaneError('transport', {
+                operationId: options.operationId,
+                status: response.status,
+            });
+        }
+        try {
+            return JSON.parse(text);
+        } catch {
+            throw new ArcaneError('invalid-response', {
+                operationId: options.operationId,
+                status: response.status,
+            });
+        }
+    }
+
+    /** Send a non-retried streaming POST request (e.g. deploy-project). */
+    async requestStream(
+        operationPath: string,
+        options: {
+            query?: RequestQuery;
+            body?: unknown;
+            operationId?: string;
+            timeoutMs?: number;
+        } = {},
+    ): Promise<{ response: Response; signal: AbortSignal }> {
+        const url = this.urlFor(operationPath, options.query);
+        const headers: Record<string, string> = {
+            'X-API-Key': this.#apiKey.reveal(),
+            Accept: 'application/x-json-stream, application/json',
+        };
+        let body: string | undefined;
+        if (options.body !== undefined) {
+            body = JSON.stringify(options.body);
+            headers['Content-Type'] = 'application/json';
+        }
+        const signal = AbortSignal.timeout(options.timeoutMs ?? this.#timeoutMs);
+        let response: Response;
+        try {
+            response = await this.#fetch(url, {
+                method: 'POST',
+                headers,
+                body,
+                redirect: 'error',
+                signal,
+                dispatcher: this.#agent,
+            } as RequestInit & { dispatcher?: Agent });
+        } catch {
+            throw new ArcaneError('transport', { operationId: options.operationId });
+        }
+        if (!response.ok) {
+            const text = await response.text().catch(() => '');
+            let parsed: unknown;
+            try {
+                parsed = JSON.parse(text);
+            } catch {
+                parsed = text;
+            }
+            throw httpError(response.status, parsed, this.#allowlist, options.operationId);
+        }
+        return { response, signal };
+    }
 }
 
 /**

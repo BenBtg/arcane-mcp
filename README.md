@@ -1,105 +1,70 @@
 # arcane-mcp
 
-An independent MCP server for [Arcane](https://arcane.com), the self-hosted Docker
-management platform. It lets AI clients (Claude Code, claude.ai connectors, and
-similar) inspect and — optionally — operate an Arcane instance over the Model
-Context Protocol.
+Independent Model Context Protocol (MCP) server for the [Arcane](https://github.com/getarcaneapp/arcane) Docker management platform, pinned to Arcane `v3.4.0` (`spec/PIN`).
 
-**This project is not affiliated with Arcane.**
+> **Independent project notice:** This repository is not affiliated with, endorsed by, or maintained by the Arcane project.
 
-## Status: specification-first
+## Features
 
-`main` contains the **shared behavioral specification** and the TypeScript
-implementation being built up phase by phase against it. The specification is
-implementation-independent; the Phase 1 setup is complete and the specification
-gates in [`tasks.md`](specs/001-arcane-mcp-v1/tasks.md) are resolved. There is
-no runnable server yet.
+- **42 tools** covering environments, containers, Compose projects, images, volumes, networks, system info, activities, events, and vulnerability summaries.
+- **Presets & access control:** `read-only` (28 read tools, default), `operator` (40 read + write tools, zero destructive tools), `full` (42 tools), plus fine-grained `ARCANE_ENABLE` / `ARCANE_DISABLE` (deny wins).
+- **Deterministic canonical output & secret redaction:** Structured `structuredContent` + exact human-readable text rendering, UTF-8-safe bounded truncation, `.env` value suppression, and best-effort log/Compose redaction.
+- **Structured JSON-line audit logging:** One redacted record per call (including disabled-tool and auth refusals) with rotation-safe `AUDIT_LOG_FILE` support. See [docs/audit.md](docs/audit.md).
+- **Dual transports:** `stdio` (default for local Claude Code / desktop clients) and stateless Streamable HTTP (`/mcp`, `/healthz`) with constant-time Bearer auth and strict Origin/CORS preflight checks.
 
-| Branch                 | Contents                                                                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `main`                 | Shared specification (contracts, fixtures, task list) plus the TypeScript implementation. No runnable server yet.             |
-| `typescript-prototype` | An early TypeScript prototype. Historical reference only — its behavior is **not** normative and must not be treated as fact. |
+## CLI Commands
 
-## Pinned Arcane release
+```bash
+# Print server version and pinned Arcane version (no config or network needed)
+node dist/index.js version
+node dist/index.js --version
 
-The server targets a single pinned Arcane release, recorded in [`spec/PIN`](spec/PIN):
+# List enabled tools under current preset / enable / disable config
+node dist/index.js tools
 
-- **Version**: v3.4.0
-- **Upstream commit**: `576a007a4c68e72b590921466a7cc4d9bc592f1b`
+# Print sorted union of Arcane API key permissions needed for enabled tools
+node dist/index.js permissions
+node dist/index.js permissions --environment
 
-Vendored, generated artifacts for that release live in [`spec/`](spec/):
+# Verify connectivity, Arcane version vs pin, and zero-input enabled read tools
+node dist/index.js check
 
-- `arcane-openapi.v3.4.0.json` — the official Arcane OpenAPI document
-- `arcane-permissions.v3.4.0.json` — operation → required permission mapping
-- `arcane-action-permissions.v3.4.0.json` — action-parameter permission overrides
-
-CI verifies that the pin and the vendored artifacts agree (see
-`scripts/check-spec.mjs`).
-
-## Repository layout
-
-```
-spec/                          Pinned Arcane v3.4.0 API artifacts (vendored, generated)
-specs/001-arcane-mcp-v1/       Spec Kit feature: the shared specification
-  spec.md                      User stories, requirements, acceptance scenarios
-  plan.md, research.md,        Technical context and design decisions
-  data-model.md, quickstart.md
-  contracts/                   Per-tool and cross-cutting contracts (17 documents)
-    *.schema.json              JSON Schemas for canonical results, tool inputs
-    fixtures/                  Deterministic conformance fixtures (baseline + edges)
-  tasks.md                     Task list with specification gates
-harness/                       Shared conformance harness (runs the fixtures against any variant)
+# Start MCP server (stdio or Streamable HTTP)
+node dist/index.js serve --stdio
+node dist/index.js serve --http
 ```
 
-## Design highlights
+## Scoped Arcane API Key Walkthrough
 
-- **Read-only by default.** Writes are opt-in via tool presets and explicit
-  allow lists; deny always wins; destructive access requires explicit opt-in.
-- **Catalogue-driven.** Every tool declares the Arcane `operationId`s it calls and
-  the permissions it needs, driving tool registration, preset filtering, and drift
-  detection against new Arcane releases.
-- **Security-conscious.** Secret redaction (including `.env` values), an audit
-  trail of every call, and strict configuration validation are part of the
-  contract, not afterthoughts.
+1. Pick your preset (`ARCANE_TOOL_PRESET=read-only` or `operator`) and any `ARCANE_ENABLE` / `ARCANE_DISABLE` overrides.
+2. Run `node dist/index.js permissions` to print the exact sorted list of Arcane permissions required (see full table in [docs/permissions.md](docs/permissions.md)).
+3. Create an Arcane API key granted only those permissions (optionally scoped to one environment).
+4. Run `node dist/index.js check` to verify the key and Arcane version match `spec/PIN`.
 
-Read [`specs/001-arcane-mcp-v1/spec.md`](specs/001-arcane-mcp-v1/spec.md) for the
-full specification and
-[`specs/001-arcane-mcp-v1/contracts/`](specs/001-arcane-mcp-v1/contracts/) for the
-per-tool contracts.
+## Deploy as an Arcane Compose Project (Cloudflare MCP Portal)
 
-## Development
+Use [deploy/compose.yaml](deploy/compose.yaml) and [deploy/.env.example](deploy/.env.example) to run `arcane-mcp` alongside `cloudflared` with **no published host ports**:
 
-The TypeScript implementation lives on `main` (Phase 1 setup is complete; see
-[`tasks.md`](specs/001-arcane-mcp-v1/tasks.md)). Requires Node.js 22.18+ (the locked development dependency graph requires it):
+1. Copy `deploy/.env.example` to `.env` and fill in `ARCANE_URL`, `ARCANE_API_KEY`, `MCP_AUTH_TOKEN`, `MCP_ALLOWED_ORIGINS`, and `CLOUDFLARED_TUNNEL_TOKEN`.
+2. Route your Cloudflare Tunnel hostname to `http://arcane-mcp:8080`.
+3. In the Cloudflare MCP portal, register the server with **server ID `arcane`** and the `MCP_AUTH_TOKEN` Bearer credential.
+    - Tool names intentionally carry **no `arcane_` prefix** so that behind the portal (server ID `arcane`) they publish cleanly as `arcane_project_deploy` and stay within the 64-character Claude composed name budget (FR-035).
 
-```sh
-npm ci
-npm run typecheck # tsc --noEmit
-npm run lint # eslint
-npm run format:check # prettier
-npm test # vitest
-npm run check-spec # spec-integrity check (dependency-free)
-```
+## Troubleshooting
 
-The spec-integrity check verifies that the pin matches the vendored OpenAPI
-document and fixtures, that all JSON artifacts parse, that required contract
-files exist, and that the conformance fixtures are internally consistent. CI
-runs all of the above on every push and pull request, plus a production
-dependency audit and secret scan.
+- **`Invalid configuration.` on startup:** Check required variables (`ARCANE_URL`, `ARCANE_API_KEY`, and `MCP_AUTH_TOKEN` in HTTP mode unless `MCP_AUTH_DISABLED=true` on loopback), strict boolean spelling (`true`/`false`), and output byte limits.
+- **`Arcane server version differs from the pin.`:** Connected Arcane version does not match `spec/PIN` (`v3.4.0`); run `node dist/index.js check` or `version_get`.
+- **`403` from Arcane:** The tool response reports the allowlisted missing permission (if identified) without leaking upstream text; re-run `node dist/index.js permissions` and update your Arcane API key.
 
-### Conformance harness
+## Development & Verification
 
-[`harness/`](harness/README.md) runs all 692 shared fixtures against a variant and
-writes a conformance report, once per transport:
-
-```sh
+```bash
+npm run check-spec
+npm run typecheck
+npm run lint
+npm run format:check
 npm run build
-npm run conformance -- --variant typescript --label ts-dist --transport stdio \
-    --out report-stdio.json -- node dist/index.js
+npm test
 ```
 
-Its own tests (against a deliberately incomplete stub server) run with `npm test`.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Licensed under the [MIT License](LICENSE). See [SECURITY.md](SECURITY.md) for vulnerability reporting and threat model summary.
