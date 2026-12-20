@@ -5,3 +5,10 @@ dist/
 coverage/
 node_modules/
 package-lock.json
+# Spec Kit tooling installed by specify-cli (upstream formatting; reformatting would
+# make managed files show as modified and be undone on the next refresh).
+# The project-owned constitution in .specify/memory/ stays under Prettier.
+.specify/*
+!.specify/memory/
+.qwen/
+.claude/
