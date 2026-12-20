@@ -52,14 +52,14 @@ Things you can ask once it is connected:
 
 ```mermaid
 flowchart LR
-    subgraph Remote["Remote / hosted path (Streamable HTTP)"]
+    subgraph Local["Local / optional alternative (stdio)"]
+        LC["Claude Desktop or Claude Code<br/>(when Arcane is reachable directly,<br/>e.g. LAN/Tailscale/HTTPS)"]
+    end
+
+    subgraph Remote["Typical / recommended: remote via Cloudflare MCP Portal (Streamable HTTP)"]
         RC["Claude Desktop, Claude.ai, Claude Code,<br/>or other remote MCP clients"]
         CF["Cloudflare MCP Portal /<br/>cloudflared tunnel<br/>(no published host ports)"]
         RC -->|"HTTPS"| CF
-    end
-
-    subgraph Local["Local / direct (optional stdio)"]
-        LC["Claude Desktop or Claude Code<br/>(when Arcane is reachable directly,<br/>e.g. LAN/Tailscale/HTTPS)"]
     end
 
     subgraph Server["arcane-mcp (dist/index.js)"]
