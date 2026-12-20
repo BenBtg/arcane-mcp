@@ -96,7 +96,8 @@ the operator's running build).
   `openapi-typescript`, undici and vitest. These choices and generated TypeScript bindings are
   not requirements for Rust or Python; each variant may use suitable SDKs and tools.
 - **Comparison**: use the same black-box fixtures and outcomes across variants; local tests and
-  their tooling may differ. The common harness mechanism is an open decision.
+  their tooling may differ. The common harness is specified in [contracts/comparison.md](contracts/comparison.md) and
+  implemented under T072; remaining gaps are tracked in T073.
 
 ## R8. Lessons carried over from earlier attempts (as requirements, not code)
 

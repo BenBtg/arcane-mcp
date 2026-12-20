@@ -35,7 +35,7 @@ by its own unit, contract and security tests; opt-in live tests against a real A
 configurable timeout (default 10 min) for the stream to finish
 
 **Constraints**: read-only by default; redact secrets in structured output and use best-effort
-redaction with a warning for unstructured logs and Compose content; tool names ≤ 40 chars; image
+redaction with a warning for unstructured logs and Compose content; bare tool names ≤ 30 chars (published/prefixed name ≤ 40 chars); image
 container builds must support the declared target architectures
 
 **Scale/Scope**: single operator, 1–5 environments; 42 tools in v1 (28 read, 12 write, 2 destructive)
@@ -51,10 +51,12 @@ These are design intentions, not evidence that any variant passes the shared con
 | III. Tested (≥1 test per feature) | Every catalogue entry gets a generated contract test (request + response render) plus at least one hand-written behaviour test; CI blocks on coverage of catalogue; red/green order enforced in tasks | Planned |
 | IV. Honest results | RFC 9457 parsing; stream reader returns failure on `error` line and "unknown" on truncation; writes read back state | Planned |
 | V. Secure by default | Validated and percent-encoded path segments; bearer auth required for HTTP; redaction tests; audit log; dependency and secret scans; ≥1 security test per tool | Planned |
-| VI. Simplicity | 42 tools mapped 1:1 to intents; no plugin system or hot reload in v1 | Planned |
+| VI. Simplicity | 42 tools mapped 1:1 to intents; bare tool names ≤ 30 chars; no plugin system or hot reload in v1 | Planned |
+| Technology & Distribution | Multi-arch (amd64, arm64) image; dependency install and compile stages run natively on the build host (no QEMU emulation), only the final runtime layer is per-architecture (T057, T058) | Planned |
 
-Post-design re-check: shared contracts and scenarios are specified; implementation and
-conformance verification remain future work.
+Post-design re-check: shared contracts and scenarios are specified, and
+the shared conformance harness is implemented (T072, remaining gaps in T073); variant
+conformance verification remains future work.
 
 ## Project Structure
 

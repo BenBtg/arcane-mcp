@@ -177,4 +177,5 @@ failure instead. Apply `mustNotContain` to all captured channels.
 `-32700` or `-32602` before dispatch; in all cases no target request is allowed. A pre-dispatch
 protocol error is not an invoked tool call and does not require a tool-call audit record.
 
-The future shared harness must implement the result mapping and conformance report under T072.
+The shared harness implements the result mapping and conformance report (T072); remaining gaps are
+tracked in T073.

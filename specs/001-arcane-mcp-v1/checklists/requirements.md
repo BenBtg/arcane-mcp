@@ -35,5 +35,5 @@
   MCP portal), so those names appear as scope, not as implementation choices. Permission strings
   (e.g. `projects:deploy`) are Arcane's user-facing vocabulary shown in its UI.
 - Specification gates T067–T069 in [tasks.md](../tasks.md) describe the completed shared
-  contracts, acceptance scenarios and comparison plan. The harness and variants have not yet
-  been implemented or verified against them.
+  contracts, acceptance scenarios and comparison plan. The shared harness is implemented (T072, remaining
+  gaps in T073); variants have not yet been verified against them.
