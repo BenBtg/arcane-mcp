@@ -55,7 +55,7 @@ resolved.
   (TypeScript variant on `main`: `package.json`, `tsconfig*.json`, `src/` layout; license and notice already present.)
 - [x] T002 [P] Configure the variant's static checks, formatting and test runner.
   (ESLint, Prettier and Vitest; `npm run lint`, `format`, `test`.)
-- [x] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.0.json` and `spec/PIN` (`version=v3.4.0`, `commit=576a007`).
+- [x] T003 [P] Consume the shared pinned `spec/arcane-openapi.v3.4.2.json` and `spec/PIN` (`version=v3.4.2`, `commit=07b511e`).
   (`src/spec/pin.ts` loads and validates the pin and all vendored artefacts; `check-spec` covers CI.)
 - [x] T004 [P] Configure CI for static checks, tests, production dependency and secret scans, and timeouts.
   (`.github/workflows/ci.yml`: typecheck, lint, format, tests, spec check, `npm audit`, gitleaks, job timeout.)
@@ -199,7 +199,7 @@ The read-only stage is incomplete; review any existing partial implementation be
 
 - [x] T061 [P] README: install as Arcane project, scoped API key walkthrough using `arcane-mcp permissions`, presets, Cloudflare portal setup (server ID `arcane`, why names have no prefix), troubleshooting
 - [x] T062 [P] `CHANGELOG.md`, `SECURITY.md` (reporting, threat model summary)
-- [ ] T063 Run quickstart.md sections 1–6 against the live Arcane v3.4.0 and record results in the release PR
+- [ ] T063 Run quickstart.md sections 1–6 against the live Arcane v3.4.2 and record results in the release PR
 - [ ] T064 Apply the agreed release tags and publish the selected variant images.
 
 ---
@@ -267,5 +267,5 @@ Phases 1–3 (read-only over stdio), then US3 and US2 for the first deployable r
 - [~] T075 Add CI `spec-regen` job and `.github/workflows/arcane-drift.yml` weekly drift-issue workflow (requires GitHub token with `workflow` scope) per US6 / T051, T053 (won't-do)
 - [~] T076 Verify native multi-arch `amd64`/`arm64` container build from `Dockerfile`, add CI image publication with provenance (no QEMU), and validate `deploy/compose.yaml` via `docker compose config` in CI per US7 / T057, T058, T059 / Constitution Technology & Distribution Constraints (won't-do)
 - [ ] T077 Extend conformance harness for `mockTls`, audit-sink `faults`, and guaranteed chunk-boundary `splitAtEveryByteBoundary` delivery, and resolve harness-side `cli-check` stdout JSON-RPC parsing and `discovery-prefixed` double-prefix assertions per T073 / T020 / contracts/acceptance.md (partial)
-- [ ] T078 Add and execute opt-in live Arcane v3.4.0 lifecycle tests (Compose project and container) and run `quickstart.md` sections 1-6 against a live Arcane v3.4.0 server per US2, US4, US7 / T043, T047, T063 (missing)
+- [ ] T078 Add and execute opt-in live Arcane v3.4.2 lifecycle tests (Compose project and container) and run `quickstart.md` sections 1-6 against a live Arcane v3.4.2 server per US2, US4, US7 / T043, T047, T063 (missing)
 - [~] T079 Record agreed variant-specific image names and release tags in `contracts/comparison.md` and publish release images per T064 / contracts/comparison.md (won't-do)

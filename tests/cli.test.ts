@@ -26,7 +26,7 @@ describe('cli entry', () => {
         for (const flag of ['version', '--version']) {
             const result = await runAsync([flag], { env: {} });
             expect(result.exitCode).toBe(0);
-            expect(result.stdout).toMatch(/^arcane-mcp 0\.1\.0 \(Arcane pin v3\.4\.0\)$/);
+            expect(result.stdout).toMatch(/^arcane-mcp 0\.1\.0 \(Arcane pin v3\.4\.2\)$/);
             expect(result.stderr).toBeUndefined();
         }
     });

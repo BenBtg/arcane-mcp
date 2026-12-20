@@ -8,8 +8,8 @@ schema templates. Minimum result information is in
 result is defined in [canonical-result.md](canonical-result.md); redaction rules are in
 [redaction.md](redaction.md).
 
-The shared catalogue for every tool. `operationId`s are from the vendored Arcane v3.4.0 spec;
-permissions are from Arcane's route registrations at tag v3.4.0 (`spec/arcane-permissions.v3.4.0.json`).
+The shared catalogue for every tool. `operationId`s are from the vendored Arcane v3.4.2 spec;
+permissions are from Arcane's route registrations at tag v3.4.2 (`spec/arcane-permissions.v3.4.2.json`).
 All environment-scoped tools take `environment` (ID or name; optional when only one exists).
 Each implementation's automated checks fail if any row disagrees with the spec.
 Write-tool operation and permission entries include the read-back and preflight operations described

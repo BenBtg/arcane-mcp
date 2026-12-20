@@ -8,7 +8,7 @@
 
 **Input**: User description: "Arcane MCP server v1 (repo BenBtg/arcane-mcp): an MCP server that lets
 AI clients (Claude Code, claude.ai connectors via Cloudflare MCP portal) inspect and manage Docker
-resources on a self-hosted Arcane v3.4.0 instance. Operator Ben runs Arcane on a Mac mini and wants:
+resources on a self-hosted Arcane v3.4.2 instance. Operator Ben runs Arcane on a Mac mini and wants:
 read-only by default with a scoped Arcane API key; tool access controllable in one place;
 operator-enabled write tools for container lifecycle and Compose projects; project create, up
 (deploy), down, restart, redeploy and pull working properly end-to-end and reporting real outcomes;
@@ -22,7 +22,7 @@ did."
   chooses which tools are enabled, deploys the server, reads the audit log.
 - **AI client**: Claude Code or a claude.ai connector (possibly via a Cloudflare MCP portal) that
   calls the server's tools on the operator's behalf.
-- **Arcane**: the self-hosted Docker management platform, pinned to release v3.4.0. Its role-based
+- **Arcane**: the self-hosted Docker management platform, pinned to release v3.4.2. Its role-based
   access control decides what the server's API key may do.
 - **Maintainer**: whoever keeps the server current with new Arcane releases (Ben, helped by CI).
 
@@ -227,7 +227,7 @@ health check passes; the portal lists the tools.
 
 **Source of truth & coverage**
 
-- **FR-001**: The server MUST target Arcane v3.4.0 and state the pinned version in its version output
+- **FR-001**: The server MUST target Arcane v3.4.2 and state the pinned version in its version output
   and documentation. It MUST warn at startup if the connected Arcane reports a different version.
 - **FR-002**: Every tool MUST be defined against named operations in Arcane's official API
   description for the pinned version; requests and responses MUST conform to it.
@@ -393,7 +393,7 @@ health check passes; the portal lists the tools.
 
 ## Assumptions
 
-- Arcane v3.4.0 (release commit 576a007) is the only supported version for v1; other versions may
+- Arcane v3.4.2 (release commit 07b511e) is the only supported version for v1; other versions may
   work but are unsupported.
 - One operator, single-tenant. Multi-user OAuth inside the server is out of scope; the Cloudflare MCP
   portal (or a bearer token) handles client access.

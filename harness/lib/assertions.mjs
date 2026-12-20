@@ -419,7 +419,7 @@ export function assess(scenario, obs, ctx) {
                 else {
                     const versions = connectedVersions(scenario);
                     v.check(
-                        out.includes('3.4.0') && versions.every((ver) => out.includes(ver)),
+                        out.includes('3.4.2') && versions.every((ver) => out.includes(ver)),
                         'result-mismatch',
                     );
                 }

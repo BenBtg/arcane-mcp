@@ -391,7 +391,7 @@ describe('envelope helpers', () => {
     it('unwraps data and rejects success:false', () => {
         expect(unwrapEnvelope({ success: true, data: { id: 'x' } })).toEqual({ id: 'x' });
         expect(() => unwrapEnvelope({ success: false, message: 'nope' })).toThrow(ArcaneError);
-        expect(unwrapEnvelope({ currentVersion: '3.4.0' })).toEqual({ currentVersion: '3.4.0' });
+        expect(unwrapEnvelope({ currentVersion: '3.4.2' })).toEqual({ currentVersion: '3.4.2' });
     });
 
     it('unwraps paginated lists', () => {

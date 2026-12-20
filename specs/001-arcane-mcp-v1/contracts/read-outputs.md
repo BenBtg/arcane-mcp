@@ -1,7 +1,7 @@
 # Read tool outputs
 
 The following is the minimum useful information for each read-tool response. Field names refer
-to Arcane v3.4.0 response models, not to an internal data structure. Text wording and layout follow
+to Arcane v3.4.2 response models, not to an internal data structure. Text wording and layout follow
 [human-rendering.md](human-rendering.md). Common secret redaction, warnings and configurable output
 limits are specified in [tools.md](tools.md) and [config.md](config.md).
 An absent optional field is omitted as specified in [canonical-result.md](canonical-result.md).

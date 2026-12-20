@@ -7,7 +7,7 @@ implementation conforms until that variant is run.
 
 ## Common test arrangement
 
-- Run each variant at a recorded revision, with the same configuration, pinned Arcane v3.4.0
+- Run each variant at a recorded revision, with the same configuration, pinned Arcane v3.4.2
   contract, permissions, synthetic credentials, mock responses and call sequence.
 - Capture MCP discovery, tool calls and responses, Arcane HTTP requests, and server diagnostics
   and audit records separately. Stdio stdout is a protocol stream, not a diagnostic channel.

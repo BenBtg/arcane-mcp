@@ -2,7 +2,7 @@
 
 This contract specifies the native query parameters exposed by list tools; the other shared
 contracts define schemas, output requirements and errors. The source for parameter
-types, descriptions and defaults is the pinned `spec/arcane-openapi.v3.4.0.json`.
+types, descriptions and defaults is the pinned `spec/arcane-openapi.v3.4.2.json`.
 
 All parameters below are optional MCP inputs with the same spelling and JSON type as the named
 Arcane query parameter. A supplied non-null parameter is forwarded to the corresponding Arcane
