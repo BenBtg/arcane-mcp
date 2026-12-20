@@ -10,12 +10,36 @@ import path from 'node:path';
 export const PROTOCOL_VERSION = '2025-03-26';
 export const HTTP_TOKEN = 'synthetic-http-token';
 
-export async function freePort() {
-    const server = net.createServer();
-    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-    const { port } = server.address();
-    await new Promise((resolve) => server.close(resolve));
-    return port;
+// Ports handed to variant HTTP servers come from a fixed range below the operating systems'
+// ephemeral ranges (Linux 32768+, macOS/Windows 49152+), so loopback mocks bound to port 0 can
+// never take them, and each port stays reserved for one scenario until it is released.
+const PORT_RANGE = { first: 20000, last: 29999 };
+const reservedPorts = new Set();
+let nextPort = PORT_RANGE.first + Math.floor(Math.random() * (PORT_RANGE.last - PORT_RANGE.first));
+
+function portIsFree(port) {
+    return new Promise((resolve) => {
+        const server = net.createServer();
+        server.once('error', () => resolve(false));
+        server.listen(port, '127.0.0.1', () => server.close(() => resolve(true)));
+    });
+}
+
+/** Reserve a free loopback port for one scenario; pair with releasePort(). */
+export async function reservePort() {
+    for (let tries = 0; tries <= PORT_RANGE.last - PORT_RANGE.first; tries++) {
+        const port = nextPort;
+        nextPort = port >= PORT_RANGE.last ? PORT_RANGE.first : port + 1;
+        if (reservedPorts.has(port)) continue;
+        reservedPorts.add(port);
+        if (await portIsFree(port)) return port;
+        reservedPorts.delete(port);
+    }
+    throw new Error('no free port in the harness range');
+}
+
+export function releasePort(port) {
+    reservedPorts.delete(port);
 }
 
 /** Private temporary directory with the fixture path aliases materialized. */

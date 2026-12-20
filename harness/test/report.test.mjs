@@ -124,3 +124,13 @@ describe('assertion helpers', () => {
         expect(r.body).toBe('ok');
     });
 });
+
+describe('HTTP port reservation', () => {
+    it('never hands the same port to two concurrent scenarios and stays below ephemeral ranges', async () => {
+        const { reservePort, releasePort } = await import('../lib/variant.mjs');
+        const ports = await Promise.all(Array.from({ length: 16 }, () => reservePort()));
+        expect(new Set(ports).size).toBe(16);
+        expect(ports.every((p) => p >= 20000 && p <= 29999)).toBe(true);
+        ports.forEach(releasePort);
+    });
+});

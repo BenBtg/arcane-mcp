@@ -9,7 +9,8 @@ import {
     VariantProcess,
     auditRecords,
     buildEnvironment,
-    freePort,
+    releasePort,
+    reservePort,
     makeSandbox,
     readAuditFile,
     waitForHealth,
@@ -56,9 +57,10 @@ export async function runScenario(scenario, options) {
     };
     let proc;
     let session;
+    let httpPort;
     try {
         const mockUrl = await mock.start();
-        const httpPort = transport === 'http' ? await freePort() : undefined;
+        httpPort = transport === 'http' ? await reservePort() : undefined;
         const env = await buildEnvironment(scenario, { transport, mockUrl, sandbox, httpPort });
         const port = env.MCP_HTTP_PORT ? Number(env.MCP_HTTP_PORT) : httpPort;
         const baseUrl = `http://127.0.0.1:${port}`;
@@ -188,6 +190,7 @@ export async function runScenario(scenario, options) {
         obs.requests = mock.summary();
         await mock.stop();
         await sandbox.cleanup();
+        if (httpPort !== undefined) releasePort(httpPort);
     }
     const primary = transport === 'stdio' ? obs.stderr : obs.stdout;
     obs.audit = auditRecords(primary);
