@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { runConformance } from './lib/conformance.mjs';
-import { checkReportInvariants } from './lib/report.mjs';
+import { REVISION, checkReportInvariants, validateReportSchema } from './lib/report.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -60,6 +60,23 @@ async function main() {
         process.exitCode = 2;
         return;
     }
+    const numbers = {};
+    for (const key of ['concurrency', 'startup-timeout', 'call-timeout']) {
+        const value = Number(values[key]);
+        if (!/^\d+$/.test(values[key]) || !Number.isSafeInteger(value) || value < 1) {
+            process.stderr.write(`--${key} must be a positive integer\n${USAGE}\n`);
+            process.exitCode = 2;
+            return;
+        }
+        numbers[key] = value;
+    }
+    if (values['variant-revision'] !== undefined && !REVISION.test(values['variant-revision'])) {
+        process.stderr.write(
+            `--variant-revision must be a full 40- or 64-character lowercase hex SHA\n${USAGE}\n`,
+        );
+        process.exitCode = 2;
+        return;
+    }
     const cwd = path.resolve(values.cwd ?? process.cwd());
     const revision = values['variant-revision'] ?? git(cwd, ['rev-parse', 'HEAD']);
     const fixtureRevision = git(root, ['rev-parse', 'HEAD']);
@@ -98,6 +115,8 @@ async function main() {
     const ids = report.results.map((r) => r.scenario);
     const problems = checkReportInvariants(report, ids);
     if (problems.length) throw new Error(`report invariants failed: ${problems.join('; ')}`);
+    if (!validateReportSchema(root, report))
+        throw new Error('report does not match conformance-report.schema.json');
     const json = `${JSON.stringify(report, null, 2)}\n`;
     if (values.out) await writeFile(values.out, json, 'utf8');
     else process.stdout.write(json);

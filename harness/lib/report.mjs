@@ -1,8 +1,29 @@
 // Conformance report assembly and the cross-field invariants that JSON Schema cannot express.
 // Contract: specs/001-arcane-mcp-v1/contracts/fixtures/conformance-report.md.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
+import path from 'node:path';
 
 export const REPORT_FORMAT = 'arcane-mcp-conformance-v1';
+export const REVISION = /^([0-9a-f]{40}|[0-9a-f]{64})$/;
+
+let schemaValidator;
+/** Validate a report against conformance-report.schema.json (needs the repo's ajv). */
+export function validateReportSchema(root, report) {
+    if (!schemaValidator) {
+        const require = createRequire(path.join(root, 'package.json'));
+        const Ajv2020 = require('ajv/dist/2020.js').default ?? require('ajv/dist/2020.js');
+        const file = path.join(
+            root,
+            'specs/001-arcane-mcp-v1/contracts/fixtures/conformance-report.schema.json',
+        );
+        schemaValidator = new Ajv2020({ strict: false }).compile(
+            JSON.parse(readFileSync(file, 'utf8')),
+        );
+    }
+    return schemaValidator(report);
+}
 
 /** Aggregate subcase verdicts into one result entry. */
 export function scenarioResult(id, subcases, residualExposure) {

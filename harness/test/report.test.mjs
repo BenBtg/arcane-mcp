@@ -134,3 +134,25 @@ describe('HTTP port reservation', () => {
         ports.forEach(releasePort);
     });
 });
+
+describe('CLI argument validation', () => {
+    const { execFileSync } = require('node:child_process');
+    const cli = (args) => {
+        try {
+            execFileSync(process.execPath, ['harness/run.mjs', ...args], {
+                cwd: new URL('../..', import.meta.url).pathname,
+                stdio: 'pipe',
+            });
+            return 0;
+        } catch (error) {
+            return error.status;
+        }
+    };
+    const base = ['--variant', 'x', '--label', 'x', '--select', 'none'];
+
+    it('rejects non-numeric options and an invalid revision override with a usage error', () => {
+        expect(cli([...base, '--concurrency', 'NaN', '--', 'true'])).toBe(2);
+        expect(cli([...base, '--call-timeout', 'soon', '--', 'true'])).toBe(2);
+        expect(cli([...base, '--variant-revision', 'local', '--', 'true'])).toBe(2);
+    });
+});
