@@ -1,6 +1,6 @@
 {
   "format": "arcane-mcp-spec-fixtures-v1",
-  "pinnedArcane": "v3.4.0",
+  "pinnedArcane": "v3.4.2",
   "purpose": "Planning data, not an implemented test harness. Synthetic data only.",
   "settings": {
     "ARCANE_DEFAULT_ENVIRONMENT": "env-1",
@@ -63,7 +63,7 @@
       "mock": {
         "status": 200,
         "json": {
-          "currentVersion": "3.4.0",
+          "currentVersion": "3.4.2",
           "updateAvailable": false
         }
       }
@@ -78,8 +78,8 @@
         "status": 200,
         "json": {
           "data": {
-            "currentVersion": "3.4.0",
-            "displayVersion": "3.4.0",
+            "currentVersion": "3.4.2",
+            "displayVersion": "3.4.2",
             "goVersion": "fixture",
             "isSemverVersion": false,
             "isStableVersion": false,
@@ -247,7 +247,7 @@
           "mock": {
             "status": 200,
             "json": {
-              "currentVersion": "3.4.0",
+              "currentVersion": "3.4.2",
               "updateAvailable": false
             }
           }
@@ -262,8 +262,8 @@
             "status": 200,
             "json": {
               "data": {
-                "currentVersion": "3.4.0",
-                "displayVersion": "3.4.0",
+                "currentVersion": "3.4.2",
+                "displayVersion": "3.4.2",
                 "goVersion": "fixture",
                 "isSemverVersion": false,
                 "isStableVersion": false,
@@ -284,11 +284,11 @@
         "semanticValues": [
           {
             "source": "0:currentVersion",
-            "value": "3.4.0"
+            "value": "3.4.2"
           },
           {
             "source": "1:data.currentVersion",
-            "value": "3.4.0"
+            "value": "3.4.2"
           }
         ],
         "auditRecords": 1,
@@ -297,14 +297,14 @@
           "tool": "version_get",
           "outcome": "success",
           "data": {
-            "serverVersion": "3.4.0",
-            "environmentVersion": "3.4.0",
-            "pinnedVersion": "3.4.0"
+            "serverVersion": "3.4.2",
+            "environmentVersion": "3.4.2",
+            "pinnedVersion": "3.4.2"
           },
           "warnings": [],
           "truncated": false
         },
-        "expectedText": "OK version_get\nData: {\"environmentVersion\":\"3.4.0\",\"pinnedVersion\":\"3.4.0\",\"serverVersion\":\"3.4.0\"}\n"
+        "expectedText": "OK version_get\nData: {\"environmentVersion\":\"3.4.2\",\"pinnedVersion\":\"3.4.2\",\"serverVersion\":\"3.4.2\"}\n"
       }
     },
     {
@@ -363,7 +363,7 @@
                   "updateInfo": {
                     "checkTime": "2026-01-01T00:00:00Z",
                     "currentDigest": "fixture",
-                    "currentVersion": "3.4.0",
+                    "currentVersion": "3.4.2",
                     "error": "fixture",
                     "hasUpdate": false,
                     "latestDigest": "fixture",
@@ -495,7 +495,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -1404,7 +1404,7 @@
                   "updateInfo": {
                     "checkTime": "2026-01-01T00:00:00Z",
                     "currentDigest": "fixture",
-                    "currentVersion": "3.4.0",
+                    "currentVersion": "3.4.2",
                     "error": "fixture",
                     "hasUpdate": false,
                     "latestDigest": "fixture",
@@ -1531,7 +1531,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -3803,7 +3803,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -3922,7 +3922,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -4041,7 +4041,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -4140,7 +4140,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -4200,7 +4200,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -4324,7 +4324,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",
@@ -4423,7 +4423,7 @@
                 "updateInfo": {
                   "checkTime": "2026-01-01T00:00:00Z",
                   "currentDigest": "fixture",
-                  "currentVersion": "3.4.0",
+                  "currentVersion": "3.4.2",
                   "error": "fixture",
                   "hasUpdate": false,
                   "latestDigest": "fixture",

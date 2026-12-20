@@ -10,18 +10,18 @@ const SPEC_DIR = path.resolve(process.cwd(), 'spec');
 
 describe('parsePin', () => {
     it('parses a well-formed PIN', () => {
-        const pin = parsePin('version=v3.4.0\ncommit=576a007a4c68e72b590921466a7cc4d9bc592f1b\ngenerated=2026-12-19\n');
+        const pin = parsePin('version=v3.4.2\ncommit=07b511e3903cc768bcfe382bbe1b7558a2c7e864\ngenerated=2026-12-19\n');
         expect(pin).toEqual({
-            version: 'v3.4.0',
-            commit: '576a007a4c68e72b590921466a7cc4d9bc592f1b',
+            version: 'v3.4.2',
+            commit: '07b511e3903cc768bcfe382bbe1b7558a2c7e864',
             generated: '2026-12-19',
         });
     });
 
     it('rejects malformed entries with fixed safe messages', () => {
-        expect(() => parsePin('version=3.4.0\n')).toThrow('Malformed PIN version.');
-        expect(() => parsePin('version=v3.4.0\ncommit=ZZZZ\n')).toThrow('Malformed PIN commit.');
-        expect(() => parsePin('version=v3.4.0\ncommit=576a007\ngenerated=19-12-2026\n')).toThrow(
+        expect(() => parsePin('version=3.4.2\n')).toThrow('Malformed PIN version.');
+        expect(() => parsePin('version=v3.4.2\ncommit=ZZZZ\n')).toThrow('Malformed PIN commit.');
+        expect(() => parsePin('version=v3.4.2\ncommit=07b511e\ngenerated=19-12-2026\n')).toThrow(
             'Malformed PIN generated date.',
         );
         expect(() => parsePin('nonsense\n')).toThrow('Malformed PIN entry.');
@@ -32,8 +32,8 @@ describe('parsePin', () => {
 describe('loadPinnedArtifacts', () => {
     it('loads the vendored artefacts and agrees with the pin (T005)', async () => {
         const artifacts = await loadPinnedArtifacts(SPEC_DIR);
-        expect(artifacts.pin.version).toBe('v3.4.0');
-        expect(artifacts.openapi.info.version).toBe('3.4.0');
+        expect(artifacts.pin.version).toBe('v3.4.2');
+        expect(artifacts.openapi.info.version).toBe('3.4.2');
         expect(Object.keys(artifacts.openapi.paths ?? {}).length).toBeGreaterThan(0);
         expect(Object.keys(artifacts.permissions).length).toBeGreaterThan(0);
         expect(Object.keys(artifacts.actionPermissions).length).toBeGreaterThan(0);

@@ -4,6 +4,10 @@ All notable changes to `arcane-mcp` will be documented in this file.
 
 ## [0.1.0] - Unreleased
 
+### Changed
+
+- Repinned the vendored Arcane specification, permission maps and conformance fixtures from `v3.4.0` to `v3.4.2` (`spec/PIN`, release commit `07b511e`). Arcane v3.4.1 and v3.4.2 made no breaking API changes to the 42 catalogued tools: no routes, methods, parameters, operation IDs or permission strings changed. The only spec additions are the `listToolsImageVersions` route and optional `secretEnvKeys` (container details) and `containerNames` (volume details) response fields, none of which the catalogue uses.
+
 ### Added
 
 - Complete 42-tool MCP catalogue (28 read, 12 write, 2 destructive) pinned to Arcane `v3.4.0` (`spec/PIN`).

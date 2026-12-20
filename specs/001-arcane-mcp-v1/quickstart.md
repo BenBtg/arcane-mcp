@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - The selected variant's documented runtime/build tools, or Docker to run its image
-- An Arcane v3.4.0 instance and a **scoped API key** (Arcane → Settings → API Keys → New → Scoped);
+- An Arcane v3.4.2 instance and a **scoped API key** (Arcane → Settings → API Keys → New → Scoped);
   tick the grants printed by `arcane-mcp permissions` (see [contracts/config.md](contracts/config.md))
 
 ## 1. Offline checks (no Arcane needed)

@@ -1,16 +1,16 @@
 # Research: Arcane MCP Server v1
 
-Findings below were checked against Arcane's official OpenAPI document for v3.4.0 and, where the
-document is silent, against Arcane's source at tag `v3.4.0` (release commit `576a007`, which matches
+Findings below were checked against Arcane's official OpenAPI document for v3.4.2 and, where the
+document is silent, against Arcane's source at tag `v3.4.2` (release commit `07b511e`, which matches
 the operator's running build).
 
 ## R1. Pinned spec and how to obtain it
 
-- **Decision**: vendor the spec produced by the official v3.4.0 release binary's `arcane openapi`
+- **Decision**: vendor the spec produced by the official v3.4.2 release binary's `arcane openapi`
   command (`backend/cli/openapi.go`). The release binary was checked against the published release
   checksum. CI must regenerate the same document and fail if it differs from the vendored copy.
 - **Facts**: the release document contains 378 paths and 524 operations (241 GET), and its
-  `info.version` is `3.4.0`. Auth schemes: `ApiKeyAuth` (`X-API-Key` header) and `BearerAuth`
+  `info.version` is `3.4.2`. Auth schemes: `ApiKeyAuth` (`X-API-Key` header) and `BearerAuth`
   (JWT). The source commit and release remain pinned in `spec/PIN`; a locally built binary may
   report a different version unless built with the release's version metadata.
 - **Alternatives**: fetching `/api/openapi.json` from the live instance (works, but ties CI to the
@@ -79,7 +79,7 @@ the operator's running build).
 - The spec does not list permissions. Arcane registers routes with
   `middleware.RegisterWithPermission(..., authz.Perm*)`, `RegisterWithActionPermissions` (per
   action value), or the `handlerutil.RegisterSecured` wrapper. The existing TypeScript extraction
-  script parses these at the pinned tag into `spec/arcane-permissions.v3.4.0.json` (431 operations
+  script parses these at the pinned tag into `spec/arcane-permissions.v3.4.2.json` (432 operations
   mapped) and a separate action-specific map; another language need not use that script. Live check:
   `GET /roles/permissions` returns the manifest, used by the live test to confirm strings exist.
 - API keys: `kind` is `scoped` (own grants) or `personal` (inherits user role). Grants are

@@ -25,7 +25,7 @@ describe('tool catalogue and pinned spec contract (T006, T007, T012-T015, T032)'
         expect(CATALOGUE.filter((t) => t.class === 'destructive')).toHaveLength(2);
     });
 
-    it('validates every operationId, fixedQuery enum, and permission against pinned Arcane v3.4.0 spec (T007, T013)', async () => {
+    it('validates every operationId, fixedQuery enum, and permission against pinned Arcane v3.4.2 spec (T007, T013)', async () => {
         const artifacts = await loadPinnedArtifacts(path.join(REPO_ROOT, 'spec'));
         const ops = indexOperations(artifacts.openapi as unknown as OpenApiDoc);
 

@@ -4,7 +4,7 @@
  *
  * Every entry implements data-model.md ToolDef.name, ToolDef.operations,
  * ToolDef.permissions and ToolDef.annotations, aligned with contracts/tools.md
- * and the vendored Arcane v3.4.0 specification.
+ * and the vendored Arcane v3.4.2 specification.
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -109,7 +109,7 @@ export const CATALOGUE: readonly ToolDef[] = [
     def(
         'version_get',
         'Get Version',
-        'Get Arcane server and optional environment version compared against the pinned v3.4.0 spec. Requires environments:read when an environment is selected.',
+        'Get Arcane server and optional environment version compared against the pinned v3.4.2 spec. Requires environments:read when an environment is selected.',
         'system',
         'read',
         [{ operationId: 'getVersion' }, { operationId: 'getEnvironmentVersion' }],

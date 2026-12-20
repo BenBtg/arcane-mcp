@@ -922,6 +922,9 @@
   "listTemplatesPaginated": [
     "templates:list"
   ],
+  "listToolsImageVersions": [
+    "environment-settings:read"
+  ],
   "listUsers": [
     "users:list"
   ],

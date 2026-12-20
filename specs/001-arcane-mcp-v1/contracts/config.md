@@ -103,7 +103,7 @@ CLI:
 
 - `arcane-mcp serve` — start (transport from env)
 - `arcane-mcp version` (also `arcane-mcp --version`) — print the server's own version and the
-  pinned Arcane version from `spec/PIN` (e.g. `arcane-mcp 0.1.0 (Arcane pin v3.4.0)`), then exit 0.
+  pinned Arcane version from `spec/PIN` (e.g. `arcane-mcp 0.1.0 (Arcane pin v3.4.2)`), then exit 0.
   It works without configuration, does not contact Arcane, writes no audit record and prints no
   secrets. This is the "version output" required by FR-001.
 - `arcane-mcp tools` — list enabled tools with class and group

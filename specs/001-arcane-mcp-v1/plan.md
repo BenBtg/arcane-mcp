@@ -4,7 +4,7 @@
 
 ## Summary
 
-A shared behavioral specification for independently built MCP servers for Arcane v3.4.0. Arcane's
+A shared behavioral specification for independently built MCP servers for Arcane v3.4.2. Arcane's
 official OpenAPI document for the pinned release is vendored, and every tool is declared in a
 single **operation catalogue** that names the `operationId`s it calls, the Arcane permissions it
 needs, its class (read / write / destructive) and its group. Each implementation uses the catalogue
@@ -46,7 +46,7 @@ These are design intentions, not evidence that any variant passes the shared con
 
 | Principle | How the plan complies | Status |
 |---|---|---|
-| I. Spec is source of truth | Vendored `arcane-openapi.v3.4.0.json`; catalogue entries reference `operationId`s; automated checks reject unknown ops/params. Non-spec behaviour (multipart JSON parts, `application/x-json-stream`, destroy defaults) confirmed in Arcane source at tag v3.4.0 and recorded in research.md | Planned |
+| I. Spec is source of truth | Vendored `arcane-openapi.v3.4.2.json`; catalogue entries reference `operationId`s; automated checks reject unknown ops/params. Non-spec behaviour (multipart JSON parts, `application/x-json-stream`, destroy defaults) confirmed in Arcane source at tag v3.4.2 and recorded in research.md | Planned |
 | II. Least privilege | Default preset `read-only`; write groups opt-in via env/config only; destructive tools need explicit enable even in `operator`; per-tool permissions extracted from Arcane source; `arcane-mcp permissions` prints the scoped-key grant list | Planned |
 | III. Tested (≥1 test per feature) | Every catalogue entry gets a generated contract test (request + response render) plus at least one hand-written behaviour test; CI blocks on coverage of catalogue; red/green order enforced in tasks | Planned |
 | IV. Honest results | RFC 9457 parsing; stream reader returns failure on `error` line and "unknown" on truncation; writes read back state | Planned |

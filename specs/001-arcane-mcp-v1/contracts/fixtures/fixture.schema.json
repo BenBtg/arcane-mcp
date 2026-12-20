@@ -169,7 +169,7 @@
       "required": ["format", "pinnedArcane", "purpose", "settings", "globalExpectations", "auxiliaryMocks", "scenarios"],
       "properties": {
         "format": {"const": "arcane-mcp-spec-fixtures-v1"},
-        "pinnedArcane": {"const": "v3.4.0"},
+        "pinnedArcane": {"const": "v3.4.2"},
         "purpose": {"type": "string"},
         "settings": {"$ref": "#/$defs/settings"},
         "globalExpectations": {

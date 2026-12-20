@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
-  <a href="spec/PIN"><img src="https://img.shields.io/badge/Arcane-v3.4.0%20pinned-2496ED" alt="Pinned to Arcane v3.4.0" /></a>
+  <a href="spec/PIN"><img src="https://img.shields.io/badge/Arcane-v3.4.2%20pinned-2496ED" alt="Pinned to Arcane v3.4.2" /></a>
   <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.18-339933" alt="Node.js 22.18 or newer" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/protocol-MCP-black" alt="Model Context Protocol" /></a>
 </p>
@@ -34,7 +34,7 @@
 
 `arcane-mcp` is a Model Context Protocol (MCP) server for the [Arcane](https://github.com/getarcaneapp/arcane) Docker management platform. Once connected, an MCP client such as Claude Desktop or Claude Code can answer questions about your environments, containers, Compose projects, images, volumes and networks, and, if you allow it, deploy and restart things for you.
 
-It is built specification-first against one Arcane release, `v3.4.0` (recorded in [`spec/PIN`](spec/PIN)), and exposes a deliberately curated set of **42 tools**: 28 read-only, 12 non-destructive writes, and 2 destructive operations.
+It is built specification-first against one Arcane release, `v3.4.2` (recorded in [`spec/PIN`](spec/PIN)), and exposes a deliberately curated set of **42 tools**: 28 read-only, 12 non-destructive writes, and 2 destructive operations.
 
 Things you can ask once it is connected:
 
@@ -74,7 +74,7 @@ flowchart LR
         PIPE --> CLIENT
     end
 
-    ARCANE["Arcane v3.4.0 API<br/>(pinned in spec/PIN)"]
+    ARCANE["Arcane v3.4.2 API<br/>(pinned in spec/PIN)"]
 
     LC -->|"stdin / stdout"| STDIO
     CF -->|"http://arcane-mcp:8080"| HTTP
@@ -90,7 +90,7 @@ flowchart LR
 | **Secrets**             | `.env` values are always withheld, configured keys and tokens are stripped from results and audit records, and logs and Compose files get best-effort redaction with a warning.           |
 | **Predictable output**  | Every result returns machine-readable `structuredContent` plus a deterministic text rendering, both capped at configurable UTF-8 byte limits.                                             |
 | **Accountability**      | One redacted JSON-line audit record per tool call, including calls refused because a tool is disabled or HTTP auth failed.                                                                |
-| **Version safety**      | Checks the connected Arcane version against the `v3.4.0` pin at startup and in `check`.                                                                                                   |
+| **Version safety**      | Checks the connected Arcane version against the `v3.4.2` pin at startup and in `check`.                                                                                                   |
 | **Remote access**       | Stateless Streamable HTTP with constant-time Bearer authentication and strict Origin/CORS checks, designed to sit behind a Cloudflare Tunnel and MCP portal with no published host ports. |
 
 ## Quick Start
@@ -98,7 +98,7 @@ flowchart LR
 ### Prerequisites
 
 - **Node.js 22.18 or newer** (`engines` in [`package.json`](package.json)).
-- A running **Arcane `v3.4.0`** instance reachable from the machine or container that runs `arcane-mcp`.
+- A running **Arcane `v3.4.2`** instance reachable from the machine or container that runs `arcane-mcp`.
 - An **Arcane API key**. A scoped key is recommended; see [Scoped Arcane API Key Walkthrough](#scoped-arcane-api-key-walkthrough).
 
 ### 1. Build
@@ -183,7 +183,7 @@ flowchart LR
         CFD -->|"http://arcane-mcp:8080<br/>Bearer MCP_AUTH_TOKEN"| MCP
     end
     EDGE --> CFD
-    MCP -->|"X-API-Key"| ARC["Arcane v3.4.0"]
+    MCP -->|"X-API-Key"| ARC["Arcane v3.4.2"]
 ```
 
 Tool names deliberately have **no `arcane_` prefix**. Behind a portal with server ID `arcane`, the portal adds the prefix itself, so `project_deploy` is published as `arcane_project_deploy` and the composed Claude tool name stays within its 64-character limit. Only set `MCP_TOOL_PREFIX` for a client that does not namespace tools itself.
@@ -257,7 +257,7 @@ Required Arcane permissions for every tool are listed in [`docs/permissions.md`]
 
 | Tool                    | Description                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------- |
-| `version_get`           | Get the Arcane server (and optional environment) version compared with the `v3.4.0` pin. |
+| `version_get`           | Get the Arcane server (and optional environment) version compared with the `v3.4.2` pin. |
 | `system_docker_info`    | Get Docker daemon info for an environment.                                               |
 | `system_disk_usage`     | Get the Docker disk usage breakdown.                                                     |
 | `activity_list`         | List recent activities.                                                                  |
@@ -405,7 +405,7 @@ flowchart TD
     SCHEMA -->|"Yes"| PRE{"Write or<br/>destructive tool?"}
     PRE -->|"Yes"| AUDPRE{"Audit log<br/>writable?"}
     AUDPRE -->|"No"| STOP["Stop before mutating Arcane"]
-    AUDPRE -->|"Yes"| CALL["Call the Arcane v3.4.0 API<br/>via the tool handler"]
+    AUDPRE -->|"Yes"| CALL["Call the Arcane v3.4.2 API<br/>via the tool handler"]
     PRE -->|"No"| CALL
     CALL --> REDACT["Suppress .env values and redact<br/>known secrets; best-effort redaction<br/>for container logs and Compose content"]
     INVALID --> REDACT
@@ -419,7 +419,7 @@ flowchart TD
 ## Troubleshooting
 
 - **`Invalid configuration.` on startup:** Check that `ARCANE_URL` and `ARCANE_API_KEY` are set (plus `MCP_AUTH_TOKEN` in HTTP mode unless `MCP_AUTH_DISABLED=true` on loopback), that booleans are spelled `true`/`false`, that tool and group names in `ARCANE_ENABLE`/`ARCANE_DISABLE` are valid, and that the output byte limits are consistent.
-- **`Arcane server version differs from the pin.`:** The connected Arcane version is not `v3.4.0`. Run `node dist/index.js check` or call `version_get`.
+- **`Arcane server version differs from the pin.`:** The connected Arcane version is not `v3.4.2`. Run `node dist/index.js check` or call `version_get`.
 - **`TLS certificate verification is disabled for Arcane.`:** `ARCANE_TLS_INSECURE=true` is set. Prefer a trusted certificate where possible.
 - **`403` from Arcane:** The response names the missing permission when it can identify one, without leaking upstream text. Re-run `node dist/index.js permissions` and update the Arcane API key.
 - **Client reports the server exited immediately:** Make sure the client command includes `serve` (for example `serve --stdio`).
