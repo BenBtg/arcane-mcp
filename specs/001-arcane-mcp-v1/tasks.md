@@ -68,14 +68,16 @@ resolved.
   (`src/arcane/errors.ts` + `tests/arcane/errors.test.ts`.)
 - [x] T010 Test and implement the Arcane client: authentication, envelope and pagination, GET-only retry, timeout and TLS-insecure warning.
   (`src/arcane/client.ts` + `tests/arcane/client.test.ts`.)
-- [ ] T011 [P] Test and implement structured secret redaction, including nested fields and `.env` values.
+- [x] T011 [P] Test and implement structured secret redaction, including nested fields and `.env` values.
+  (`src/security/redact.ts` + `tests/security/redact.test.ts`.)
 - [ ] T012 Define the variant's catalogue using the shared tool contracts.
 - [ ] T013 Check operation IDs, parameters, enum values, permissions, names and uniqueness against the pinned spec.
 - [ ] T014 Test the composed connector, portal and optional prefix name budgets against FR-035.
 - [ ] T015 Test and implement presets and allow/deny lists, with deny winning and destructive access opt-in.
-- [ ] T016 Test and implement configuration precedence, validation, unknown-key handling and
+- [x] T016 Test and implement configuration precedence, validation, unknown-key handling and
   secret-safe representation, including strict boolean/enum spelling, allow/deny list trimming,
   duplicates, malformed entries and unknown names.
+  (`src/config.ts` + `tests/config.test.ts`.)
 - [ ] T071 Test configured output limits and their defaults and upper bounds for every tool result,
   including required notices, UTF-8 boundaries and startup rejection of invalid configurations.
 - [ ] T017 Test and implement one redacted JSON audit record per call, including compose length and hash.
