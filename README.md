@@ -1,6 +1,10 @@
 # arcane-mcp
 
 <p align="center">
+  <a href="https://github.com/getarcaneapp/arcane"><img src="https://raw.githubusercontent.com/getarcaneapp/arcane/a7554760a387f35f7e9a86a0b79ec8e8155d99e6/.github/assets/img/arcane-full-trace-fill.svg" alt="Arcane" width="320" /></a>
+</p>
+
+<p align="center">
   <strong>Let your AI assistant inspect and operate Arcane-managed Docker hosts through the Model Context Protocol, safely and on a least-privilege footing.</strong>
 </p>
 
@@ -43,6 +47,41 @@ Things you can ask once it is connected:
 > "Are any images or projects due for an update?"
 >
 > "Pull the latest images and redeploy the `docs` project."
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Local["Local MCP clients (stdio)"]
+        CD["Claude Desktop"]
+        CC["Claude Code"]
+    end
+
+    subgraph Remote["Remote access (Streamable HTTP)"]
+        RC["Remote MCP client or<br/>Cloudflare MCP Portal"]
+        CF["cloudflared tunnel<br/>(no published host ports)"]
+        RC -->|"HTTPS"| CF
+    end
+
+    subgraph Server["arcane-mcp (dist/index.js)"]
+        STDIO["serve --stdio"]
+        HTTP["serve --http<br/>POST /mcp with Bearer MCP_AUTH_TOKEN<br/>Origin allowlist check<br/>GET /healthz"]
+        FILTER["Tool registration and filter<br/>read-only: 28 tools (default)<br/>operator: 40 tools<br/>full: 42 tools<br/>plus ARCANE_ENABLE / ARCANE_DISABLE"]
+        PIPE["Tool execution pipeline"]
+        CLIENT["Arcane HTTP client<br/>X-API-Key header<br/>per-client TLS settings<br/>retries for GET only"]
+        STDIO --> FILTER
+        HTTP --> FILTER
+        FILTER --> PIPE
+        PIPE --> CLIENT
+    end
+
+    ARCANE["Arcane v3.4.0 API<br/>(pinned in spec/PIN)"]
+
+    CD -->|"stdin / stdout"| STDIO
+    CC -->|"stdin / stdout"| STDIO
+    CF -->|"http://arcane-mcp:8080"| HTTP
+    CLIENT -->|"HTTPS or HTTP"| ARCANE
+```
 
 ### Why arcane-mcp?
 
@@ -136,6 +175,18 @@ claude mcp add --scope user --transport stdio \
     ```
 3. In Cloudflare, route your tunnel hostname to `http://arcane-mcp:8080`.
 4. In the Cloudflare MCP portal, register the server with **server ID `arcane`** and the `MCP_AUTH_TOKEN` Bearer credential.
+
+```mermaid
+flowchart LR
+    PORTAL["Remote MCP client or<br/>Cloudflare MCP Portal<br/>(server ID arcane)"] -->|"HTTPS"| EDGE["Cloudflare edge<br/>and tunnel"]
+    subgraph Stack["deploy/compose.yaml: private network, no published host ports"]
+        CFD["cloudflared"]
+        MCP["arcane-mcp container<br/>multi-arch image (amd64, arm64)<br/>read-only, no-new-privileges<br/>POST /mcp and GET /healthz on port 8080"]
+        CFD -->|"http://arcane-mcp:8080<br/>Bearer MCP_AUTH_TOKEN"| MCP
+    end
+    EDGE --> CFD
+    MCP -->|"X-API-Key"| ARC["Arcane v3.4.0"]
+```
 
 Tool names deliberately have **no `arcane_` prefix**. Behind a portal with server ID `arcane`, the portal adds the prefix itself, so `project_deploy` is published as `arcane_project_deploy` and the composed Claude tool name stays within its 64-character limit. Only set `MCP_TOOL_PREFIX` for a client that does not namespace tools itself.
 
@@ -340,6 +391,32 @@ Configuration comes from environment variables, then an optional JSON config fil
 - **Audit log:** One compact, redacted JSON-line record per tool call, including refused calls to disabled tools and HTTP authentication refusals. Records go to `stderr` in stdio mode and `stdout` in HTTP mode, plus `AUDIT_LOG_FILE` if set. See [`docs/audit.md`](docs/audit.md).
 - **HTTP hardening:** Streamable HTTP is stateless and requires a constant-time Bearer token check. Authentication can only be disabled on loopback. `Origin` headers are checked against an exact allowlist with no wildcards.
 - **Retries:** Only GET requests are retried (on connection failures, timeouts and HTTP 429/502/503/504). Writes are never retried automatically.
+
+### How a tool call is handled
+
+The same pipeline serves MCP `tools/call` requests and the read-only tools that the `check` command runs. The `tools` and `permissions` commands only resolve the enabled set and never call Arcane.
+
+```mermaid
+flowchart TD
+    SERVE["serve: MCP tools/call"] --> EN{"Tool known and<br/>enabled?"}
+    CHECK["check: enabled read tools<br/>that need no input"] --> EN
+    EN -->|"No"| REFUSED["Refuse with errorKind disabled"]
+    REFUSED --> REFAUDIT["Audit record<br/>with outcome refused"]
+    EN -->|"Yes"| SCHEMA{"Arguments match the<br/>input schema and<br/>path segment rules?"}
+    SCHEMA -->|"No"| INVALID["Error: errorKind validation"]
+    SCHEMA -->|"Yes"| PRE{"Write or<br/>destructive tool?"}
+    PRE -->|"Yes"| AUDPRE{"Audit log<br/>writable?"}
+    AUDPRE -->|"No"| STOP["Stop before mutating Arcane"]
+    AUDPRE -->|"Yes"| CALL["Call the Arcane v3.4.0 API<br/>via the tool handler"]
+    PRE -->|"No"| CALL
+    CALL --> REDACT["Suppress .env values and redact<br/>known secrets; best-effort redaction<br/>for container logs and Compose content"]
+    INVALID --> REDACT
+    REDACT --> AUDIT["Write one redacted<br/>JSON-line audit record"]
+    AUDIT --> BOUND["Apply the UTF-8 byte cap<br/>with newest or oldest truncation"]
+    REFAUDIT --> BOUND
+    STOP --> BOUND
+    BOUND --> OUT["MCP result: deterministic text<br/>plus structuredContent"]
+```
 
 ## Troubleshooting
 
