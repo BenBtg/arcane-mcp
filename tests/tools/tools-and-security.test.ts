@@ -177,8 +177,21 @@ describe('tool execution, security, writes and secret-leak invariants (T018-T019
             'test',
         );
         expect(r1.isError).toBe(false);
-        const projJson1 = JSON.parse(await (seenBodies[0]!.get('project') as Blob).text());
-        const manifestJson1 = JSON.parse(await (seenBodies[0]!.get('manifest') as Blob).text());
+        // Regression: `project` and `manifest` must be plain string form fields,
+        // not Blob/File parts (Arcane reads them from form.Value, not form.File).
+        const projectPart1 = seenBodies[0]!.get('project');
+        const manifestPart1 = seenBodies[0]!.get('manifest');
+        expect(typeof projectPart1).toBe('string');
+        expect(typeof manifestPart1).toBe('string');
+        expect(projectPart1).not.toBeInstanceOf(Blob);
+        expect(manifestPart1).not.toBeInstanceOf(Blob);
+        const wire1 = await new Response(seenBodies[0]!).text();
+        expect(wire1).not.toContain('filename=');
+        expect(wire1).toMatch(/Content-Disposition: form-data; name="project"\r\n/);
+        expect(wire1).toMatch(/Content-Disposition: form-data; name="manifest"\r\n/);
+
+        const projJson1 = JSON.parse(projectPart1 as string);
+        const manifestJson1 = JSON.parse(manifestPart1 as string);
         expect('envContent' in projJson1).toBe(false);
         expect(manifestJson1).toEqual({ fileChanges: [] });
 
@@ -194,6 +207,9 @@ describe('tool execution, security, writes and secret-leak invariants (T018-T019
         );
         expect(r2.isError).toBe(false);
         expect(auditLines.join('\n')).not.toContain('seeded-env-secret-xyz');
+        expect(typeof seenBodies[1]!.get('project')).toBe('string');
+        expect(typeof seenBodies[1]!.get('manifest')).toBe('string');
+        expect(await new Response(seenBodies[1]!).text()).not.toContain('filename=');
     });
 
     it('sends expectedComposeHash on project_update and handles 409 conflict (T038)', async () => {

@@ -4,6 +4,10 @@ All notable changes to `arcane-mcp` will be documented in this file.
 
 ## [0.1.0] - Unreleased
 
+### Fixed
+
+- `project_create` now sends the multipart `project` and `manifest` JSON parts as plain string form fields instead of `Blob` file uploads, which Arcane v3.4.x rejects with `400 Bad Request: "exactly one project part is required"`.
+
 ### Changed
 
 - `deploy/compose.yaml` now pulls `ghcr.io/benbtg/arcane-mcp:${ARCANE_MCP_VERSION:-latest}` instead of building from source, adds `cap_drop: [ALL]`, and makes the listen port configurable via `MCP_HTTP_PORT` (default `8080`). `deploy/.env.example` documents both optional variables.
