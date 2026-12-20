@@ -33,11 +33,12 @@ resolved.
   all 42 tools, including the secret-leak matrix below. The coverage matrix is in
   [contracts/acceptance.md](contracts/acceptance.md); baseline and edge fixtures are in
   [contracts/fixtures](contracts/fixtures/README.md). Executable conformance reporting remains
-  future work, not evidence that a variant passes.
+  defined in T068. The shared harness that executes them is implemented (T072); remaining gaps
+  are tracked in T073. Harness results are not evidence that a variant passes.
 - [x] T069 Define comparison defaults, variant isolation and artifact naming, shared harness
   invocation, and an optional reproducible benchmark method without choosing a winner in advance.
-  See [contracts/comparison.md](contracts/comparison.md). Harness implementation is later work
-  under T072.
+  See [contracts/comparison.md](contracts/comparison.md). The harness was implemented
+  under T072; remaining gaps are tracked in T073.
 
 ---
 
@@ -68,16 +69,20 @@ resolved.
 - [ ] T007 [P] Verify the shared operation and action-specific permission maps against pinned Arcane source, with extraction fixtures.
 - [x] T008 [P] Test and implement validation and encoding of path segments, including traversal and malformed inputs.
   (`src/arcane/paths.ts` + `tests/arcane/paths.test.ts`.)
-- [x] T009 [P] Test and implement RFC 9457 and non-JSON error handling with fixed safe summaries and allowlisted permissions; suppress freeform upstream text.
+- [x] T009 [P] Test and implement RFC 9457 and non-JSON error handling with fixed safe summaries and allowlisted permissions; suppress freeform upstream text. Implements [data-model.md](data-model.md) `ArcaneError.permission`.
   (`src/arcane/errors.ts` + `tests/arcane/errors.test.ts`.)
 - [x] T010 Test and implement the Arcane client: authentication, envelope and pagination, GET-only retry, timeout and TLS-insecure warning.
   (`src/arcane/client.ts` + `tests/arcane/client.test.ts`.)
 - [x] T011 [P] Test and implement structured secret redaction, including nested fields and `.env` values.
   (`src/security/redact.ts` + `tests/security/redact.test.ts`.)
-- [ ] T012 Define the variant's catalogue using the shared tool contracts.
-- [ ] T013 Check operation IDs, parameters, enum values, permissions, names and uniqueness against the pinned spec.
-- [ ] T014 Test the composed connector, portal and optional prefix name budgets against FR-035.
+- [ ] T012 Define the variant's catalogue using the shared tool contracts. Each entry implements
+  [data-model.md](data-model.md) `ToolDef.name`, `ToolDef.operations`, `ToolDef.permissions` and `ToolDef.annotations`.
+- [ ] T013 Check operation IDs, parameters, enum values, permissions, names and uniqueness against the pinned spec,
+  validating [data-model.md](data-model.md) `ToolDef.name`, `ToolDef.operations` and `ToolDef.permissions`.
+- [ ] T014 Test the composed connector, portal and optional prefix name budgets against FR-035, using
+  [data-model.md](data-model.md) `ToolDef.name`.
 - [ ] T015 Test and implement presets and allow/deny lists, with deny winning and destructive access opt-in.
+  Implements [data-model.md](data-model.md) `ToolConfig.preset`, `ToolConfig.enable` and `ToolConfig.disable`.
 - [x] T016 Test and implement configuration precedence, validation, unknown-key handling and
   secret-safe representation, including strict boolean/enum spelling, allow/deny list trimming,
   duplicates, malformed entries and unknown names.
@@ -85,7 +90,9 @@ resolved.
 - [ ] T071 Test configured output limits and their defaults and upper bounds for every tool result,
   including required notices, UTF-8 boundaries and startup rejection of invalid configurations.
 - [ ] T017 Test and implement one redacted JSON audit record per call, including compose length and hash.
-- [ ] T018 Register enabled tools with annotations and prefix; convert failures to MCP errors and audit them.
+  Implements the [data-model.md](data-model.md) `AuditRecord` redaction rules.
+- [ ] T018 Register enabled tools with annotations and prefix; convert failures to MCP errors and audit them. Publishes [data-model.md](data-model.md)
+  `ToolDef.annotations`.
 - [ ] T019 Test that disabled tools are hidden, refused on direct calls and audited as refused.
 - [ ] T020 Run common deterministic contract scenarios against a mock Arcane server, checking requests, schemas and rendered outputs.
 
@@ -125,7 +132,8 @@ The read-only stage is incomplete; review any existing partial implementation be
 ## Phase 5: US2 Manage Compose projects end to end (P1)
 
 - [ ] T034 [P] [US2] Test stream fixtures — activity, raw progress, `{"done":true}` → success; `{"error":"..."}` → safe failure; EOF, oversized line or timeout without a terminal event → unknown.
-- [ ] T035 [US2] Implement the `application/x-json-stream` reader with configurable timeout.
+- [ ] T035 [US2] Implement the `application/x-json-stream` reader with configurable timeout. Implements
+  [data-model.md](data-model.md) `StreamOutcome.result`.
 - [ ] T036 [P] [US2] Test `project` and `manifest` multipart JSON parts against research R3; omit `envContent` when absent.
 - [ ] T037 [US2] Implement multipart `project_create` and read back with `get-project`.
 - [ ] T038 [US2] `project_update` (fetch compose hash, send `expectedComposeHash`; test the conflict error path)
@@ -174,10 +182,16 @@ The read-only stage is incomplete; review any existing partial implementation be
 - [ ] T056 [US7] Implement stateless Streamable HTTP, authentication and Origin/CORS handling
   according to [config.md](contracts/config.md).
 - [ ] T057 [P] [US7] Build amd64 and arm64 container images with a non-root user and healthcheck.
+  Run dependency install and compile stages natively on the build host (no QEMU emulation); only the
+  final runtime layer is per-architecture (constitution, Technology & Distribution Constraints).
 - [ ] T058 [P] [US7] Configure multi-architecture image publication, timeouts and provenance using the agreed variant-specific image names.
+  Build each architecture natively (no QEMU emulation), as required by the constitution.
 - [ ] T059 [US7] `deploy/compose.yaml` (server + cloudflared, no published ports) and `deploy/.env.example`; CI validates compose with `docker compose config`
 - [ ] T060 [US7] Test and implement `arcane-mcp check`: version vs pin, zero-input enabled reads,
   explicit not-checked results for reads needing inputs, safe output and documented exit codes.
+- [ ] T074 [US7] Test and implement `arcane-mcp version` / `arcane-mcp --version`: print the server
+  version and the pinned Arcane version without contacting Arcane or needing configuration (FR-001),
+  as specified in [config.md](contracts/config.md).
 
 ---
 

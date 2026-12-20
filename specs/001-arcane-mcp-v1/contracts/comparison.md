@@ -29,7 +29,8 @@ scenario. Report shape and aggregation are defined in
 [conformance-report.md](fixtures/conformance-report.md). Normalize only the
 values identified in [acceptance.md](acceptance.md); do not suppress meaningful differences.
 The fixture definitions are shared specification artifacts. Implementing the executable harness
-is later work under T072; this invocation is a contract, not a claim that the harness already exists.
+was done under T072 and the harness now exists (remaining gaps are tracked in T073);
+this invocation remains the contract it implements.
 
 ## Optional performance comparison
 

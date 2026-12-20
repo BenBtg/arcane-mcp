@@ -53,7 +53,7 @@ a terminal event, EOF/timeout → `unknown`.
 ## AuditRecord (one JSON line per tool call)
 
 ```json
-{"ts":"2026-12-19T12:00:00.000Z","event":"tool_call","tool":"arcane_project_deploy",
+{"ts":"2026-12-19T12:00:00.000Z","event":"tool_call","tool":"project_deploy",
  "class":"write","client":"<session or token label>","environment":"0",
  "args":{"projectId":"abc","forceRecreate":false},"outcome":"success|failed|unknown|refused|error",
  "status":200,"activityId":"...","durationMs":8123}

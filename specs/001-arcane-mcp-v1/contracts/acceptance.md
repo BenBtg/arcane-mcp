@@ -1,8 +1,9 @@
 # Shared acceptance scenarios
 
 These scenarios define the intended black-box coverage for each independent variant. The
-machine-readable fixtures are planning artifacts, not an implemented harness or evidence that any
-implementation conforms.
+machine-readable fixtures are specification artifacts. The shared harness that executes them is
+implemented (T072, remaining gaps in T073); fixture results are not evidence that any
+implementation conforms until that variant is run.
 
 ## Common test arrangement
 
@@ -154,4 +155,4 @@ coverage, rendered examples, pinned request/response shapes and operation/action
 It also checked maximum-warning skeleton candidates across enabled tools and outcomes, including
 the documented exact boundary pairs. Static checks do not execute the fixture scenarios.
 The shared harness invocation and report shape are defined separately; implementing and executing
-that harness remains future work under T072. No variant has been shown to conform.
+that harness has been implemented under T072; remaining gaps are tracked in T073. No variant has been shown to conform.
