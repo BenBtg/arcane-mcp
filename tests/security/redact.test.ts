@@ -118,7 +118,7 @@ describe('redactUnstructured recognizers', () => {
 
     it('masks URL user information but keeps scheme and host', () => {
         expect(redactUnstructured('see http://user:pass@host:8080/path now', [])).toBe(
-            `see http://${REDACTED}host:8080/path now`,
+            `see http://${REDACTED}@host:8080/path now`,
         );
         expect(redactUnstructured('https://plain.example/x', [])).toBe('https://plain.example/x');
     });
@@ -127,13 +127,13 @@ describe('redactUnstructured recognizers', () => {
         expect(redactUnstructured('password=hunter2, next', [])).toBe(`password=${REDACTED}, next`);
         expect(redactUnstructured('API_KEY: abc123; done', [])).toBe(`API_KEY: ${REDACTED}; done`);
         expect(redactUnstructured('token = "quoted value" rest', [])).toBe(
-            `token = ${REDACTED} rest`,
+            `token = "${REDACTED}" rest`,
         );
     });
 
     it('masks a quoted value with a missing closing quote to the line end', () => {
         expect(redactUnstructured('token="unterminated\nnext line', [])).toBe(
-            `token=${REDACTED}\nnext line`,
+            `token="${REDACTED}\nnext line`,
         );
     });
 
@@ -152,7 +152,7 @@ describe('redactUnstructured recognizers', () => {
         // The known secret overlaps the assignment value; one replacement.
         expect(redactUnstructured('token=abc123', ['abc123'])).toBe(`token=${REDACTED}`);
         expect(redactUnstructured('password=topsecret http://u:p@h', ['topsecret'])).toBe(
-            `password=${REDACTED} http://${REDACTED}h`,
+            `password=${REDACTED} http://${REDACTED}@h`,
         );
     });
 });

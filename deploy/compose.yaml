@@ -1,0 +1,41 @@
+# Deploy arcane-mcp alongside cloudflared with no published host ports.
+services:
+    arcane-mcp:
+        build:
+            context: ..
+            dockerfile: Dockerfile
+        restart: unless-stopped
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        environment:
+            ARCANE_URL: ${ARCANE_URL:?ARCANE_URL is required}
+            ARCANE_API_KEY: ${ARCANE_API_KEY:?ARCANE_API_KEY is required}
+            ARCANE_DEFAULT_ENVIRONMENT: ${ARCANE_DEFAULT_ENVIRONMENT:-}
+            ARCANE_TOOL_PRESET: ${ARCANE_TOOL_PRESET:-read-only}
+            ARCANE_ENABLE: ${ARCANE_ENABLE:-}
+            ARCANE_DISABLE: ${ARCANE_DISABLE:-}
+            MCP_TRANSPORT: http
+            MCP_HTTP_HOST: 0.0.0.0
+            MCP_HTTP_PORT: 8080
+            MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:?MCP_AUTH_TOKEN is required}
+            MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+            AUDIT_LOG_FILE: ${AUDIT_LOG_FILE:-}
+        networks:
+            - arcane_mcp_internal
+
+    cloudflared:
+        image: cloudflare/cloudflared:latest
+        restart: unless-stopped
+        command: tunnel --no-autoupdate run
+        environment:
+            TUNNEL_TOKEN: ${CLOUDFLARED_TUNNEL_TOKEN:?CLOUDFLARED_TUNNEL_TOKEN is required}
+        depends_on:
+            arcane-mcp:
+                condition: service_healthy
+        networks:
+            - arcane_mcp_internal
+
+networks:
+    arcane_mcp_internal:
+        driver: bridge
