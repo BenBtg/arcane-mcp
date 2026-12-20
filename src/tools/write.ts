@@ -397,15 +397,13 @@ export const WRITE_HANDLERS: Record<string, ToolHandler> = {
             projectPayload['tags'] = args['tags'];
         }
 
+        // Arcane reads `project` and `manifest` as plain multipart form values
+        // (form.Value), so they must be sent as string fields. A Blob would be
+        // encoded as a file upload (filename="blob") and rejected with
+        // 400 "exactly one project part is required".
         const formData = new FormData();
-        formData.set(
-            'project',
-            new Blob([JSON.stringify(projectPayload)], { type: 'application/json' }),
-        );
-        formData.set(
-            'manifest',
-            new Blob([JSON.stringify({ fileChanges: [] })], { type: 'application/json' }),
-        );
+        formData.set('project', JSON.stringify(projectPayload));
+        formData.set('manifest', JSON.stringify({ fileChanges: [] }));
 
         let ackRaw: unknown;
         try {
